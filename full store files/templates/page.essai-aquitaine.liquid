@@ -1,0 +1,471 @@
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+
+#essai-aquitaine{
+    --bg: #F5F0E8;
+    --bg-soft: #EDE6DA;
+    --ink: #1E1B16;
+    --ink-soft: #55504A;
+    --line: rgba(30, 27, 22, 0.12);
+    --accent: #5B7553;
+    --accent-ink: #2E3A2B;
+    --white: #FFFFFF;
+
+    --fs-xs: 15px;
+    --fs-sm: 17px;
+    --fs-base: 19px;
+    --fs-md: 22px;
+    --fs-lg: clamp(28px, 3.4vw, 40px);
+    --fs-xl: clamp(38px, 6.2vw, 84px);
+
+    --radius: 14px;
+    --radius-lg: 22px;
+  }#essai-aquitaine *{ box-sizing: border-box; }#essai-aquitaine{ margin: 0; padding: 0; }#essai-aquitaine{ scroll-behavior: smooth; }#essai-aquitaine{
+    background: var(--bg);
+    color: var(--ink);
+    font-family: 'Inter', system-ui, sans-serif;
+    font-size: var(--fs-base);
+    line-height: 1.55;
+    -webkit-font-smoothing: antialiased;
+    -webkit-text-size-adjust: 100%;
+  }#essai-aquitaine img{ display: block; max-width: 100%; height: auto; }#essai-aquitaine a{ color: inherit; text-decoration: none; }#essai-aquitaine .serif{ font-family: 'Fraunces', Georgia, serif; font-weight: 500; letter-spacing: -0.015em; }
+  #essai-aquitaine .topbar{
+    position: sticky; top: 0; z-index: 40;
+    background: rgba(245, 240, 232, 0.94);
+    backdrop-filter: saturate(140%) blur(10px);
+    -webkit-backdrop-filter: saturate(140%) blur(10px);
+    border-bottom: 1px solid var(--line);
+    transition: transform .35s cubic-bezier(.2,.8,.2,1);
+    will-change: transform;
+  }#essai-aquitaine .topbar.is-hidden{ transform: translateY(-100%); }#essai-aquitaine .topbar-inner{
+    max-width: 1240px; margin: 0 auto;
+    padding: 6px 24px;
+    display: flex; align-items: center; justify-content: space-between;
+    gap: 16px;
+  }#essai-aquitaine .brand{
+    display: flex; align-items: center; gap: 14px;
+    font-family: 'Fraunces', Georgia, serif;
+    font-weight: 500; font-size: 22px; letter-spacing: -0.01em;
+  }#essai-aquitaine .brand-logo{
+    display: inline-flex; align-items: center;
+    height: 76px;
+    flex: 0 0 auto;
+  }#essai-aquitaine .brand-logo img{
+    height: 100%; width: auto; display: block;
+    filter: brightness(0);
+  }#essai-aquitaine .brand-tagline{
+    font-style: italic; font-weight: 400; color: var(--ink-soft); font-size: 22px;
+  }#essai-aquitaine .top-phone{
+    display: inline-flex; align-items: center; gap: 10px;
+    padding: 10px 16px; border-radius: 999px;
+    border: 1px solid var(--line);
+    background: var(--white);
+    font-weight: 500; font-size: 16px;
+  }#essai-aquitaine .top-phone svg{ width: 18px; height: 18px; }#essai-aquitaine .top-phone .num{ font-variant-numeric: tabular-nums; }@media (max-width: 640px){
+    #essai-aquitaine .top-phone .num{ display: none; }
+  }
+  #essai-aquitaine .hero{
+    position: relative;
+    width: 100%;
+    min-height: 100dvh;
+    display: grid;
+    align-items: start;
+    overflow: hidden;
+  }#essai-aquitaine .hero-img{
+    position: absolute; inset: 0;
+    width: 100%; height: 100%;
+    object-fit: cover;
+    object-position: center 30%;
+    z-index: 0;
+  }#essai-aquitaine .hero-img.mobile{ display: none; }#essai-aquitaine .hero-img.desktop{ display: block; }#essai-aquitaine .hero-scrim{
+    position: absolute; inset: 0; z-index: 1;
+    background:
+      linear-gradient(180deg, rgba(8,6,4,0.35) 0%, rgba(8,6,4,0) 22%, rgba(8,6,4,0.55) 55%, rgba(8,6,4,0.82) 85%, rgba(8,6,4,0.92) 100%),
+      linear-gradient(90deg, rgba(8,6,4,0.7) 0%, rgba(8,6,4,0.25) 45%, rgba(8,6,4,0) 75%);
+  }#essai-aquitaine .hero-content{
+    position: relative; z-index: 2;
+    max-width: 1240px; margin: 0 auto;
+    width: 100%;
+    padding: 96px 32px 48px;
+    color: var(--white);
+  }#essai-aquitaine .eyebrow{
+    display: inline-flex; align-items: center; gap: 10px;
+    padding: 8px 14px;
+    border-radius: 999px;
+    background: rgba(255,255,255,0.15);
+    border: 1px solid rgba(255,255,255,0.25);
+    backdrop-filter: blur(6px);
+    font-size: 14px; font-weight: 500;
+    letter-spacing: 0.02em;
+    color: #fff;
+    margin-bottom: 24px;
+  }#essai-aquitaine .eyebrow::before{
+    content: ""; width: 7px; height: 7px; border-radius: 50%;
+    background: #B9D4A8;
+    box-shadow: 0 0 0 4px rgba(185, 212, 168, 0.25);
+  }#essai-aquitaine .hero-title{
+    font-size: var(--fs-xl);
+    line-height: 1.02;
+    margin: 0 0 22px;
+    max-width: 16ch;
+    text-wrap: balance;
+    text-shadow: 0 2px 20px rgba(0,0,0,0.6), 0 1px 3px rgba(0,0,0,0.5);
+  }#essai-aquitaine .hero-title em{
+    font-style: italic; font-weight: 400;
+    color: #B9D4A8;
+  }#essai-aquitaine .hero-sub{
+    font-size: clamp(19px, 2.1vw, 24px);
+    line-height: 1.5;
+    max-width: 52ch;
+    color: rgba(255,255,255,0.96);
+    margin: 0 0 24px;
+    text-wrap: pretty;
+    text-shadow: 0 2px 14px rgba(0,0,0,0.55), 0 1px 2px rgba(0,0,0,0.45);
+  }#essai-aquitaine .hero-price{
+    display: inline-flex; align-items: center; gap: 14px;
+    margin: 0 0 32px;
+    padding: 12px 20px;
+    border-radius: 999px;
+    background: rgba(185, 212, 168, 0.14);
+    border: 1px solid rgba(185, 212, 168, 0.4);
+    backdrop-filter: blur(6px);
+    -webkit-backdrop-filter: blur(6px);
+    color: #fff;
+    font-size: 16px;
+    font-weight: 500;
+  }#essai-aquitaine .hero-price strong{ font-weight: 600; }#essai-aquitaine .hero-price .sep{
+    width: 4px; height: 4px; border-radius: 50%;
+    background: rgba(255,255,255,0.45);
+  }#essai-aquitaine .hero-price .amount{
+    color: #B9D4A8;
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+    letter-spacing: -0.005em;
+  }
+  #essai-aquitaine .cta-row{
+    display: flex; flex-wrap: wrap; gap: 14px;
+    align-items: center;
+  }#essai-aquitaine .btn{
+    position: relative;
+    display: inline-flex; align-items: center; justify-content: center;
+    gap: 12px;
+    min-height: 60px;
+    padding: 0 28px;
+    border-radius: var(--radius);
+    font-family: 'Inter', sans-serif;
+    font-size: 19px;
+    font-weight: 600;
+    letter-spacing: -0.005em;
+    border: 1px solid transparent;
+    cursor: pointer;
+    transition: transform .25s cubic-bezier(.2,.8,.2,1), box-shadow .3s cubic-bezier(.2,.8,.2,1), background .2s ease;
+    user-select: none;
+    -webkit-tap-highlight-color: transparent;
+  }#essai-aquitaine .btn:hover{ transform: translateY(-3px); }#essai-aquitaine .btn:active{ transform: translateY(-1px); transition-duration: .05s; }#essai-aquitaine .btn svg{
+    width: 22px; height: 22px; flex: 0 0 22px;
+    transition: transform .3s cubic-bezier(.2,.8,.2,1);
+  }#essai-aquitaine .btn:hover svg{ transform: translateX(2px) rotate(-4deg) scale(1.08); }#essai-aquitaine .btn .small{ display: block; font-size: 12px; font-weight: 500; opacity: 0.75; letter-spacing: 0.04em; text-transform: uppercase; }#essai-aquitaine .btn .big{ display: block; font-size: 19px; font-weight: 600; font-variant-numeric: tabular-nums; }#essai-aquitaine .btn .stack{ text-align: left; line-height: 1.1; }#essai-aquitaine .btn-primary{
+    background: var(--white);
+    color: var(--ink);
+    box-shadow: 0 10px 30px rgba(0,0,0,0.18);
+  }#essai-aquitaine .btn-primary:hover{
+    background: #fff;
+    box-shadow: 0 20px 48px rgba(0,0,0,0.32), 0 6px 14px rgba(0,0,0,0.14);
+  }#essai-aquitaine .btn-whatsapp{
+    background: #25D366;
+    color: #0B2E15;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+  }#essai-aquitaine .btn-whatsapp:hover{
+    background: #1FBD57;
+    box-shadow: 0 20px 48px rgba(37, 211, 102, 0.55), 0 6px 14px rgba(37, 211, 102, 0.25);
+  }
+  #essai-aquitaine section{ padding: 96px 32px; }#essai-aquitaine .wrap{ max-width: 1120px; margin: 0 auto; }#essai-aquitaine .reassure{
+    background: var(--bg);
+  }#essai-aquitaine .reassure-inner{
+    display: grid;
+    grid-template-columns: 1.1fr 1fr;
+    gap: 80px;
+    align-items: center;
+  }#essai-aquitaine .reassure h2{
+    font-size: var(--fs-lg);
+    line-height: 1.1;
+    margin: 0 0 24px;
+    max-width: 18ch;
+    text-wrap: balance;
+  }#essai-aquitaine .reassure p.lede{
+    font-size: var(--fs-md);
+    color: var(--ink-soft);
+    margin: 0 0 32px;
+    line-height: 1.5;
+    text-wrap: pretty;
+  }#essai-aquitaine .steps{
+    list-style: none; padding: 0; margin: 0;
+    display: grid; gap: 6px;
+    border-top: 1px solid var(--line);
+  }#essai-aquitaine .steps li{
+    display: grid;
+    grid-template-columns: 44px 1fr;
+    gap: 20px;
+    align-items: baseline;
+    padding: 22px 0;
+    border-bottom: 1px solid var(--line);
+  }#essai-aquitaine .steps .n{
+    font-family: 'Fraunces', Georgia, serif;
+    font-size: 22px;
+    color: var(--accent-ink);
+    font-variant-numeric: tabular-nums;
+  }#essai-aquitaine .steps .t{
+    font-size: var(--fs-md);
+    line-height: 1.35;
+  }#essai-aquitaine .steps .t small{
+    display: block;
+    font-size: 16px;
+    color: var(--ink-soft);
+    margin-top: 4px;
+    font-weight: 400;
+  }#essai-aquitaine .reassure-img{
+    position: relative;
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+    aspect-ratio: 4/5;
+    background: var(--bg-soft);
+    box-shadow: 0 30px 60px -20px rgba(30,27,22,0.25);
+  }#essai-aquitaine .reassure-img img{
+    width: 100%; height: 100%; object-fit: cover;
+  }#essai-aquitaine .reassure-img .tag{
+    position: absolute; left: 20px; bottom: 20px;
+    background: rgba(255,255,255,0.94);
+    backdrop-filter: blur(6px);
+    padding: 10px 16px;
+    border-radius: 999px;
+    font-size: 15px; font-weight: 500;
+    color: var(--ink);
+    display: inline-flex; align-items: center; gap: 10px;
+  }#essai-aquitaine .reassure-img .tag svg{ width: 16px; height: 16px; color: var(--accent); }
+  #essai-aquitaine .final{
+    background: var(--accent);
+    color: #F5F0E8;
+    text-align: center;
+    padding: 110px 32px 140px;
+  }#essai-aquitaine .final h2{
+    font-size: var(--fs-lg);
+    margin: 0 0 20px;
+    color: #F5F0E8;
+    text-wrap: balance;
+  }#essai-aquitaine .final p{
+    font-size: var(--fs-md);
+    max-width: 50ch;
+    margin: 0 auto 44px;
+    color: rgba(245, 240, 232, 0.85);
+    line-height: 1.5;
+  }#essai-aquitaine .final .cta-row{ justify-content: center; }#essai-aquitaine .final .btn-primary{ background: #fff; color: var(--accent-ink); }#essai-aquitaine .final .btn-whatsapp{ background: #fff; color: #0B2E15; }
+  #essai-aquitaine footer{
+    background: var(--ink);
+    color: rgba(245, 240, 232, 0.7);
+    padding: 28px 32px 32px;
+    font-size: 15px;
+  }#essai-aquitaine .foot-inner{
+    max-width: 1120px; margin: 0 auto;
+    display: flex; justify-content: space-between;
+    flex-wrap: wrap; gap: 20px;
+  }#essai-aquitaine .foot-inner .brand{ color: var(--bg); gap: 14px; }#essai-aquitaine .foot-logo{ height: 56px; width: auto; display: block; }#essai-aquitaine .foot-tagline{ font-style: italic; font-weight: 400; color: rgba(245, 240, 232, 0.78); font-size: 22px; }
+  #essai-aquitaine .mobile-cta{
+    display: none;
+    position: fixed; left: 0; right: 0; bottom: 0;
+    z-index: 50;
+    padding: 12px 14px calc(12px + env(safe-area-inset-bottom));
+    background: rgba(245, 240, 232, 0.96);
+    backdrop-filter: blur(10px);
+    border-top: 1px solid var(--line);
+    gap: 10px;
+  }#essai-aquitaine .mobile-cta .btn{
+    flex: 1;
+    min-height: 56px;
+    padding: 0 14px;
+    font-size: 17px;
+    box-shadow: none;
+  }#essai-aquitaine .mobile-cta .btn-primary{
+    background: var(--ink); color: #fff;
+  }
+  @media (max-width: 860px){
+    #essai-aquitaine section{ padding: 72px 24px; }
+    #essai-aquitaine .hero{ min-height: 100dvh; }
+    #essai-aquitaine .hero-content{ padding: 80px 24px 32px; }
+    #essai-aquitaine .hero-img.desktop{ display: none; }
+    #essai-aquitaine .hero-img.mobile{ display: block; object-position: center center; }
+    #essai-aquitaine .hero-scrim{
+      background:
+        linear-gradient(180deg, rgba(8,6,4,0.3) 0%, rgba(8,6,4,0) 18%, rgba(8,6,4,0.55) 55%, rgba(8,6,4,0.85) 82%, rgba(8,6,4,0.94) 100%);
+    }
+    #essai-aquitaine .brand-logo{ height: 52px; }
+    #essai-aquitaine .brand-tagline{ font-size: 18px; }
+    #essai-aquitaine .foot-logo{ height: 44px; }
+    #essai-aquitaine .foot-tagline{ font-size: 18px; }
+    #essai-aquitaine .reassure-inner{
+      grid-template-columns: 1fr;
+      gap: 48px;
+    }
+    #essai-aquitaine .reassure-img{ aspect-ratio: 4/3; order: -1; }
+    #essai-aquitaine .mobile-cta{ display: flex; }
+    #essai-aquitaine{ padding-bottom: 90px; }
+    #essai-aquitaine .cta-row .btn{ flex: 1; min-width: 0; }
+    #essai-aquitaine .final{ padding: 90px 24px 110px; }
+  }@media (max-width: 420px){
+    #essai-aquitaine .btn{ padding: 0 18px; }
+    #essai-aquitaine .btn .big{ font-size: 17px; }
+    #essai-aquitaine .hero-title{ font-size: 42px; }
+  }
+  @media (min-width: 1400px){
+    #essai-aquitaine section{ padding: 96px 72px; }
+    #essai-aquitaine .final{ padding: 130px 72px 140px; }
+    #essai-aquitaine footer{ padding: 32px 72px; }
+  }
+  body:has(#essai-aquitaine) .shopify-section-header.shopify-section{position:fixed!important;top:0!important}
+
+
+</style>
+<div id="essai-aquitaine" class="essai-page">
+<!-- ============== TOP BAR ============== -->
+
+
+<!-- ============== HERO ============== -->
+<section class="hero">
+  <img class="hero-img desktop"
+       src="https://exoboost.fr/cdn/shop/files/WhatsApp_Image_2026-04-14_at_9.46.03_AM.jpg?v=1776158137"
+       alt="Essai de l'exosquelette Hypershell à domicile" />
+  <img class="hero-img mobile"
+       src="https://exoboost.fr/cdn/shop/files/centre.jpg?v=1776417867"
+       alt="Essai de l'exosquelette Hypershell à domicile" />
+  <div class="hero-scrim"></div>
+
+  <div class="hero-content">
+    <span class="eyebrow">Bordeaux & Gironde · Sur rendez-vous</span>
+    <h1 class="hero-title serif">
+      Retrouvez le plaisir <em>de marcher.</em>
+    </h1>
+    <p class="hero-sub">
+      Un conseiller se déplace chez vous à Bordeaux ou en Gironde pour une heure d'essai de l'exosquelette Hypershell. Sur simple rendez-vous.
+    </p>
+
+    <div class="hero-price">
+      <strong>1 heure d'essai à domicile</strong>
+      <span class="sep"></span>
+      <span class="amount">300 €</span>
+    </div>
+
+    <div class="cta-row">
+      <a class="btn btn-primary" href="tel:+33781677427">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.362 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.338 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+        <span class="stack">
+          <span class="small">Appeler</span>
+          <span class="big">07 81 67 74 27</span>
+        </span>
+      </a>
+      <a class="btn btn-whatsapp" href="https://wa.me/33781677427?text=Bonjour%2C%20je%20souhaite%20prendre%20rendez-vous%20pour%20l%27essai%20%C3%A0%20domicile%20de%20l%27exosquelette%20Hypershell." target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.462-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413Z"/></svg>
+        <span class="stack">
+          <span class="small">WhatsApp</span>
+          <span class="big">Prendre rendez—vous</span>
+        </span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ============== REASSURE / HOW IT WORKS ============== -->
+<section class="reassure">
+  <div class="wrap reassure-inner">
+    <div>
+      <h2 class="serif">Une heure pour ressentir la différence.</h2>
+      <p class="lede">
+        Nous venons à votre domicile, à Bordeaux ou partout en Gironde.
+        L'essai est simple, sans engagement, à votre rythme.
+      </p>
+      <ol class="steps">
+        <li>
+          <span class="n serif">01</span>
+          <span class="t">Prenez rendez—vous<small>Par téléphone ou WhatsApp, en quelques mots.</small></span>
+        </li>
+        <li>
+          <span class="n serif">02</span>
+          <span class="t">Un conseiller vient chez vous<small>Il apporte et ajuste l'exosquelette pour vous.</small></span>
+        </li>
+        <li>
+          <span class="n serif">03</span>
+          <span class="t">Une heure d'essai, à votre rythme<small>Dans votre jardin, votre rue, au parc du coin.</small></span>
+        </li>
+      </ol>
+    </div>
+
+    <div class="reassure-img">
+      <img src="https://exoboost.fr/cdn/shop/files/centre.jpg?v=1776417867"
+           alt="Marcher en liberté avec l'exosquelette Hypershell" loading="lazy" />
+      <span class="tag">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
+        Sans engagement · Bordeaux & Gironde
+      </span>
+    </div>
+  </div>
+</section>
+
+<!-- ============== FINAL CTA ============== -->
+<section class="final">
+  <h2 class="serif">Prêt à faire le premier pas&nbsp;?</h2>
+  <p>Une heure d'essai à votre domicile — <strong style="color:#fff;font-weight:600;">300 €</strong>. Un conseiller vous rappelle pour fixer le rendez—vous.</p>
+  <div class="cta-row">
+    <a class="btn btn-primary" href="tel:+33781677427">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.362 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.338 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+      <span class="stack">
+        <span class="small">Appeler</span>
+        <span class="big">07 81 67 74 27</span>
+      </span>
+    </a>
+    <a class="btn btn-whatsapp" href="https://wa.me/33781677427?text=Bonjour%2C%20je%20souhaite%20prendre%20rendez-vous%20pour%20l%27essai%20%C3%A0%20domicile%20de%20l%27exosquelette%20Hypershell." target="_blank" rel="noopener">
+      <svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.462-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413Z"/></svg>
+      <span class="stack">
+        <span class="small">WhatsApp</span>
+        <span class="big">Écrire maintenant</span>
+      </span>
+    </a>
+  </div>
+</section>
+
+<!-- ============== FOOTER ============== -->
+
+
+<!-- ============== STICKY MOBILE CTA ============== -->
+<nav class="mobile-cta" aria-label="Contact rapide">
+  <a class="btn btn-primary" href="tel:+33781677427">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.362 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.338 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+    Appeler
+  </a>
+  <a class="btn btn-whatsapp" href="https://wa.me/33781677427?text=Bonjour%2C%20je%20souhaite%20prendre%20rendez-vous%20pour%20l%27essai%20%C3%A0%20domicile%20de%20l%27exosquelette%20Hypershell." target="_blank" rel="noopener">
+    <svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.462-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413Z"/></svg>
+    WhatsApp
+  </a>
+</nav>
+
+<script>
+(function () {
+  const bar = document.querySelector('.topbar');
+  if (!bar) return;
+  let lastY = window.scrollY;
+  let ticking = false;
+  const THRESHOLD = 40;
+  const DELTA = 4;
+  window.addEventListener('scroll', () => {
+    if (ticking) return;
+    window.requestAnimationFrame(() => {
+      const y = window.scrollY;
+      if (y > THRESHOLD && y > lastY + DELTA) bar.classList.add('is-hidden');
+      else if (y < lastY - DELTA || y <= THRESHOLD) bar.classList.remove('is-hidden');
+      lastY = y;
+      ticking = false;
+    });
+    ticking = true;
+  }, { passive: true });
+})();
+</script>
+</div>

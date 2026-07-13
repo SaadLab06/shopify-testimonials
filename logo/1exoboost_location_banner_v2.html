@@ -1,0 +1,240 @@
+
+<style>
+* { box-sizing: border-box; margin: 0; padding: 0; }
+.eb-page {
+  background: #f4f4f4;
+  font-family: "Instrument Sans", sans-serif;
+  color: #232323;
+  width: 100%;
+}
+.eb-section { max-width: 1200px; margin: 0 auto; padding: 0 20px; }
+.eb-section-header { text-align: center; padding: 40px 0 28px; }
+.eb-section-header h2 {
+  font-size: clamp(20px, 4vw, 32px);
+  font-weight: 700;
+  letter-spacing: -1px;
+  color: #232323;
+}
+.eb-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 12px;
+  padding-bottom: 40px;
+}
+@media (max-width: 750px) {
+  .eb-grid { grid-template-columns: repeat(2, 1fr); }
+}
+.eb-card {
+  background: #fff;
+  border-radius: 8px;
+  overflow: hidden;
+  border: 1px solid #ebebeb;
+}
+.eb-card-img {
+  width: 100%;
+  aspect-ratio: 1;
+  object-fit: cover;
+  display: block;
+  background: #e8e8e8;
+}
+.eb-card-body { padding: 12px 14px 16px; }
+.eb-card-title {
+  font-size: 14px;
+  font-weight: 700;
+  color: #232323;
+  margin-bottom: 4px;
+  letter-spacing: -0.3px;
+}
+.eb-card-price { font-size: 13px; color: #555; font-weight: 400; }
+
+.eb-location-wrap {
+  max-width: 1200px;
+  margin: 0 auto 40px;
+  padding: 0 20px;
+}
+.eb-location-banner {
+  background: #fff;
+  border-radius: 10px;
+  border: 1.5px solid #ebebeb;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  padding: 32px 40px;
+}
+@media (max-width: 680px) {
+  .eb-location-banner {
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 24px 22px;
+  }
+  .eb-cta-btn { width: 100%; text-align: center; }
+}
+.eb-badge {
+  display: inline-block;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 1.2px;
+  text-transform: uppercase;
+  color: #307cf9;
+  background: rgba(48,124,249,0.1);
+  border-radius: 20px;
+  padding: 3px 12px;
+  margin-bottom: 10px;
+}
+.eb-banner-title {
+  font-size: clamp(17px, 2.5vw, 22px);
+  font-weight: 700;
+  color: #232323;
+  letter-spacing: -0.5px;
+  margin-bottom: 4px;
+  line-height: 1.2;
+}
+.eb-banner-sub {
+  font-size: 14px;
+  color: #666;
+  font-weight: 400;
+}
+.eb-cta-btn {
+  display: inline-block;
+  background: #307cf9;
+  color: #f4f4f4;
+  font-size: 14px;
+  font-weight: 700;
+  font-family: "Instrument Sans", sans-serif;
+  padding: 14px 26px;
+  border-radius: 6px;
+  text-decoration: none;
+  white-space: nowrap;
+  letter-spacing: -0.2px;
+  flex-shrink: 0;
+}
+
+.eb-divider { height: 1px; background: #ebebeb; max-width: 1200px; margin: 0 auto; }
+
+.eb-newsletter {
+  text-align: center;
+  padding: 48px 20px 52px;
+  max-width: 520px;
+  margin: 0 auto;
+}
+.eb-newsletter h2 {
+  font-size: clamp(22px, 4vw, 32px);
+  font-weight: 700;
+  letter-spacing: -1px;
+  color: #232323;
+  margin-bottom: 10px;
+}
+.eb-newsletter p {
+  font-size: 14px;
+  color: #666;
+  margin-bottom: 28px;
+  line-height: 1.5;
+}
+.eb-nl-form { display: flex; flex-direction: column; gap: 10px; }
+.eb-nl-row { display: flex; gap: 8px; }
+@media (max-width: 500px) {
+  .eb-nl-row { flex-direction: column; }
+}
+.eb-nl-form input {
+  flex: 1;
+  border: 1px solid #ccc;
+  border-radius: 5px;
+  padding: 12px 16px;
+  font-size: 14px;
+  font-family: "Instrument Sans", sans-serif;
+  color: #232323;
+  background: #fff;
+  outline: none;
+  min-width: 0;
+}
+.eb-nl-form input::placeholder { color: #999; }
+.eb-nl-submit {
+  background: #307cf9;
+  color: #f4f4f4;
+  border: none;
+  border-radius: 5px;
+  padding: 12px 22px;
+  font-size: 14px;
+  font-weight: 700;
+  font-family: "Instrument Sans", sans-serif;
+  cursor: pointer;
+  white-space: nowrap;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.eb-nl-legal { font-size: 11px; color: #999; margin-top: 10px; line-height: 1.5; }
+</style>
+
+<div class="eb-page">
+
+  <div class="eb-section">
+    <div class="eb-section-header">
+      <h2>Vous aimerez peut-être aussi</h2>
+    </div>
+    <div class="eb-grid">
+      <div class="eb-card">
+        <img class="eb-card-img" src="https://exoboost.fr/cdn/shop/files/XPro5_1200x1200_2x_d71ac05e-5505-4a97-b20c-f6ce9677e7b5_535x.webp?v=1774264540" alt="Hypershell Pro X" onerror="this.style.background='#e0e0e0';this.removeAttribute('src')">
+        <div class="eb-card-body">
+          <div class="eb-card-title">Hypershell Pro X</div>
+          <div class="eb-card-price">1 199,00 €</div>
+        </div>
+      </div>
+      <div class="eb-card">
+        <img class="eb-card-img" src="https://exoboost.fr/cdn/shop/files/Altuo-de-dos_535x.jpg?v=1774544620" alt="ALTUO" onerror="this.style.background='#e0e0e0';this.removeAttribute('src')">
+        <div class="eb-card-body">
+          <div class="eb-card-title">ALTUO</div>
+          <div class="eb-card-price">2 990,00 €</div>
+        </div>
+      </div>
+      <div class="eb-card">
+        <img class="eb-card-img" src="https://exoboost.fr/cdn/shop/files/Bisko-768x1011_535x.jpg?v=1774544400" alt="BISKO" onerror="this.style.background='#e0e0e0';this.removeAttribute('src')">
+        <div class="eb-card-body">
+          <div class="eb-card-title">BISKO</div>
+          <div class="eb-card-price">990,00 €</div>
+        </div>
+      </div>
+      <div class="eb-card">
+        <img class="eb-card-img" src="https://exoboost.fr/cdn/shop/files/visuel-produit-every_535x.jpg?v=1774544518" alt="Every" onerror="this.style.background='#e0e0e0';this.removeAttribute('src')">
+        <div class="eb-card-body">
+          <div class="eb-card-title">Every</div>
+          <div class="eb-card-price">1 990,00 €</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="eb-location-wrap">
+    <div class="eb-location-banner">
+      <div>
+        <div class="eb-badge">Sans engagement</div>
+        <div class="eb-banner-title">Envie de le tester avant de vous lancer ?</div>
+        <div class="eb-banner-sub">Essayez l'Hypershell X Go en location.</div>
+      </div>
+      <a class="eb-cta-btn" href="https://exoboost.fr/pages/location-exosquelette">Louer un exosquelette Hypershell</a>
+    </div>
+  </div>
+
+  <div class="eb-divider"></div>
+
+  <div class="eb-newsletter">
+    <h2>Abonnez-vous à notre newsletter</h2>
+    <p>Promotions, nouveautés et soldes. Directement dans votre boîte mail.</p>
+    <div class="eb-nl-form">
+      <div class="eb-nl-row">
+        <input type="text" placeholder="Prénom" />
+        <input type="text" placeholder="Nom de famille" />
+      </div>
+      <div class="eb-nl-row">
+        <input type="email" placeholder="Adresse e-mail" style="flex:1" />
+        <button class="eb-nl-submit">
+          Soumettre
+          <svg width="14" height="14" viewBox="0 0 24 24"><path fill="currentColor" d="M22.707 11.293L15 3.586 13.586 5l6 6H2c-.553 0-1 .448-1 1s.447 1 1 1h17.586l-6 6L15 20.414l7.707-7.707c.391-.391.391-1.023 0-1.414z"/></svg>
+        </button>
+      </div>
+    </div>
+    <p class="eb-nl-legal">En vous inscrivant, vous acceptez de recevoir nos emails.<br>Désabonnement en un clic.</p>
+  </div>
+
+</div>

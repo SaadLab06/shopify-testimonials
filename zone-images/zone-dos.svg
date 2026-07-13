@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 260" fill="none">
+  <!-- Body silhouette -->
+  <!-- Head -->
+  <circle cx="100" cy="32" r="18" fill="#8BA3B8" opacity="0.5"/>
+  <!-- Neck -->
+  <rect x="93" y="50" width="14" height="12" rx="4" fill="#8BA3B8" opacity="0.5"/>
+  <!-- Torso -->
+  <path d="M68 62h64c4 0 7 3 7 7v70c0 4-3 7-7 7H68c-4 0-7-3-7-7V69c0-4 3-7 7-7z" fill="#8BA3B8" opacity="0.5"/>
+  <!-- Left arm -->
+  <path d="M61 68c-8 2-14 6-18 10l-12 30c-2 5 0 8 4 8l8-2 14-32c2-5 4-10 4-14z" fill="#8BA3B8" opacity="0.3"/>
+  <!-- Right arm -->
+  <path d="M139 68c8 2 14 6 18 10l12 30c2 5 0 8-4 8l-8-2-14-32c-2-5-4-10-4-14z" fill="#8BA3B8" opacity="0.3"/>
+  <!-- Left leg -->
+  <path d="M72 146h22v68c0 4-2 7-5 7H77c-3 0-5-3-5-7v-68z" fill="#8BA3B8" opacity="0.3"/>
+  <!-- Right leg -->
+  <path d="M106 146h22v68c0 4-2 7-5 7h-12c-3 0-5-3-5-7v-68z" fill="#8BA3B8" opacity="0.3"/>
+
+  <!-- HIGHLIGHT: Back/Dos area (spine region on torso) -->
+  <path d="M68 62h64c4 0 7 3 7 7v70c0 4-3 7-7 7H68c-4 0-7-3-7-7V69c0-4 3-7 7-7z" fill="#307CF9" opacity="0.85"/>
+  <!-- Spine detail lines -->
+  <line x1="100" y1="68" x2="100" y2="140" stroke="#fff" stroke-width="2" stroke-dasharray="4 3" opacity="0.6"/>
+  <circle cx="100" cy="75" r="3" fill="#fff" opacity="0.5"/>
+  <circle cx="100" cy="90" r="3" fill="#fff" opacity="0.5"/>
+  <circle cx="100" cy="105" r="3" fill="#fff" opacity="0.5"/>
+  <circle cx="100" cy="120" r="3" fill="#fff" opacity="0.5"/>
+  <circle cx="100" cy="135" r="3" fill="#fff" opacity="0.5"/>
+</svg>

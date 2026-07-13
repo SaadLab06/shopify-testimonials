@@ -1,0 +1,106 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "collection_zone_filters_zEnD3d": {
+      "type": "collection-zone-filters",
+      "blocks": {
+        "zone_D6aKpq": {
+          "type": "zone",
+          "settings": {
+            "zone_image": "shopify://shop_images/zone-membres-inferieurs_355dc20c-3df2-4ca8-8de6-7456c0f3ce90.png",
+            "zone_label": "Membres Inférieurs",
+            "zone_value": "Membres Inférieurs"
+          }
+        },
+        "zone_Mbc8Ne": {
+          "type": "zone",
+          "settings": {
+            "zone_image": "shopify://shop_images/spine.png",
+            "zone_label": "Dos",
+            "zone_value": "Dos"
+          }
+        },
+        "zone_MewBqz": {
+          "type": "zone",
+          "settings": {
+            "zone_image": "shopify://shop_images/zone-bras-epaules_9601f218-d1e9-4b2c-8668-37a978d7e27a.png",
+            "zone_label": "Bras - Épaules",
+            "zone_value": "Bras - Épaules"
+          }
+        },
+        "zone_LDtdRL": {
+          "type": "zone",
+          "settings": {
+            "zone_image": "shopify://shop_images/zone-cou-tete_c7b04b1a-e0fa-43ea-82a8-30f95904486a.png",
+            "zone_label": "Cou - Tête",
+            "zone_value": "Cou - Tête"
+          }
+        },
+        "zone_GGrHxx": {
+          "type": "zone",
+          "settings": {
+            "zone_image": "shopify://shop_images/zone-main-poignet_d09c7713-a9be-4178-a61e-ae6b87b9e4d8.png",
+            "zone_label": "Main - Poignet",
+            "zone_value": "Main - Poignet"
+          }
+        },
+        "zone_wFnU9H": {
+          "type": "zone",
+          "settings": {
+            "zone_image": "shopify://shop_images/zone-dos-bras-epaules_44c3533e-50a1-4b6a-8c43-d2f3da4401d4.png",
+            "zone_label": "Dos - Bras - Épaules",
+            "zone_value": "Dos - Bras - Épaules"
+          }
+        }
+      },
+      "block_order": [
+        "zone_D6aKpq",
+        "zone_Mbc8Ne",
+        "zone_MewBqz",
+        "zone_LDtdRL",
+        "zone_GGrHxx",
+        "zone_wFnU9H"
+      ],
+      "name": "Zone Body Filters",
+      "settings": {}
+    },
+    "main": {
+      "type": "collection-template",
+      "settings": {
+        "default_view_layout": "grid",
+        "collection_image_mode": "banner",
+        "show_breadcrumbs": false,
+        "image_overlay_color": "#000000",
+        "image_overlay_opacity": 40,
+        "grid": 2,
+        "grid_mobile": "1",
+        "rows": 6,
+        "show_collection_description": "top",
+        "show_vendor": false,
+        "sort_enable": true,
+        "collection_layout": "sidebar_fixed_left",
+        "collection_sidebar_filters": "default",
+        "group_array": "",
+        "collection_linklist": "",
+        "show_sidebar_vendors": false,
+        "show_collection_sidebar_sale": false,
+        "sidebar_collection_sale_collection": "",
+        "collection_sidebar_sale_title": "On Sale",
+        "sidebar_collection_product_count": 4,
+        "pagination_mode": "standart"
+      }
+    }
+  },
+  "order": [
+    "collection_zone_filters_zEnD3d",
+    "main"
+  ]
+}

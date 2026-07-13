@@ -1,0 +1,482 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Hub de Charge Hypershell &#8211; 4 Ports USB-C &#8211; ExoBoost</title>
+<meta name="description" content="Hub de charge 4 ports USB-C Hypershell. Rechargez 4 batteries simultan&#233;ment en 90 min. Compatible toutes batteries Hypershell S&#233;rie X. 69&#160;&#8364;.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --blue:#307CF9;--blue-dark:#005df6;--blue-light:#e8f0fe;
+  --orange:#EA0606;--text:#232323;--grey:rgba(35,35,35,.6);
+  --border:#e2e2e2;--bg:#f4f4f4;--white:#fff;
+  --radius:14px;--radius-sm:10px;--shadow:0 4px 24px rgba(48,124,249,.10);--shadow-lg:0 12px 40px rgba(48,124,249,.18);
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"Instrument Sans",sans-serif;background:var(--bg);color:var(--text);font-size:16px;line-height:1.5}
+a{text-decoration:none;color:inherit}
+img{max-width:100%;display:block}
+
+/* HEADER */
+.site-hd{background:#212121;padding:0 40px;height:72px;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:100}
+.hd-logo{font-size:1.4rem;font-weight:700;color:#f4f4f4;letter-spacing:1px}
+.hd-logo span{color:#307cf9}
+.hd-nav{display:flex;gap:24px}
+.hd-nav a{color:rgba(244,244,244,.75);font-size:.88rem;font-weight:500;transition:color .15s}
+.hd-nav a:hover{color:#307cf9}
+.hd-cta{background:#307cf9;color:#fff;padding:9px 20px;border-radius:8px;font-weight:700;font-size:.88rem;transition:background .15s}
+.hd-cta:hover{background:#005df6;color:#fff!important}
+@media(max-width:700px){.hd-nav{display:none}.site-hd{padding:0 16px}}
+
+/* BREADCRUMB */
+.bc{padding:12px 40px;font-size:.82rem;color:rgba(35,35,35,.55);display:flex;gap:6px;align-items:center;background:#fff;border-bottom:1px solid var(--border)}
+.bc a{color:rgba(35,35,35,.55)}.bc a:hover{color:#307cf9}.bc .sep{opacity:.4}
+
+/* PRODUCT LAYOUT */
+.product-wrap{max-width:1320px;margin:0 auto;padding:0 40px}
+.product-grid{display:grid;grid-template-columns:1fr 1fr;gap:48px;padding:40px 0 0}
+@media(max-width:900px){.product-grid{grid-template-columns:1fr;gap:0;padding:24px 0 0}.product-wrap{padding:0 16px}.bc{padding:12px 16px}}
+
+/* GALLERY */
+.pg-gallery{position:sticky;top:80px;height:calc(100vh - 80px);overflow:hidden}
+.pg-main{background:#fff;border-radius:var(--radius);border:1px solid var(--border);height:480px;display:flex;align-items:center;justify-content:center;margin-bottom:14px;box-shadow:var(--shadow);position:relative;overflow:hidden}
+.pg-badge{position:absolute;top:14px;left:14px;background:#307cf9;color:#fff;font-size:.7rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;padding:5px 12px;border-radius:20px}
+.pg-badge-promo{position:absolute;top:14px;right:14px;background:#EA0606;color:#fff;font-size:.7rem;font-weight:700;padding:5px 12px;border-radius:20px}
+.pg-thumbs{display:flex;gap:10px}
+.pg-thumb{width:72px;height:72px;border-radius:10px;border:2px solid transparent;background:#fff;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:border-color .15s;box-shadow:0 2px 8px rgba(0,0,0,.07);overflow:hidden}
+.pg-thumb.on{border-color:#307cf9}
+.pg-thumb:hover:not(.on){border-color:rgba(48,124,249,.4)}
+@media(max-width:900px){.pg-gallery{position:relative;top:0;height:auto;margin-bottom:24px}.pg-main{height:340px}}
+
+/* PRODUCT META */
+.pg-meta{padding:0 0 60px}
+.pg-eyebrow{font-size:.73rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:#307cf9;margin-bottom:8px}
+.pg-meta h1{font-size:2.2rem;font-weight:700;letter-spacing:-.5px;line-height:1.1;margin-bottom:10px}
+.pg-stars{display:flex;align-items:center;gap:8px;margin-bottom:18px;color:rgba(35,35,35,.6);font-size:.88rem}
+.pg-stars .st{color:#f59e0b;font-size:1rem;letter-spacing:1px}
+.pg-stars a{color:#307cf9;font-weight:600}
+.pg-price-row{display:flex;align-items:baseline;gap:12px;margin-bottom:8px}
+.pg-price{font-size:2.2rem;font-weight:700;color:var(--text);letter-spacing:-.5px}
+.pg-price-original{font-size:1.2rem;color:rgba(35,35,35,.4);text-decoration:line-through;font-weight:500}
+.pg-price-tax{font-size:.88rem;color:rgba(35,35,35,.55)}
+.pg-desc-box{background:#fff;border:1px solid var(--border);border-radius:12px;padding:20px 24px;margin-bottom:24px}
+.pg-desc-box h2{font-size:1.05rem;font-weight:700;margin-bottom:8px}
+.pg-desc-box p{font-size:.92rem;line-height:1.65;color:rgba(35,35,35,.8)}
+
+/* VARIANTS */
+.pg-var-label{font-size:.78rem;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:rgba(35,35,35,.55);margin-bottom:10px}
+.pg-var-btns{display:flex;gap:10px;margin-bottom:24px;flex-wrap:wrap}
+.pg-var-btn{padding:10px 20px;border:1.5px solid var(--border);border-radius:9px;background:#fff;font-family:"Instrument Sans",sans-serif;font-size:.9rem;font-weight:600;cursor:pointer;transition:all .15s;display:flex;flex-direction:column;align-items:center;gap:3px}
+.pg-var-btn .vb-name{font-size:.9rem;font-weight:700}
+.pg-var-btn .vb-price{font-size:.78rem;color:rgba(35,35,35,.55);font-weight:500}
+.pg-var-btn.on{border-color:#307cf9;background:#e8f0fe;color:#307cf9}
+.pg-var-btn.on .vb-price{color:#307cf9}
+.pg-var-btn:hover:not(.on){border-color:#307cf9}
+
+/* ADD TO CART */
+.pg-add{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;padding:17px 24px;background:#307cf9;color:#fff;border:none;border-radius:50px;font-family:"Instrument Sans",sans-serif;font-size:.95rem;font-weight:700;cursor:pointer;transition:background .15s,box-shadow .2s;box-shadow:0 4px 16px rgba(48,124,249,.3);margin-bottom:12px;text-decoration:none}
+.pg-add:hover{background:#005df6;box-shadow:0 6px 20px rgba(48,124,249,.4)}
+
+/* TRUST */
+.pg-trust{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:24px}
+.pg-trust-pill{display:flex;align-items:center;gap:6px;padding:8px 14px;background:#fff;border:1.5px solid #e2e2e2;border-radius:9px;font-size:.8rem;font-weight:500;color:rgba(35,35,35,.7)}
+
+/* INCLUDED */
+.pg-included{background:#fff;border:1px solid var(--border);border-radius:12px;overflow:hidden}
+.pg-inc-row{display:flex;align-items:center;gap:14px;padding:12px 18px;border-bottom:1px solid var(--border);font-size:.88rem;font-weight:500}
+.pg-inc-row:last-child{border-bottom:none}
+.pg-inc-icon{width:32px;height:32px;background:#e8f0fe;border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:.95rem;flex-shrink:0}
+
+/* EBX TABS */
+.ebx-section{font-family:"Instrument Sans",sans-serif;background:#f4f4f4;padding:48px 0}
+.ebx-section *,.ebx-section *::before,.ebx-section *::after{box-sizing:border-box;margin:0;padding:0}
+.ebx-inner{max-width:1320px;margin:0 auto;padding:0 40px}
+@media(max-width:680px){.ebx-inner{padding:0 16px}.ebx-section{padding:32px 0 48px}}
+@media(max-width:749px){.ebx-section{margin-left:calc(-50vw + 50%);width:100vw;padding:32px 0 48px}.ebx-inner{padding:0 16px}}
+
+.ebx-tw{font-family:"Instrument Sans",sans-serif;width:100%;background:#fff;border:1px solid #e2e2e2;border-radius:14px;overflow:hidden;margin-bottom:32px}
+.ebx-tw-bar{display:flex;border-bottom:1px solid #e2e2e2;overflow-x:auto;scrollbar-width:none;background:#fff}
+.ebx-tw-bar::-webkit-scrollbar{display:none}
+.ebx-tw-btn{padding:18px 26px;font-family:inherit;font-size:17px;font-weight:600;color:rgba(35,35,35,.48);background:none;border:none;border-bottom:2.5px solid transparent;white-space:nowrap;cursor:pointer;transition:color .15s,border-color .15s;margin-bottom:-1px}
+.ebx-tw-btn.on{color:#307cf9;border-bottom-color:#307cf9}
+.ebx-tw-btn:hover:not(.on){color:#232323}
+.ebx-tw-pane{display:none}.ebx-tw-pane.on{display:block}
+
+/* RTE pane */
+.ebx-rte-pane{padding:32px 36px;color:#232323}
+@media(max-width:600px){.ebx-rte-pane{padding:22px 18px}}
+.ebx-rte-pane h2{font-size:26px;font-weight:700;letter-spacing:-.3px;margin-bottom:16px}
+.ebx-rte-pane h3{font-size:20px;font-weight:700;margin:22px 0 12px}
+.ebx-rte-pane p{font-size:18px;line-height:1.75;margin-bottom:12px}
+.ebx-rte-pane ul{padding-left:28px!important;margin:16px 0!important;list-style:disc!important}
+.ebx-rte-pane ul li{margin-bottom:10px;font-size:18px;line-height:1.6;display:list-item!important;list-style-type:disc!important}
+.ebx-rte-pane ul li::marker{color:#307cf9}
+.ebx-rte-pane .note{margin-top:20px;font-size:16px;color:rgba(35,35,35,.6)}
+.ebx-rte-pane .note strong{color:#232323}
+
+/* Specs table pane */
+.ebx-specs-pane{padding:32px 36px}
+@media(max-width:600px){.ebx-specs-pane{padding:22px 18px}}
+.ebx-specs-pane h3{font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#307cf9;margin-bottom:16px}
+.specs-table{width:100%;border-collapse:collapse;margin-bottom:24px}
+.specs-table th{background:#307cf9;color:#fff;padding:12px 16px;text-align:left;font-size:13px;letter-spacing:.06em;text-transform:uppercase}
+.specs-table th:first-child{border-radius:10px 0 0 0}.specs-table th:last-child{border-radius:0 10px 0 0}
+.specs-table td{padding:11px 16px;border-bottom:1px solid #e2e2e2;font-size:16px}
+.specs-table tr:hover td{background:#f5f9ff}
+.specs-table td:first-child{color:rgba(35,35,35,.6);width:50%}
+.specs-table td:last-child{font-weight:600}
+
+/* Box content pane */
+.ebx-box-pane{padding:32px 36px}
+.box-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:16px;margin-top:16px}
+.box-item{background:#fff;border:1.5px solid #e2e2e2;border-radius:12px;padding:20px 16px;text-align:center}
+.box-item .bi-icon{font-size:2rem;margin-bottom:10px}
+.box-item .bi-name{font-size:.88rem;font-weight:600;color:#232323}
+.box-item .bi-qty{font-size:.78rem;color:rgba(35,35,35,.5);margin-top:3px}
+
+/* Reviews */
+.ebx-rv{background:#fff;border:1px solid #e2e2e2;border-radius:14px;overflow:hidden;margin-top:32px}
+.ebx-rv-intro{padding:28px 32px 20px;border-bottom:1px solid #e2e2e2;text-align:center}
+.ebx-rv-intro h2{font-size:26px;font-weight:700;letter-spacing:-.3px;margin:0 0 8px;line-height:1.25}
+.ebx-rv-intro p{font-size:16px;color:rgba(35,35,35,.6);margin:0}
+.ebx-rv-head{padding:28px 32px;border-bottom:1px solid #e2e2e2;display:grid;grid-template-columns:minmax(240px,320px) 1fr;gap:40px;align-items:center}
+@media(max-width:780px){.ebx-rv-head{grid-template-columns:1fr;gap:24px;padding:20px}}
+.ebx-rv-score{display:flex;align-items:center;gap:18px}
+.ebx-rv-score-big{font-size:56px;font-weight:700;letter-spacing:-2px;line-height:1}
+.ebx-rv-score-stars{color:#f59e0b;font-size:22px;letter-spacing:2px;margin:6px 0}
+.ebx-rv-score-count{font-size:16px;color:rgba(35,35,35,.6)}
+.ebx-rv-dist{flex:1;display:flex;flex-direction:column;gap:8px}
+.ebx-rv-dist-row{display:grid;grid-template-columns:44px 1fr 44px;gap:12px;align-items:center;font-size:15px;color:rgba(35,35,35,.7)}
+.ebx-rv-dist-bar{height:8px;background:#e2e2e2;border-radius:4px;overflow:hidden}
+.ebx-rv-dist-fill{height:100%;background:#f59e0b;border-radius:4px}
+.ebx-rv-dist-count{text-align:right;font-size:15px}
+.ebx-rv-list{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:#e2e2e2}
+@media(max-width:900px){.ebx-rv-list{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:560px){.ebx-rv-list{grid-template-columns:1fr}}
+.ebx-rv-card{background:#fff;padding:26px 28px;display:flex;flex-direction:column;gap:12px}
+.ebx-rv-card-head{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.ebx-rv-card-stars{color:#f59e0b;font-size:18px;letter-spacing:1px}
+.ebx-rv-card-verif{display:inline-flex;align-items:center;gap:5px;font-size:12px;color:#16a34a;font-weight:600;background:#f0fdf4;padding:3px 9px;border-radius:20px}
+.ebx-rv-card-text{font-size:16px;line-height:1.65;color:#232323;flex:1}
+.ebx-rv-card-meta{display:flex;align-items:center;justify-content:space-between;gap:10px;padding-top:10px;border-top:1px solid #f4f4f4}
+.ebx-rv-card-author{font-size:15px;font-weight:700}
+.ebx-rv-card-loc{font-size:13px;color:rgba(35,35,35,.6)}
+.ebx-rv-card-date{font-size:13px;color:rgba(35,35,35,.6)}
+.ebx-rv-footer{padding:24px 32px 40px;border-top:1px solid #e2e2e2;text-align:center;background:#fff}
+.ebx-rv-more{display:inline-flex;align-items:center;gap:8px;padding:13px 28px;background:transparent;border:1.5px solid #e2e2e2;border-radius:10px;font-family:"Instrument Sans",sans-serif;font-size:16px;font-weight:700;color:#232323;cursor:pointer;transition:all .15s}
+.ebx-rv-more:hover{border-color:#307cf9;color:#307cf9}
+
+/* Compatible banner */
+.compat-banner{margin-bottom:24px;background:linear-gradient(135deg,#e8f0fe,#d4e6fe);border:1.5px solid #307cf9;border-radius:12px;padding:14px 18px;display:flex;align-items:center;gap:12px;font-size:.9rem;color:#1346a0;font-weight:600}
+.compat-banner svg{flex-shrink:0;color:#307cf9}
+
+@media(max-width:560px){.ebx-tw-btn{padding:12px 14px;font-size:14px}}
+</style>
+</head>
+<body>
+<header class="site-hd">
+  <a href="/" class="hd-logo">exo<span>boost</span></a>
+  <nav class="hd-nav">
+    <a href="/">Accueil</a>
+    <a href="/collections/all">Exosquelettes</a>
+    <a href="/collections/accessoires">Accessoires</a>
+    <a href="/pages/contact">Contact</a>
+  </nav>
+  <a href="/pages/contact" class="hd-cta hd-nav">Commander</a>
+</header>
+<div class="bc"><a href="/">Accueil</a><span class="sep"> &rsaquo; </span><a href="/collections/accessoires">Accessoires</a><span class="sep"> &rsaquo; </span>Hub de Charge 4 Ports</div>
+
+<div class="product-wrap">
+<div class="product-grid">
+
+  <!-- GALLERY -->
+  <div class="pg-gallery">
+    <div class="pg-main" id="pg-main">
+      <svg viewBox="0 0 300 300" xmlns="http://www.w3.org/2000/svg" width="240" height="240">
+  <defs><linearGradient id="hg1" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#e8f0fe"/><stop offset="100%" stop-color="#c8dcfd"/></linearGradient></defs>
+  <rect width="300" height="300" fill="url(#hg1)" rx="16"/>
+  <!-- Hub body -->
+  <rect x="60" y="100" width="180" height="100" rx="18" fill="#0d2b45"/>
+  <rect x="60" y="100" width="180" height="18" rx="18" fill="#307CF9" opacity=".8"/>
+  <!-- 4 ports -->
+  <rect x="80" y="148" width="22" height="28" rx="4" fill="#1a3d6b"/>
+  <rect x="83" y="151" width="16" height="22" rx="3" fill="#307CF9" opacity=".4"/>
+  <rect x="118" y="148" width="22" height="28" rx="4" fill="#1a3d6b"/>
+  <rect x="121" y="151" width="16" height="22" rx="3" fill="#307CF9" opacity=".4"/>
+  <rect x="156" y="148" width="22" height="28" rx="4" fill="#1a3d6b"/>
+  <rect x="159" y="151" width="16" height="22" rx="3" fill="#307CF9" opacity=".4"/>
+  <rect x="194" y="148" width="22" height="28" rx="4" fill="#1a3d6b"/>
+  <rect x="197" y="151" width="16" height="22" rx="3" fill="#307CF9" opacity=".4"/>
+  <!-- USB-C labels -->
+  <text x="91" y="188" text-anchor="middle" fill="rgba(255,255,255,.5)" font-size="6" font-family="sans-serif">C</text>
+  <text x="129" y="188" text-anchor="middle" fill="rgba(255,255,255,.5)" font-size="6" font-family="sans-serif">C</text>
+  <text x="167" y="188" text-anchor="middle" fill="rgba(255,255,255,.5)" font-size="6" font-family="sans-serif">C</text>
+  <text x="205" y="188" text-anchor="middle" fill="rgba(255,255,255,.5)" font-size="6" font-family="sans-serif">C</text>
+  <!-- LED indicator -->
+  <circle cx="150" cy="113" r="4" fill="#7eeaff" opacity=".9"/>
+  <circle cx="150" cy="113" r="8" fill="#7eeaff" opacity=".15"/>
+  <!-- Cable going in -->
+  <path d="M150 200 L150 230 Q150 240 140 240 L80 240" stroke="#307CF9" stroke-width="4" fill="none" stroke-linecap="round" opacity=".5"/>
+  <!-- "4 PORTS" label -->
+  <text x="150" y="270" text-anchor="middle" fill="#307CF9" font-size="13" font-weight="700" font-family="sans-serif">4 PORTS USB-C</text>
+</svg>
+      <div class="pg-badge">Accessoire officiel</div>
+    </div>
+    <div class="pg-thumbs">
+      <div class="pg-thumb on" onclick="pgThumb(0,this)"><svg viewBox="0 0 300 300" xmlns="http://www.w3.org/2000/svg" width="240" height="240">
+  <defs><linearGradient id="hg1" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#e8f0fe"/><stop offset="100%" stop-color="#c8dcfd"/></linearGradient></defs>
+  <rect width="300" height="300" fill="url(#hg1)" rx="16"/>
+  <!-- Hub body -->
+  <rect x="60" y="100" width="180" height="100" rx="18" fill="#0d2b45"/>
+  <rect x="60" y="100" width="180" height="18" rx="18" fill="#307CF9" opacity=".8"/>
+  <!-- 4 ports -->
+  <rect x="80" y="148" width="22" height="28" rx="4" fill="#1a3d6b"/>
+  <rect x="83" y="151" width="16" height="22" rx="3" fill="#307CF9" opacity=".4"/>
+  <rect x="118" y="148" width="22" height="28" rx="4" fill="#1a3d6b"/>
+  <rect x="121" y="151" width="16" height="22" rx="3" fill="#307CF9" opacity=".4"/>
+  <rect x="156" y="148" width="22" height="28" rx="4" fill="#1a3d6b"/>
+  <rect x="159" y="151" width="16" height="22" rx="3" fill="#307CF9" opacity=".4"/>
+  <rect x="194" y="148" width="22" height="28" rx="4" fill="#1a3d6b"/>
+  <rect x="197" y="151" width="16" height="22" rx="3" fill="#307CF9" opacity=".4"/>
+  <!-- USB-C labels -->
+  <text x="91" y="188" text-anchor="middle" fill="rgba(255,255,255,.5)" font-size="6" font-family="sans-serif">C</text>
+  <text x="129" y="188" text-anchor="middle" fill="rgba(255,255,255,.5)" font-size="6" font-family="sans-serif">C</text>
+  <text x="167" y="188" text-anchor="middle" fill="rgba(255,255,255,.5)" font-size="6" font-family="sans-serif">C</text>
+  <text x="205" y="188" text-anchor="middle" fill="rgba(255,255,255,.5)" font-size="6" font-family="sans-serif">C</text>
+  <!-- LED indicator -->
+  <circle cx="150" cy="113" r="4" fill="#7eeaff" opacity=".9"/>
+  <circle cx="150" cy="113" r="8" fill="#7eeaff" opacity=".15"/>
+  <!-- Cable going in -->
+  <path d="M150 200 L150 230 Q150 240 140 240 L80 240" stroke="#307CF9" stroke-width="4" fill="none" stroke-linecap="round" opacity=".5"/>
+  <!-- "4 PORTS" label -->
+  <text x="150" y="270" text-anchor="middle" fill="#307CF9" font-size="13" font-weight="700" font-family="sans-serif">4 PORTS USB-C</text>
+</svg></div>
+      <div class="pg-thumb" onclick="pgThumb(1,this)"><svg viewBox="0 0 300 300" xmlns="http://www.w3.org/2000/svg" width="240" height="240">
+  <defs><linearGradient id="hg2" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#e8f0fe"/><stop offset="100%" stop-color="#c8dcfd"/></linearGradient></defs>
+  <rect width="300" height="300" fill="url(#hg2)" rx="16"/>
+  <!-- Top view hub -->
+  <rect x="70" y="80" width="160" height="140" rx="20" fill="#0d2b45"/>
+  <!-- Port holes top view -->
+  <rect x="86" y="96" width="30" height="40" rx="5" fill="#1a3d6b"/>
+  <rect x="89" y="99" width="24" height="34" rx="4" fill="#307CF9" opacity=".25"/>
+  <rect x="136" y="96" width="30" height="40" rx="5" fill="#1a3d6b"/>
+  <rect x="139" y="99" width="24" height="34" rx="4" fill="#307CF9" opacity=".25"/>
+  <rect x="86" y="154" width="30" height="40" rx="5" fill="#1a3d6b"/>
+  <rect x="89" y="157" width="24" height="34" rx="4" fill="#307CF9" opacity=".25"/>
+  <rect x="136" y="154" width="30" height="40" rx="5" fill="#1a3d6b"/>
+  <rect x="139" y="157" width="24" height="34" rx="4" fill="#307CF9" opacity=".25"/>
+  <!-- Size label -->
+  <text x="195" y="110" fill="rgba(255,255,255,.4)" font-size="9" font-family="sans-serif" text-anchor="middle">240mm</text>
+  <line x1="178" y1="80" x2="178" y2="220" stroke="rgba(255,255,255,.2)" stroke-width="1" stroke-dasharray="3,3"/>
+  <text x="150" y="268" text-anchor="middle" fill="#307CF9" font-size="13" font-weight="700" font-family="sans-serif">Vue dessus &middot; 70 g</text>
+</svg></div>
+    </div>
+  </div>
+
+  <!-- META -->
+  <div class="pg-meta">
+    <div class="pg-eyebrow">Accessoire Hypershell S&#233;rie X</div>
+    <h1>Hub de Charge<br>&#224; 4 Ports</h1>
+    <div class="pg-stars">
+      <span class="st">&#9733;&#9733;&#9733;&#9733;&#9733;</span>
+      <span>4,8 / 5</span>
+      <a href="#reviews"> &#8212; 19 avis v&#233;rifi&#233;s</a>
+    </div>
+    <div class="pg-price-row">
+      <div class="pg-price">69 &#8364;</div>
+    </div>
+    <div class="pg-price-tax">TTC &middot; Livraison 2 &#224; 10 jours ouvrables</div>
+
+    <div class="pg-desc-box" style="margin-top:16px">
+      <h2>Chargez 4 batteries simultan&#233;ment</h2>
+      <p>Le hub 4 ports Hypershell vous permet de recharger jusqu&rsquo;&#224; 4 batteries en une seule nuit, depuis une unique prise USB-C. Compact, l&#233;ger (70&#160;g) et compatible avec tous les chargeurs USB-C PD.</p>
+    </div>
+
+    <div class="compat-banner">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>
+      Compatible avec <strong style="margin:0 4px">toutes les batteries Hypershell S&#233;rie X</strong>
+    </div>
+
+    <a href="/pages/contact" class="pg-add">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+      Ajouter au panier &#8212; 69 &#8364;
+    </a>
+
+    <div class="pg-trust">
+      <div class="pg-trust-pill">&#128666; Exp&#233;dition 2&#8211;10 j ouvrables</div>
+      <div class="pg-trust-pill">&#9989; Garantie Hypershell</div>
+      <div class="pg-trust-pill">&#9889; USB-C PD Protocol</div>
+      <div class="pg-trust-pill">&#10052;&#65039; &#8722;20&#176; &#224; +60&#176;C</div>
+    </div>
+
+    <div class="pg-var-label" style="margin-bottom:10px">Contenu de la bo&#238;te</div>
+    <div class="pg-included">
+      <div class="pg-inc-row"><div class="pg-inc-icon">&#9889;</div>Hub de charge 4 ports &#215;1</div>
+      <div class="pg-inc-row"><div class="pg-inc-icon">&#128214;</div>Manuel d&#8217;utilisation &#215;1</div>
+    </div>
+    <p style="margin-top:10px;font-size:.82rem;color:rgba(35,35,35,.5)">Le chargeur Hypershell 65W est vendu s&#233;par&#233;ment.</p>
+  </div>
+</div>
+</div>
+
+<!-- TABS -->
+<div class="ebx-section">
+<div class="ebx-inner">
+<div class="ebx-tw">
+  <div class="ebx-tw-bar">
+    <button class="ebx-tw-btn on" onclick="ebxTab(0,this)">Description</button>
+    <button class="ebx-tw-btn" onclick="ebxTab(1,this)">Sp&#233;cifications</button>
+    <button class="ebx-tw-btn" onclick="ebxTab(2,this)">Contenu bo&#238;te</button>
+    <button class="ebx-tw-btn" onclick="ebxScrollRev(this)">Avis (19)</button>
+  </div>
+
+  <div class="ebx-tw-pane on" id="ebx-p0">
+    <div class="ebx-rte-pane">
+      <h2>Charge multiple sans tracas.</h2>
+      <p>Le Hub de Charge Hypershell &#224; 4 ports r&#233;pond &#224; un besoin simple : recharger plusieurs batteries en une nuit, sans multiplier les prises. Que vous rentrez d&#8217;une randonn&#233;e multi-jours ou que vous g&#233;rez un parc d&rsquo;exosquelettes pour une &#233;quipe, ce hub centralise tout.</p>
+      <h3>Compact et l&#233;ger</h3>
+      <p>Avec seulement 70&#160;g et des dimensions compactes (240&#160;&#215;&#160;350&#160;&#215;&#160;170&#160;mm), le hub se glisse dans n&#8217;importe quel sac. Il ne n&#233;cessite qu&#8217;une seule prise secteur et une seule source USB-C pour alimenter les 4 sorties simultan&#233;ment.</p>
+      <h3>Pourquoi l&rsquo;utiliser&#160;?</h3>
+      <ul>
+        <li>Rechargez 4 batteries Hypershell en une seule nuit (90&#160;min par batterie avec chargeur 65W)</li>
+        <li>Compatible avec tous les chargeurs USB-C PD : 5V, 9V, 12V</li>
+        <li>Une seule prise pour tout le parc de batteries</li>
+        <li>R&#233;sistant aux temp&#233;ratures extr&#234;mes (-20&#176; &#224; +60&#176;C)</li>
+        <li>Id&#233;al pour les randonn&#233;es multi-jours, les &#233;quipes et les pros</li>
+      </ul>
+      <p class="note"><strong>Compatible avec&#160;:</strong> toutes les batteries Hypershell S&#233;rie X (Standard et Anti-Froid Pro). Ne n&#233;cessite pas le chargeur Hypershell 65W mais est optimis&#233; avec celui-ci.</p>
+    </div>
+  </div>
+
+  <div class="ebx-tw-pane" id="ebx-p1">
+    <div class="ebx-specs-pane">
+      <h3>Sp&#233;cifications techniques</h3>
+      <table class="specs-table">
+        <thead><tr><th>Param&#232;tre</th><th>Valeur</th></tr></thead>
+        <tbody>
+          <tr><td>Mod&#232;le</td><td>ACH-65PD-4PT</td></tr>
+          <tr><td>Dimensions</td><td>240 &#215; 350 &#215; 170 mm</td></tr>
+          <tr><td>Poids net</td><td>70 g</td></tr>
+          <tr><td>Entr&#233;e</td><td>5&#8211;20 V AC &middot; 65 W &middot; 3 250 mA</td></tr>
+          <tr><td>Sortie</td><td>16,8 V DC Max</td></tr>
+          <tr><td>Nombre de ports</td><td>4 ports USB-C</td></tr>
+          <tr><td>Protocole</td><td>PD (Power Delivery)</td></tr>
+          <tr><td>Temp. fonctionnement</td><td>&#8722;20&#176; &#224; +60&#176;C</td></tr>
+          <tr><td>Temp. de charge</td><td>0&#176; &#224; +40&#176;C</td></tr>
+          <tr><td>Temps de charge</td><td>90 min par batterie (chargeur 65W)</td></tr>
+          <tr><td>Chargeurs support&#233;s</td><td>Hypershell 65W / USB-C 5V, 9V, 12V PD</td></tr>
+          <tr><td>Compatibilit&#233;</td><td>Toutes batteries Hypershell S&#233;rie X</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class="ebx-tw-pane" id="ebx-p2">
+    <div class="ebx-box-pane">
+      <h3 style="font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#307cf9;margin-bottom:16px">Contenu de la bo&#238;te</h3>
+      <div class="box-grid">
+        <div class="box-item"><div class="bi-icon">&#9889;</div><div class="bi-name">Hub 4 ports</div><div class="bi-qty">&#215;1</div></div>
+        <div class="box-item"><div class="bi-icon">&#128214;</div><div class="bi-name">Manuel</div><div class="bi-qty">&#215;1</div></div>
+      </div>
+      <p style="margin-top:16px;font-size:.88rem;color:rgba(35,35,35,.55)">Le chargeur Hypershell 65W et les batteries sont vendus s&#233;par&#233;ment.</p>
+    </div>
+  </div>
+</div>
+
+<!-- REVIEWS -->
+<div class="ebx-rv" id="reviews">
+  <div class="ebx-rv-intro">
+    <h2>Les avis clients sur le Hub de Charge</h2>
+    <p>Avis authentiques v&#233;rifi&#233;s</p>
+  </div>
+  <div class="ebx-rv-head">
+    <div class="ebx-rv-score">
+      <div class="ebx-rv-score-big">4,8</div>
+      <div>
+        <div class="ebx-rv-score-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+        <div class="ebx-rv-score-count">19 avis v&#233;rifi&#233;s</div>
+      </div>
+    </div>
+    <div class="ebx-rv-dist">
+      <div class="ebx-rv-dist-row"><span>5 &#9733;</span><div class="ebx-rv-dist-bar"><div class="ebx-rv-dist-fill" style="width:84%"></div></div><span class="ebx-rv-dist-count">16</span></div>
+      <div class="ebx-rv-dist-row"><span>4 &#9733;</span><div class="ebx-rv-dist-bar"><div class="ebx-rv-dist-fill" style="width:10%"></div></div><span class="ebx-rv-dist-count">2</span></div>
+      <div class="ebx-rv-dist-row"><span>3 &#9733;</span><div class="ebx-rv-dist-bar"><div class="ebx-rv-dist-fill" style="width:5%"></div></div><span class="ebx-rv-dist-count">1</span></div>
+      <div class="ebx-rv-dist-row"><span>2 &#9733;</span><div class="ebx-rv-dist-bar"><div class="ebx-rv-dist-fill" style="width:0%"></div></div><span class="ebx-rv-dist-count">0</span></div>
+      <div class="ebx-rv-dist-row"><span>1 &#9733;</span><div class="ebx-rv-dist-bar"><div class="ebx-rv-dist-fill" style="width:0%"></div></div><span class="ebx-rv-dist-count">0</span></div>
+    </div>
+  </div>
+  <div class="ebx-rv-list"><div class="ebx-rv-card">
+      <div class="ebx-rv-card-head"><span class="ebx-rv-card-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</span><span class="ebx-rv-card-verif"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" style="width:13px;height:13px"><polyline points="20 6 9 17 4 12"></polyline></svg> V&#233;rifi&#233;</span></div>
+      <div style="font-size:.72rem;color:#307cf9;font-weight:600;text-transform:uppercase;letter-spacing:.06em;margin-bottom:4px">Hub 4 ports</div>
+      <div class="ebx-rv-card-text">Exactement ce qu'il fallait pour charger mes 4 batteries pendant la nuit. Compact, tient dans la poche, rien à redire. La livraison ExoBoost a été rapide.</div>
+      <div class="ebx-rv-card-meta"><span class="ebx-rv-card-author">Pierre L.</span><span class="ebx-rv-card-loc">Randonnée, Grenoble</span><span class="ebx-rv-card-date">Il y a 3 semaines</span></div>
+    </div><div class="ebx-rv-card">
+      <div class="ebx-rv-card-head"><span class="ebx-rv-card-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</span><span class="ebx-rv-card-verif"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" style="width:13px;height:13px"><polyline points="20 6 9 17 4 12"></polyline></svg> V&#233;rifi&#233;</span></div>
+      <div style="font-size:.72rem;color:#307cf9;font-weight:600;text-transform:uppercase;letter-spacing:.06em;margin-bottom:4px">Hub 4 ports</div>
+      <div class="ebx-rv-card-text">Je pars souvent en autonomie plusieurs jours avec mon Hypershell X Pro. Le hub me permet de tout recharger en une seule prise USB-C. Parfait.</div>
+      <div class="ebx-rv-card-meta"><span class="ebx-rv-card-author">Sophie M.</span><span class="ebx-rv-card-loc">Trail, Chamonix</span><span class="ebx-rv-card-date">Il y a 1 mois</span></div>
+    </div><div class="ebx-rv-card">
+      <div class="ebx-rv-card-head"><span class="ebx-rv-card-stars">&#9733;&#9733;&#9733;&#9733;&#9734;</span><span class="ebx-rv-card-verif"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" style="width:13px;height:13px"><polyline points="20 6 9 17 4 12"></polyline></svg> V&#233;rifi&#233;</span></div>
+      <div style="font-size:.72rem;color:#307cf9;font-weight:600;text-transform:uppercase;letter-spacing:.06em;margin-bottom:4px">Hub 4 ports</div>
+      <div class="ebx-rv-card-text">Très bon produit. La taille est vraiment surprenante vu les 4 ports. Juste dommage que le chargeur 65W ne soit pas inclus, mais le hub en lui-même est top.</div>
+      <div class="ebx-rv-card-meta"><span class="ebx-rv-card-author">André T.</span><span class="ebx-rv-card-loc">Usage quotidien</span><span class="ebx-rv-card-date">Il y a 2 mois</span></div>
+    </div></div>
+  <div class="ebx-rv-footer"><button class="ebx-rv-more">Voir plus d&rsquo;avis (16 restants)</button></div>
+</div>
+</div>
+</div>
+
+<script>
+var SVGS=[`<svg viewBox="0 0 300 300" xmlns="http://www.w3.org/2000/svg" width="240" height="240">
+  <defs><linearGradient id="hg1" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#e8f0fe"/><stop offset="100%" stop-color="#c8dcfd"/></linearGradient></defs>
+  <rect width="300" height="300" fill="url(#hg1)" rx="16"/>
+  <!-- Hub body -->
+  <rect x="60" y="100" width="180" height="100" rx="18" fill="#0d2b45"/>
+  <rect x="60" y="100" width="180" height="18" rx="18" fill="#307CF9" opacity=".8"/>
+  <!-- 4 ports -->
+  <rect x="80" y="148" width="22" height="28" rx="4" fill="#1a3d6b"/>
+  <rect x="83" y="151" width="16" height="22" rx="3" fill="#307CF9" opacity=".4"/>
+  <rect x="118" y="148" width="22" height="28" rx="4" fill="#1a3d6b"/>
+  <rect x="121" y="151" width="16" height="22" rx="3" fill="#307CF9" opacity=".4"/>
+  <rect x="156" y="148" width="22" height="28" rx="4" fill="#1a3d6b"/>
+  <rect x="159" y="151" width="16" height="22" rx="3" fill="#307CF9" opacity=".4"/>
+  <rect x="194" y="148" width="22" height="28" rx="4" fill="#1a3d6b"/>
+  <rect x="197" y="151" width="16" height="22" rx="3" fill="#307CF9" opacity=".4"/>
+  <!-- USB-C labels -->
+  <text x="91" y="188" text-anchor="middle" fill="rgba(255,255,255,.5)" font-size="6" font-family="sans-serif">C</text>
+  <text x="129" y="188" text-anchor="middle" fill="rgba(255,255,255,.5)" font-size="6" font-family="sans-serif">C</text>
+  <text x="167" y="188" text-anchor="middle" fill="rgba(255,255,255,.5)" font-size="6" font-family="sans-serif">C</text>
+  <text x="205" y="188" text-anchor="middle" fill="rgba(255,255,255,.5)" font-size="6" font-family="sans-serif">C</text>
+  <!-- LED indicator -->
+  <circle cx="150" cy="113" r="4" fill="#7eeaff" opacity=".9"/>
+  <circle cx="150" cy="113" r="8" fill="#7eeaff" opacity=".15"/>
+  <!-- Cable going in -->
+  <path d="M150 200 L150 230 Q150 240 140 240 L80 240" stroke="#307CF9" stroke-width="4" fill="none" stroke-linecap="round" opacity=".5"/>
+  <!-- "4 PORTS" label -->
+  <text x="150" y="270" text-anchor="middle" fill="#307CF9" font-size="13" font-weight="700" font-family="sans-serif">4 PORTS USB-C</text>
+</svg>`,`<svg viewBox="0 0 300 300" xmlns="http://www.w3.org/2000/svg" width="240" height="240">
+  <defs><linearGradient id="hg2" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#e8f0fe"/><stop offset="100%" stop-color="#c8dcfd"/></linearGradient></defs>
+  <rect width="300" height="300" fill="url(#hg2)" rx="16"/>
+  <!-- Top view hub -->
+  <rect x="70" y="80" width="160" height="140" rx="20" fill="#0d2b45"/>
+  <!-- Port holes top view -->
+  <rect x="86" y="96" width="30" height="40" rx="5" fill="#1a3d6b"/>
+  <rect x="89" y="99" width="24" height="34" rx="4" fill="#307CF9" opacity=".25"/>
+  <rect x="136" y="96" width="30" height="40" rx="5" fill="#1a3d6b"/>
+  <rect x="139" y="99" width="24" height="34" rx="4" fill="#307CF9" opacity=".25"/>
+  <rect x="86" y="154" width="30" height="40" rx="5" fill="#1a3d6b"/>
+  <rect x="89" y="157" width="24" height="34" rx="4" fill="#307CF9" opacity=".25"/>
+  <rect x="136" y="154" width="30" height="40" rx="5" fill="#1a3d6b"/>
+  <rect x="139" y="157" width="24" height="34" rx="4" fill="#307CF9" opacity=".25"/>
+  <!-- Size label -->
+  <text x="195" y="110" fill="rgba(255,255,255,.4)" font-size="9" font-family="sans-serif" text-anchor="middle">240mm</text>
+  <line x1="178" y1="80" x2="178" y2="220" stroke="rgba(255,255,255,.2)" stroke-width="1" stroke-dasharray="3,3"/>
+  <text x="150" y="268" text-anchor="middle" fill="#307CF9" font-size="13" font-weight="700" font-family="sans-serif">Vue dessus &middot; 70 g</text>
+</svg>`];
+function pgThumb(n,btn){document.querySelectorAll('.pg-thumb').forEach(t=>t.classList.remove('on'));btn.classList.add('on');document.getElementById('pg-main').innerHTML=SVGS[n]+'<div class="pg-badge">Accessoire officiel</div>';}
+function ebxTab(n,btn){document.querySelectorAll('.ebx-tw-btn').forEach(b=>b.classList.remove('on'));document.querySelectorAll('.ebx-tw-pane').forEach(p=>p.classList.remove('on'));btn.classList.add('on');document.getElementById('ebx-p'+n).classList.add('on');}
+function ebxScrollRev(btn){document.querySelectorAll('.ebx-tw-btn').forEach(b=>b.classList.remove('on'));btn.classList.add('on');document.querySelectorAll('.ebx-tw-pane').forEach(p=>p.classList.remove('on'));document.getElementById('reviews').scrollIntoView({behavior:'smooth'});}
+</script>
+</body></html>

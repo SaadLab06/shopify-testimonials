@@ -1,0 +1,196 @@
+{% assign file_extension = 'png' %}
+{% assign custom_color_swatches = settings.custom_color_swatches %}
+
+
+{%  assign custom_swatch_option_name_arr = settings.swatch_option_name | split: "," %}
+
+{% if swatch == blank %}
+<div class="swatch error">
+  <p>You must render the snippet swatch.liquid with the name of a product option.</p>
+  <p>Use: <code>{% raw %}{% render 'swatch' with 'name of your product option here' %}{% endraw %}</code></p>
+  <p>Example: <code>{% raw %}{% render 'swatch' with 'Color' %}{% endraw %}</code></p>
+</div>
+{% else %}
+
+{% assign found_option = true %}
+{% assign is_color = false %}
+{% assign option_index = swatch.position | minus: 1 %}
+{% assign pr_opt_value_obj = false %}  
+
+    <script>
+      window.addEventListener('load', function () {
+      {% if qvScope %}
+        document.querySelectorAll('#{{ qvScope }} .selector-wrapper)[{{ option_index }}].classList.add('hidden');
+      {% else %}
+        document.querySelectorAll('.selector-wrapper')[{{ option_index }}].classList.add('hidden');
+      {% endif %}
+      });
+    </script>
+    {% assign downcased_option = swatch.name | downcase %}
+    {% if downcased_option contains 'color' or downcased_option contains 'colour' %}
+      {% assign is_color = true %}
+    {% endif %}
+
+{%  if custom_swatch_option_name_arr.size > 0 %}
+  {%  for custom_option_name in custom_swatch_option_name_arr %}
+    {%  assign downcase_custom_swatch_option_name  = custom_option_name | downcase %}
+ {%  if downcase_custom_swatch_option_name == downcased_option  %}
+       {% assign is_color = true %}
+   {% break %}
+      {%  endif %}
+    {% endfor %}
+  {%  endif %}
+
+   {% for pr_opt_value in option.values %}       
+      {% if pr_opt_value.swatch != nil %}
+        {% assign is_color = true %}
+        {% break %}
+      {% endif %}  
+    {% endfor %}  
+{% unless found_option %}
+<div class="swatch error">
+  <p>You render the snippet swatch.liquid with the name of a product option — <code>'{{ swatch }}'</code> — that does not belong to your product.</p>
+  <p>Use <code>{% raw %}{% render 'swatch' with 'name of your product option here' %}{% endraw %}</code></p>
+  <p>Example: <code>{% raw %}{% render 'swatch' with 'Color' %}{% endraw %}</code></p>
+  <p><strong>This is case-sensitive!</strong> Do not put in <code>'color'</code> if your product option name is <code>'Color'</code>.</p>
+</div>
+{% else %}
+
+<div class=" clearfix form_bg_row" >
+  <div class='swatch' data-option-index="{{ option_index }}">
+  <div class="header">{{ swatch.name }}: </div>
+
+    <div class='swatch_elements_wrapper'>
+      {% for value in swatch.values %}
+
+      {% assign selected_option = false %}
+      {% if swatch.selected_value == value %}
+      {% assign selected_option = true %}
+      {% endif %}
+
+      <div  data-value="{{ value | escape }}" class="swatch-element {% if is_color %}color {% endif %} swatch_{{ value | handle }}  {% if value.available %}available{% else %}soldout{% endif %}">
+
+        <input  id="swatch-{{section.id}}-{{product.id}}-{{ option_index }}-{{ value | handle }}-{{value.id}}" type="radio" name="option-{{ option_index }}" value="{{ value.id }}" data-option-value="{{ value | escape }}" {% if selected_option  %} checked{% endif %} />
+        {% if is_color %}
+        <label for="swatch-{{section.id}}-{{product.id}}-{{ option_index }}-{{ value | handle }}-{{value.id}}" 
+               title="{{value}}"
+               style="
+                      {% if use_variant_image_for_swatches %}
+                      background-color:#fff;
+                      {% if value.variant.featured_media != blank %}  
+                      background-image: url({{ value.variant.featured_media  | img_url:"100x" }})
+                      {% else %}
+                        {% assign option_handle = "option" | append:swatch.position %}
+                        {% assign variant_for_value = product.variants | where: option_handle, value | first %}
+                        {% if variant_for_value.featured_media != blank %}
+                        background-image: url({{ variant_for_value.featured_media  | img_url:"100x" }})
+                        {% endif %}  
+                      {% endif %}  
+                      {% else %}
+                      {% render 'color_swatch_customization', default_value: value, pr_opt_value_obj:pr_opt_value_obj, filter_value:value %}
+                      {% endif %}
+                      "
+               >
+          <img class="crossed-out" src="{{ 'soldout.png' | asset_url }}"  alt="{{ 'products.product.sold_out' | t }}" />
+          <span class='swatch_check_icon'>{% render 'icon' with 'check' %}</span>
+        </label>
+
+        {% else %}
+        <label for="swatch-{{section.id}}-{{product.id}}-{{ option_index }}-{{ value | handle }}-{{value.id}}"
+             class="  {% if section.settings.show_pick_an_option and product.selected_variant == blank and product.options.size > 1 %} {% else %}{% if value.available %}available{% else %}soldout{% endif %}{% endif %}"  >
+          {{ value }}
+          <img class="crossed-out" src="{{ 'soldout.png' | asset_url }}" alt="{{ 'products.product.sold_out' | t }}" />
+        </label>
+        {% endif %}
+
+        {% if is_color %}
+        <div class="tooltip">{{ value }}</div>
+        {% endif %}
+      </div>
+     
+      {% endfor %}
+    </div>
+  </div>
+</div>
+
+{% endunless %}
+
+{% endif %}
+
+
+{% if forloop_index == 1 %}
+<style>
+
+/*----------------
+Swatches
+-----------------*/
+
+.selector-wrapper,
+.product-variants {
+  display: none;
+}
+
+{% assign width = '30px' %}
+{% assign height = '30px' %}
+
+
+  /* Hide radio buttons.*/
+  .swatch input {
+    position: absolute;
+    height: 0;
+    width: 0;
+    opacity: 0;
+    padding: 0;
+  }
+
+  .swatch label {
+  /* Rounded corners */
+  -webkit-border-radius:2px;
+  -moz-border-radius:2px;
+  border-radius:2px;
+  /* To give width and height */
+  float:left;
+  /* Color swatches contain no text so they need to have a width. */
+  min-width:{{ width }} !important;
+  height: auto !important;
+  /* No extra spacing between them */
+  margin:0;
+  /* The border when the button is not selected */
+  border:1px solid var(--color-border-form);
+  /* Background color */
+  background-color:var(--color-body);;
+  /* Styling text */
+  font-size:13px;
+  text-align:center;
+  line-height:20px;
+  white-space:normal;
+  text-transform:uppercase;
+  color:#999;
+  cursor:pointer;
+  -moz-box-sizing:content-box;
+  -webkit-box-sizing:content-box;
+  box-sizing:content-box;
+    }
+  .swatch-element label {
+    padding:7px 10px;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-size: cover;
+}
+.color.swatch-element label { padding:0; min-height: {{height}} !important;}
+
+  /* Image with the cross in it */
+.crossed-out { position:absolute; width:100%; height:100%; left:0; top:0; }
+.swatch .swatch-element .crossed-out { display:none; }
+.swatch .swatch-element.soldout .crossed-out { display:block; }
+.swatch .swatch-element.soldout label {
+  filter: alpha(opacity=60); /* internet explorer */
+  -khtml-opacity: 0.6;      /* khtml, old safari */
+  -moz-opacity: 0.6;       /* mozilla, netscape */
+  opacity: 0.6;           /* fx, safari, opera */
+}
+
+
+
+</style>
+{% endif %}

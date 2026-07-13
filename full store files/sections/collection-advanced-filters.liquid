@@ -1,0 +1,114 @@
+{%- style -%}
+  .advanced-filters {
+    display: flex;
+    gap: 16px;
+    align-items: center;
+    flex-wrap: wrap;
+    padding: 16px 0;
+    border-top: 1px solid #eee;
+    border-bottom: 1px solid #eee;
+    margin-bottom: 24px;
+  }
+  .advanced-filters__group {
+    flex: 1;
+    min-width: 200px;
+  }
+  .advanced-filters__label {
+    font-size: 12px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    color: #666;
+    margin-bottom: 6px;
+    display: block;
+  }
+  .advanced-filters select {
+    width: 100%;
+    padding: 10px 14px;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    font-size: 14px;
+    background: #fff;
+    cursor: pointer;
+  }
+  .advanced-filters input[type="range"] {
+    width: 100%;
+    accent-color: #FF6B00;
+  }
+  .range-values {
+    display: flex;
+    justify-content: space-between;
+    font-size: 12px;
+    color: #888;
+    margin-top: 4px;
+  }
+{%- endstyle -%}
+
+<div class="advanced-filters page-width">
+  {%- for filter in collection.filters -%}
+
+    {%- comment %} CATEGORY (Tag) filter as dropdown {% endcomment -%}
+    {%- if filter.param_name == 'filter.p.tag' or filter.label == 'Catégorie' -%}
+      <div class="advanced-filters__group">
+        <span class="advanced-filters__label">Catégorie</span>
+        <select onchange="if(this.value) window.location.href = this.value;">
+          <option value="">Toutes les catégories</option>
+          {%- for value in filter.values -%}
+            <option value="{{ value.url }}" {% if value.active %}selected{% endif %}>
+              {{ value.label }} ({{ value.count }})
+            </option>
+          {%- endfor -%}
+        </select>
+      </div>
+    {%- endif -%}
+
+    {%- comment %} PRICE filter as range slider {% endcomment -%}
+    {%- if filter.type == 'price_range' -%}
+      <div class="advanced-filters__group">
+        <span class="advanced-filters__label">Prix</span>
+        <input
+          type="range"
+          min="{{ filter.range_min | money_without_currency | strip }}"
+          max="{{ filter.range_max | money_without_currency | strip }}"
+          value="{{ filter.max_value.value | default: filter.range_max | money_without_currency | strip }}"
+          step="50"
+          id="price-range"
+        >
+        <div class="range-values">
+          <span>{{ filter.range_min | money }}</span>
+          <span id="price-display">{{ filter.max_value.value | default: filter.range_max | money }}</span>
+        </div>
+      </div>
+    {%- endif -%}
+
+    {%- comment %} WEIGHT filter as range {% endcomment -%}
+    {%- if filter.param_name contains 'poids' -%}
+      <div class="advanced-filters__group">
+        <span class="advanced-filters__label">Poids de l'exosquelette</span>
+        <input
+          type="range"
+          min="0.5"
+          max="3.5"
+          value="{{ filter.max_value.value | default: 3.5 }}"
+          step="0.1"
+          id="weight-range"
+        >
+        <div class="range-values">
+          <span>0,5 kg</span>
+          <span id="weight-display">+ de 3 kg</span>
+        </div>
+      </div>
+    {%- endif -%}
+
+  {%- endfor -%}
+</div>
+
+{% schema %}
+{
+  "name": "Advanced Filters",
+  "tag": "section",
+  "limit": 1,
+  "settings": [],
+  "presets": [{ "name": "Advanced Filters" }]
+}
+{% endschema %}

@@ -1,0 +1,880 @@
+{% comment %}
+  Snippet: product-tabs-reviews.liquid
+  Created 2026-04-15 — widget onglets + avis pour la gamme Hypershell.
+  Remplace l'ancien bloc eb-fw-section qui vivait dans la description produit (admin).
+  Scope: tout produit dont le handle contient 'hypershell' (go-x, pro-x, x-carbon...).
+  Pour éditer les avis: voir EBX_REVIEWS dans le <script> en bas.
+{% endcomment %}
+
+{%- assign _ebx_accessory_handles = 'batterie-intelligente-hypershell|kit-hypershell-aeroflex|hub-de-charge-a-4-ports' | split: '|' -%}
+{%- assign _ebx_is_accessory = false -%}
+{%- if _ebx_accessory_handles contains product.handle -%}{%- assign _ebx_is_accessory = true -%}{%- endif -%}
+{%- if product.handle contains 'hypershell' or _ebx_is_accessory -%}
+
+<div class="ebx-section">
+<style>
+  .ebx-section { font-family: "Instrument Sans", sans-serif; background: #f4f4f4; padding: 48px 0; }
+  .ebx-section *, .ebx-section *::before, .ebx-section *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  .ebx-inner { max-width: 1320px; margin: 0 auto; padding: 0 40px; }
+  @media (max-width: 680px) { .ebx-inner { padding: 0 16px; } .ebx-section { padding: 32px 0 48px; } }
+  @media (max-width: 749px) {
+    .ebx-section { margin-left: calc(-50vw + 50%); width: 100vw; padding: 32px 0 48px; }
+    .ebx-inner { padding: 0 16px; }
+  }
+
+  /* ========= TABS ========= */
+  .ebx-tw { font-family: "Instrument Sans", sans-serif; width: 100%; background: #fff; border: 1px solid #e2e2e2; border-radius: 14px; overflow: hidden; margin-bottom: 32px; margin-left: -8px; }
+  .ebx-tw-bar { display: flex; border-bottom: 1px solid #e2e2e2; overflow-x: auto; scrollbar-width: none; background: #fff; }
+  .ebx-tw-bar::-webkit-scrollbar { display: none; }
+  .ebx-tw-btn { padding: 18px 26px; font-family: inherit; font-size: 17px; font-weight: 600; color: rgba(35,35,35,0.48); background: none; border: none; border-bottom: 2.5px solid transparent; white-space: nowrap; cursor: pointer; transition: color .15s, border-color .15s; margin-bottom: -1px; }
+  .ebx-tw-btn.on { color: #307cf9; border-bottom-color: #307cf9; }
+  .ebx-tw-btn:hover:not(.on) { color: #232323; }
+  .ebx-tw-pane { display: none; }
+  .ebx-tw-pane.on { display: block; }
+
+  /* Comparaison light (inverted 2026-04-15) */
+  .ebx-cmp-wrap { background: #fff; }
+  .ebx-cmp-heads,
+  .ebx-cmp-row,
+  .ebx-cmp-cta { display: grid; grid-template-columns: 1.4fr repeat(4, 1fr); }
+  .ebx-cmp-heads { border-top: 1px solid #e2e2e2; }
+  .ebx-cmp-lcell { padding: 28px 18px 22px; background: #fff; border-right: 1px solid #e2e2e2; display: flex; align-items: flex-end; font-size: 13px; font-weight: 700; letter-spacing: .7px; text-transform: uppercase; color: rgba(35,35,35,0.55); }
+  .ebx-cmp-hcell { padding: 28px 14px 22px; text-align: center; border-right: 1px solid #e2e2e2; background: #fff; display: flex; flex-direction: column; align-items: center; min-height: 180px; justify-content: flex-end; position: relative; }
+  .ebx-cmp-hcell:last-child { border-right: none; }
+  .ebx-cmp-hcell.ft { background: #e8f0fe; border-left: 2px solid #307cf9; border-right: 2px solid #307cf9; margin: 0 -1px; z-index: 2; }
+  .ebx-badge { display: inline-block; background: #307cf9; color: #fff; font-size: 12px; font-weight: 700; letter-spacing: .6px; text-transform: uppercase; padding: 5px 14px; border-radius: 20px; margin-bottom: 10px; }
+  .ebx-cmp-name { font-size: 21px; font-weight: 700; color: #232323; margin-bottom: 4px; }
+  .ebx-cmp-sub { font-size: 15px; color: rgba(35,35,35,0.6); margin-bottom: 12px; }
+  .ebx-cmp-from { font-size: 14px; color: rgba(35,35,35,0.6); display: block; margin-bottom: 2px; }
+  .ebx-cmp-price { font-size: 26px; font-weight: 700; color: #232323; }
+  .ebx-cmp-price-old { font-size: 15px; font-weight: 500; color: #8d8d8d; text-decoration: line-through; margin-top: 4px; }
+  .ebx-cmp-hcell.ft .ebx-cmp-price { color: #307cf9; }
+  .ebx-cmp-row { border-top: 1px solid #e2e2e2; }
+  .ebx-cmp-wrap .ebx-cmp-row:nth-of-type(even) .ebx-cmp-cell,
+  .ebx-cmp-wrap .ebx-cmp-row:nth-of-type(even) .ebx-cmp-lcell-row { background: #f0f0f0; }
+  .ebx-cmp-lcell-row { padding: 16px 18px; background: #fff; border-right: 1px solid #e2e2e2; display: flex; flex-direction: column; justify-content: center; }
+  .ebx-cmp-lcell-row .ebx-cmp-label { font-size: 15px; font-weight: 600; color: #232323; }
+  .ebx-cmp-cell { padding: 16px 12px; background: #fff; border-right: 1px solid #e2e2e2; text-align: center; display: flex; flex-direction: column; justify-content: center; align-items: center; }
+  .ebx-cmp-cell:last-child { border-right: none; }
+  .ebx-cmp-cell.ft { border-left: 2px solid #307cf9; border-right: 2px solid #307cf9; margin: 0 -1px; z-index: 1; background: #f5f9ff; }
+  .ebx-cv { display: block; font-size: 18px; font-weight: 700; color: #232323; }
+  .ebx-cu { display: block; font-size: 14px; color: rgba(35,35,35,0.6); margin-top: 2px; }
+  .ebx-cm-usage { font-size: 15px; color: rgba(35,35,35,0.75); line-height: 1.45; }
+  .ebx-cmp-cta { border-top: 1px solid #e2e2e2; background: #fff; }
+  .ebx-cmp-cta-spacer { background: #fff; border-right: 1px solid #e2e2e2; padding: 18px 12px; }
+  .ebx-cmp-cta-cell { padding: 18px 12px; border-right: 1px solid #e2e2e2; }
+  .ebx-cmp-cta-cell:last-child { border-right: none; }
+  .ebx-cmp-cta-cell.ft { border-left: 2px solid #307cf9; border-right: 2px solid #307cf9; margin: 0 -1px; z-index: 1; background: #e8f0fe; }
+  .ebx-btn-v { display: block; width: 100%; padding: 14px 8px; background: #fff; color: #232323; border: 1.5px solid #e2e2e2; border-radius: 10px; font-family: inherit; font-size: 16px; font-weight: 700; cursor: pointer; text-decoration: none; text-align: center; transition: border-color .15s, color .15s, background .15s; box-sizing: border-box; }
+  .ebx-btn-v:hover { border-color: #307cf9; color: #307cf9; }
+  .ebx-btn-v.prim { background: #307cf9; border-color: #307cf9; color: #fff; }
+  .ebx-btn-v.prim:hover { background: #005df6; border-color: #005df6; color: #fff; }
+  .ebx-cmp-spacer { background: #fff; height: 32px; border-top: 1px solid #e2e2e2; }
+
+  /* Fit checker */
+  .ebx-fit-pane { padding: 28px 32px; }
+  @media (max-width: 600px) { .ebx-fit-pane { padding: 20px 16px; } }
+  @media (min-width: 750px) {
+    .ebx-fit-pane { text-align: center; }
+    .ebx-genre-row { margin-left: auto; margin-right: auto; }
+    .ebx-sel-cols { margin-left: auto; margin-right: auto; justify-content: center; }
+    .ebx-btn-verif { display: block; margin: 0 auto; }
+  }
+  .ebx-fit-title { font-size: 24px; font-weight: 700; color: #232323; margin-bottom: 8px; letter-spacing: -.3px; }
+  .ebx-fit-sub { font-size: 18px; color: rgba(35,35,35,0.6); line-height: 1.55; margin-bottom: 24px; }
+  .ebx-genre-row { display: flex; gap: 14px; margin-bottom: 24px; max-width: 420px; }
+  .ebx-gb { flex: 1; padding: 16px 14px; border: 1.5px solid #e2e2e2; border-radius: 12px; background: #fff; font-family: inherit; font-size: 17px; font-weight: 600; color: #232323; cursor: pointer; display: flex; flex-direction: column; align-items: center; gap: 5px; transition: all .15s; }
+  .ebx-gb .ebx-gi { font-size: 26px; }
+  .ebx-gb:hover, .ebx-gb.sel { border-color: #307cf9; background: #e8f0fe; color: #307cf9; }
+  .ebx-sel-cols { display: grid; grid-template-columns: 220px 220px; gap: 16px; margin-bottom: 24px; }
+  @media (max-width: 480px) { .ebx-sel-cols { grid-template-columns: 1fr 1fr; } }
+  .ebx-sw-label { font-size: 13px; font-weight: 700; letter-spacing: .5px; text-transform: uppercase; color: rgba(35,35,35,0.6); margin-bottom: 8px; display: block; }
+  .ebx-sw { position: relative; }
+  .ebx-sw select { width: 100%; height: 54px; background: #f4f4f4; border: 1.5px solid #e2e2e2; border-radius: 11px; padding: 0 34px 0 15px; font-size: 17px; font-weight: 500; color: #232323; font-family: inherit; appearance: none; -webkit-appearance: none; outline: none; cursor: pointer; transition: border-color .15s; }
+  .ebx-sw select:focus { border-color: #307cf9; background: #fff; }
+  .ebx-sw select:disabled { opacity: .4; cursor: not-allowed; }
+  .ebx-sw::after { content: ''; position: absolute; right: 14px; top: 50%; transform: translateY(-50%); width: 0; height: 0; border-left: 5px solid transparent; border-right: 5px solid transparent; border-top: 6px solid #999; pointer-events: none; }
+  .ebx-btn-verif { display: inline-flex; align-items: center; height: 56px; padding: 0 32px; background: #307cf9; color: #fff; border: none; border-radius: 11px; font-family: inherit; font-size: 17px; font-weight: 700; cursor: pointer; transition: background .15s; }
+  .ebx-btn-verif:hover { background: #005df6; }
+  .ebx-btn-verif:disabled { opacity: .4; cursor: not-allowed; }
+  .ebx-fit-result { display: none; margin-top: 24px; }
+  .ebx-fit-result.show { display: block; }
+  .ebx-fit-ok { background: #f0fdf4; border: 1.5px solid #86efac; border-radius: 13px; padding: 26px 28px; display: flex; align-items: center; gap: 20px; flex-wrap: wrap; }
+  .ebx-fit-ok-icon { width: 54px; height: 54px; border-radius: 50%; background: #16a34a; color: #fff; font-size: 24px; font-weight: 700; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+  .ebx-fit-ok-title { font-size: 20px; font-weight: 700; color: #14532d; margin-bottom: 14px; }
+  .ebx-btn-buy { display: inline-flex; align-items: center; height: 52px; padding: 0 28px; background: #307cf9; color: #fff; border: none; border-radius: 10px; font-family: inherit; font-size: 16px; font-weight: 700; cursor: pointer; text-decoration: none; transition: background .15s; }
+  .ebx-btn-buy:hover { background: #005df6; }
+  .ebx-fit-ko { background: #fef2f2; border: 1.5px solid #fca5a5; border-radius: 13px; padding: 20px 24px; }
+  .ebx-fit-ko-t { font-size: 18px; font-weight: 700; color: #b91c1c; margin-bottom: 6px; }
+  .ebx-fit-ko-d { font-size: 16px; color: #991b1b; line-height: 1.5; }
+
+  /* RTE */
+  .ebx-rte-pane { padding: 32px 36px; color: #232323; }
+  @media (max-width: 600px) { .ebx-rte-pane { padding: 22px 18px; } }
+  .ebx-rte-pane h2 { font-size: 26px; font-weight: 700; letter-spacing: -.3px; margin-bottom: 16px; color: #232323; }
+  .ebx-rte-pane h3 { font-size: 20px; font-weight: 700; margin: 22px 0 12px; color: #232323; }
+  .ebx-rte-pane p { font-size: 18px; line-height: 1.75; margin-bottom: 12px; color: #232323; }
+  .ebx-rte-pane ul { padding-left: 28px !important; margin: 16px 0 !important; list-style: disc !important; list-style-position: outside !important; display: block !important; }
+  .ebx-rte-pane ul li { margin-bottom: 10px; font-size: 18px; line-height: 1.6; color: #232323; display: list-item !important; list-style-type: disc !important; }
+  .ebx-rte-pane ul li::marker { color: #307cf9; }
+  .ebx-rte-pane .ebx-app-note { margin-top: 20px; font-size: 16px; color: rgba(35,35,35,0.6); }
+  .ebx-rte-pane .ebx-app-note strong { color: #232323; }
+
+  /* Spec table (accessory products) */
+  .ebx-rte-pane .ebx-spec-table { width: 100%; border-collapse: collapse; margin: 8px 0 16px; font-size: 16px; }
+  .ebx-rte-pane .ebx-spec-table thead th { text-align: left; padding: 14px 16px; background: #f4f4f4; border-bottom: 2px solid #e2e2e2; font-weight: 700; color: #232323; font-size: 15px; }
+  .ebx-rte-pane .ebx-spec-table tbody td { padding: 12px 16px; border-bottom: 1px solid #ebebeb; vertical-align: top; line-height: 1.55; color: #232323; }
+  .ebx-rte-pane .ebx-spec-table tbody tr:last-child td { border-bottom: none; }
+  .ebx-rte-pane .ebx-spec-table tbody td:first-child { font-weight: 600; color: #555; width: 38%; }
+  @media (max-width: 600px) {
+    .ebx-rte-pane .ebx-spec-table { font-size: 14px; }
+    .ebx-rte-pane .ebx-spec-table thead th, .ebx-rte-pane .ebx-spec-table tbody td { padding: 10px 10px; }
+    .ebx-rte-pane .ebx-spec-table tbody td:first-child { width: 42%; }
+  }
+
+  @media (max-width: 560px) {
+    .ebx-tw-btn { padding: 12px 14px; font-size: 13px; }
+    .ebx-cmp-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+    .ebx-cmp-heads, .ebx-cmp-row, .ebx-cmp-cta { min-width: 820px; }
+    .ebx-cmp-name { font-size: 17px; }
+    .ebx-cmp-sub { font-size: 13px; }
+    .ebx-cmp-from { font-size: 12px; }
+    .ebx-cmp-price { font-size: 20px; }
+    .ebx-cmp-price-old { font-size: 12px; }
+    .ebx-cmp-hcell { min-height: 150px; padding: 20px 10px 16px; }
+    .ebx-cv { font-size: 16px; }
+    .ebx-cu { font-size: 12px; }
+    .ebx-cm-usage { font-size: 14px; }
+    .ebx-cmp-lcell-row .ebx-cmp-label { font-size: 13px; }
+    .ebx-cmp-lcell { font-size: 12px; }
+    .ebx-btn-v { font-size: 14px; padding: 12px 6px; }
+  }
+
+  /* ========= REVIEWS ========= */
+  .ebx-rv { background: #fff; border: 1px solid #e2e2e2; border-radius: 14px; overflow: hidden; font-family: inherit; }
+  .ebx-tw-pane.ebx-rv { border: none; border-radius: 0; }
+  .ebx-tw-pane.ebx-rv.on { display: block; }
+  .ebx-rv-intro { padding: 28px 32px 20px; border-bottom: 1px solid #e2e2e2; text-align: center; background: #fff; }
+  .ebx-rv-intro h2 { font-size: 26px; font-weight: 700; letter-spacing: -.3px; color: #232323; margin: 0 0 8px; line-height: 1.25; }
+  .ebx-rv-intro p { font-size: 16px; color: rgba(35,35,35,0.6); line-height: 1.55; margin: 0; }
+  @media (max-width: 600px) { .ebx-rv-intro { padding: 22px 18px 16px; } .ebx-rv-intro h2 { font-size: 20px; } .ebx-rv-intro p { font-size: 14px; } }
+  .ebx-rv-head { padding: 28px 32px; border-bottom: 1px solid #e2e2e2; display: grid; grid-template-columns: minmax(240px, 320px) 1fr; gap: 40px; align-items: center; }
+  @media (max-width: 780px) { .ebx-rv-head { grid-template-columns: 1fr; gap: 24px; padding: 20px; } }
+  .ebx-rv-score { display: flex; align-items: center; gap: 18px; }
+  .ebx-rv-score-big { font-size: 56px; font-weight: 700; letter-spacing: -2px; line-height: 1; color: #232323; }
+  .ebx-rv-score-meta { display: flex; flex-direction: column; gap: 6px; }
+  .ebx-rv-score-stars { color: #f59e0b; font-size: 22px; letter-spacing: 2px; line-height: 1; }
+  .ebx-rv-score-count { font-size: 16px; color: rgba(35,35,35,0.6); }
+  .ebx-rv-score-badge { display: inline-flex; align-items: center; gap: 5px; font-size: 14px; color: #16a34a; font-weight: 600; margin-top: 2px; }
+  .ebx-rv-score-badge svg { width: 14px; height: 14px; }
+  .ebx-rv-dist { display: flex; flex-direction: column; gap: 8px; min-width: 0; }
+  .ebx-rv-dist-row { display: grid; grid-template-columns: 44px 1fr 44px; gap: 12px; align-items: center; font-size: 15px; color: rgba(35,35,35,0.7); cursor: pointer; transition: color .15s; }
+  .ebx-rv-dist-row:hover { color: #232323; }
+  .ebx-rv-dist-row.active { color: #307cf9; font-weight: 600; }
+  .ebx-rv-dist-label { white-space: nowrap; }
+  .ebx-rv-dist-bar { height: 8px; background: #e2e2e2; border-radius: 4px; overflow: hidden; }
+  .ebx-rv-dist-fill { height: 100%; background: #f59e0b; border-radius: 4px; transition: width .3s; }
+  .ebx-rv-dist-count { text-align: right; font-variant-numeric: tabular-nums; font-size: 15px; }
+
+  .ebx-rv-controls { padding: 16px 32px; border-bottom: 1px solid #e2e2e2; display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; background: #f4f4f4; }
+  @media (max-width: 600px) { .ebx-rv-controls { padding: 14px 20px; } }
+  .ebx-rv-filters { display: flex; gap: 8px; flex-wrap: wrap; }
+  .ebx-rv-chip { padding: 9px 18px; border: 1.5px solid #e2e2e2; border-radius: 22px; background: #fff; font-family: inherit; font-size: 18px; font-weight: 600; color: rgba(35,35,35,0.7); cursor: pointer; transition: all .15s; display: inline-flex; align-items: center; gap: 6px; }
+  .ebx-rv-chip:hover { border-color: #307cf9; color: #307cf9; }
+  .ebx-rv-chip.on { background: #307cf9; border-color: #307cf9; color: #fff; }
+  .ebx-rv-chip .ebx-star-i { font-size: 14px; }
+  .ebx-rv-sort-wrap { display: flex; align-items: center; gap: 10px; }
+  .ebx-rv-sort-label { font-size: 18px; color: rgba(35,35,35,0.6); font-weight: 600; }
+  .ebx-rv-sort-select { height: 40px; padding: 0 32px 0 14px; border: 1.5px solid #e2e2e2; border-radius: 9px; background: #fff; font-family: inherit; font-size: 15px; font-weight: 600; color: #232323; cursor: pointer; appearance: none; -webkit-appearance: none; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6' viewBox='0 0 10 6'%3E%3Cpath fill='%23999' d='M5 6L0 0h10z'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right 12px center; }
+
+  .ebx-rv-list { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1px; background: #e2e2e2; }
+  @media (max-width: 900px) { .ebx-rv-list { grid-template-columns: repeat(2, 1fr); } }
+  @media (max-width: 560px) { .ebx-rv-list { grid-template-columns: 1fr; } }
+
+  .ebx-rv-card { background: #fff; padding: 26px 28px; display: flex; flex-direction: column; gap: 12px; }
+  .ebx-rv-card-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+  .ebx-rv-card-stars { color: #f59e0b; font-size: 18px; letter-spacing: 1px; line-height: 1; }
+  .ebx-rv-card-verif { display: inline-flex; align-items: center; gap: 5px; font-size: 13px; color: #16a34a; font-weight: 600; background: #f0fdf4; padding: 4px 10px; border-radius: 20px; white-space: nowrap; }
+  .ebx-rv-card-verif svg { width: 13px; height: 13px; }
+  .ebx-rv-card-text { font-size: 18px; line-height: 1.65; color: #232323; flex: 1; }
+  .ebx-rv-card-meta { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding-top: 10px; border-top: 1px solid #f4f4f4; }
+  .ebx-rv-card-author { font-size: 16px; font-weight: 700; color: #232323; }
+  .ebx-rv-card-loc { font-size: 14px; color: rgba(35,35,35,0.6); }
+  .ebx-rv-card-date { font-size: 14px; color: rgba(35,35,35,0.6); font-weight: 400; }
+  .ebx-rv-empty { padding: 60px 20px; text-align: center; color: rgba(35,35,35,0.48); font-size: 16px; background: #fff; grid-column: 1 / -1; }
+
+  .ebx-rv-footer { padding: 24px 32px 80px; border-top: 1px solid #e2e2e2; text-align: center; background: #fff; border-radius: 0 0 14px 14px; }
+  .ebx-rv-more { display: inline-flex; align-items: center; gap: 8px; padding: 13px 28px; background: transparent; border: 1.5px solid #e2e2e2; border-radius: 10px; font-family: inherit; font-size: 16px; font-weight: 700; color: #232323; cursor: pointer; transition: all .15s; }
+  .ebx-rv-more:hover { border-color: #307cf9; color: #307cf9; }
+  .ebx-rv-more-count { font-weight: 400; color: rgba(35,35,35,0.6); }
+
+  /* SPR widget inside reviews tab */
+  #product-reviews-section .spr-container { font-family: "Instrument Sans", sans-serif; padding: 24px 32px; }
+  #product-reviews-section .spr-header-title { font-size: 20px; font-weight: 700; color: #232323; }
+  #product-reviews-section .spr-summary { margin-bottom: 20px; }
+  #product-reviews-section .spr-starrating .spr-icon-star,
+  #product-reviews-section .spr-starrating .spr-icon-star-empty,
+  #product-reviews-section .spr-starrating .spr-icon-star-half-alt { color: #f59e0b; }
+  #product-reviews-section .spr-review { padding: 20px 0; border-bottom: 1px solid #e2e2e2; }
+  #product-reviews-section .spr-review:last-of-type { border-bottom: none; }
+  #product-reviews-section .spr-review-header-title { font-size: 14px; font-weight: 700; color: #232323; }
+  #product-reviews-section .spr-review-header-byline { font-size: 12px; color: rgba(35,35,35,0.48); }
+  #product-reviews-section .spr-review-content-body { font-size: 13px; line-height: 1.6; color: #232323; margin-top: 6px; }
+  #product-reviews-section { scroll-margin-top: 120px; }
+  #product-reviews-section .spr-form { margin-top: 24px; padding-top: 24px; padding-bottom: 32px; border-top: 1px solid #e2e2e2; }
+  #product-reviews-section .spr-button, #product-reviews-section .spr-summary-actions-newreview { background: #307cf9; color: #fff; border: none; border-radius: 10px; padding: 11px 24px; font-family: inherit; font-weight: 700; cursor: pointer; }
+</style>
+
+<div class="ebx-inner">
+
+  <!-- ========== TABS ========== -->
+  <div class="ebx-tw">
+    <div class="ebx-tw-bar">
+      {%- unless _ebx_is_accessory -%}
+      <button class="ebx-tw-btn on" type="button" onclick="ebxSwitchTab(0, this)">Comparer les mod&egrave;les</button>
+      <button class="ebx-tw-btn" type="button" onclick="ebxSwitchTab(1, this)">Mensurations</button>
+      {%- endunless -%}
+      <button class="ebx-tw-btn{% if _ebx_is_accessory %} on{% endif %}" type="button" onclick="ebxSwitchTab(2, this)">Description</button>
+      <button class="ebx-tw-btn" type="button" onclick="ebxSwitchTab(3, this)">Caract&eacute;ristiques</button>
+      <button class="ebx-tw-btn" type="button" onclick="ebxSwitchTab(4, this)">Contenu bo&icirc;te</button>
+      {%- if _ebx_is_accessory -%}
+      <button class="ebx-tw-btn" type="button" onclick="ebxSwitchTab(5, this)">Sp&eacute;cifications</button>
+      {%- endif -%}
+      <button class="ebx-tw-btn" type="button" onclick="ebxScrollToReviews(this)">Avis clients <span style="margin-left:4px;font-weight:700;">{% if product.metafields.reviews.rating_count != blank %}({{ product.metafields.reviews.rating_count }}){% endif %}</span></button>
+    </div>
+
+    <!-- Pane 0: Comparison -->
+    <div class="ebx-tw-pane{% unless _ebx_is_accessory %} on{% endunless %}" id="ebx-p0">
+      {%- assign ebx_col = 1 -%}
+      {%- if product.handle contains 'go' -%}{%- assign ebx_col = 0 -%}
+      {%- elsif product.handle contains 'carbon' -%}{%- assign ebx_col = 2 -%}
+      {%- elsif product.handle contains 'ultra' -%}{%- assign ebx_col = 3 -%}
+      {%- else -%}{%- assign ebx_col = 1 -%}
+      {%- endif -%}
+      <div class="ebx-cmp-wrap">
+        <div class="ebx-cmp-heads">
+          <div class="ebx-cmp-lcell">Caract&eacute;ristique</div>
+          <div class="ebx-cmp-hcell"><div style="flex:1"></div><div class="ebx-cmp-name">X Go</div><span class="ebx-cmp-from">&agrave; partir de</span><div class="ebx-cmp-price">799 &euro;</div><div class="ebx-cmp-price-old">999 &euro;</div></div>
+          <div class="ebx-cmp-hcell ft"><span class="ebx-badge">Le + vendu</span><div class="ebx-cmp-name">X Pro</div><span class="ebx-cmp-from">&agrave; partir de</span><div class="ebx-cmp-price">999 &euro;</div><div class="ebx-cmp-price-old">1 199 &euro;</div></div>
+          <div class="ebx-cmp-hcell"><div style="flex:1"></div><div class="ebx-cmp-name">X Carbon</div><span class="ebx-cmp-from">&agrave; partir de</span><div class="ebx-cmp-price">1 399 &euro;</div><div class="ebx-cmp-price-old">1 799 &euro;</div></div>
+          <div class="ebx-cmp-hcell"><div style="flex:1"></div><div class="ebx-cmp-name">X Ultra</div><span class="ebx-cmp-from">&agrave; partir de</span><div class="ebx-cmp-price">1 899 &euro;</div><div class="ebx-cmp-price-old">1 999 &euro;</div></div>
+        </div>
+        <div class="ebx-cmp-row">
+          <div class="ebx-cmp-lcell-row"><span class="ebx-cmp-label">Assistance maximale</span></div>
+          <div class="ebx-cmp-cell"><span class="ebx-cv">+10 kg</span></div>
+          <div class="ebx-cmp-cell ft"><span class="ebx-cv">+20 kg</span></div>
+          <div class="ebx-cmp-cell"><span class="ebx-cv">+20 kg</span></div>
+          <div class="ebx-cmp-cell"><span class="ebx-cv">+30 kg</span></div>
+        </div>
+        <div class="ebx-cmp-row">
+          <div class="ebx-cmp-lcell-row"><span class="ebx-cmp-label">R&eacute;duction effort physique</span></div>
+          <div class="ebx-cmp-cell"><span class="ebx-cv">20 %</span></div>
+          <div class="ebx-cmp-cell ft"><span class="ebx-cv">30 %</span></div>
+          <div class="ebx-cmp-cell"><span class="ebx-cv">30 %</span></div>
+          <div class="ebx-cmp-cell"><span class="ebx-cv">39 %</span></div>
+        </div>
+        <div class="ebx-cmp-row">
+          <div class="ebx-cmp-lcell-row"><span class="ebx-cmp-label">Puissance moteur (pic)</span></div>
+          <div class="ebx-cmp-cell"><span class="ebx-cv">400 W</span></div>
+          <div class="ebx-cmp-cell ft"><span class="ebx-cv">800 W</span></div>
+          <div class="ebx-cmp-cell"><span class="ebx-cv">800 W</span></div>
+          <div class="ebx-cmp-cell"><span class="ebx-cv">1 000 W</span></div>
+        </div>
+        <div class="ebx-cmp-row">
+          <div class="ebx-cmp-lcell-row"><span class="ebx-cmp-label">Vitesse max assist&eacute;e</span></div>
+          <div class="ebx-cmp-cell"><span class="ebx-cv">12 km/h</span></div>
+          <div class="ebx-cmp-cell ft"><span class="ebx-cv">20 km/h</span></div>
+          <div class="ebx-cmp-cell"><span class="ebx-cv">20 km/h</span></div>
+          <div class="ebx-cmp-cell"><span class="ebx-cv">25 km/h</span></div>
+        </div>
+        <div class="ebx-cmp-row">
+          <div class="ebx-cmp-lcell-row"><span class="ebx-cmp-label">Poids de l'appareil</span></div>
+          <div class="ebx-cmp-cell"><span class="ebx-cv">2,0 kg</span></div>
+          <div class="ebx-cmp-cell ft"><span class="ebx-cv">2,0 kg</span></div>
+          <div class="ebx-cmp-cell"><span class="ebx-cv">1,8 kg</span></div>
+          <div class="ebx-cmp-cell"><span class="ebx-cv">1,8 kg</span></div>
+        </div>
+        <div class="ebx-cmp-row">
+          <div class="ebx-cmp-lcell-row"><span class="ebx-cmp-label">Autonomie (km / batterie)</span></div>
+          <div class="ebx-cmp-cell"><span class="ebx-cv">15 km</span></div>
+          <div class="ebx-cmp-cell ft"><span class="ebx-cv">17,5 km</span></div>
+          <div class="ebx-cmp-cell"><span class="ebx-cv">17,5 km</span></div>
+          <div class="ebx-cmp-cell"><span class="ebx-cv">30 km</span></div>
+        </div>
+        <div class="ebx-cmp-row">
+          <div class="ebx-cmp-lcell-row"><span class="ebx-cmp-label">Autonomie (usage type)</span></div>
+          <div class="ebx-cmp-cell"><span class="ebx-cv">5 &agrave; 7 h</span></div>
+          <div class="ebx-cmp-cell ft"><span class="ebx-cv">6 &agrave; 8 h</span></div>
+          <div class="ebx-cmp-cell"><span class="ebx-cv">7 &agrave; 9 h</span></div>
+          <div class="ebx-cmp-cell"><span class="ebx-cv">10 &agrave; 12 h</span></div>
+        </div>
+        <div class="ebx-cmp-row">
+          <div class="ebx-cmp-lcell-row"><span class="ebx-cmp-label">Postures IA</span></div>
+          <div class="ebx-cmp-cell"><span class="ebx-cv">6</span></div>
+          <div class="ebx-cmp-cell ft"><span class="ebx-cv">10</span></div>
+          <div class="ebx-cmp-cell"><span class="ebx-cv">10</span></div>
+          <div class="ebx-cmp-cell"><span class="ebx-cv">12</span></div>
+        </div>
+        <div class="ebx-cmp-row">
+          <div class="ebx-cmp-lcell-row"><span class="ebx-cmp-label">Mode trail / course</span></div>
+          <div class="ebx-cmp-cell"></div>
+          <div class="ebx-cmp-cell ft"><span class="ebx-cv">Oui</span></div>
+          <div class="ebx-cmp-cell"><span class="ebx-cv">Oui</span></div>
+          <div class="ebx-cmp-cell"><span class="ebx-cv">Oui</span></div>
+        </div>
+        <div class="ebx-cmp-row">
+          <div class="ebx-cmp-lcell-row"><span class="ebx-cmp-label">Cadre fibre de carbone</span></div>
+          <div class="ebx-cmp-cell"></div>
+          <div class="ebx-cmp-cell ft"></div>
+          <div class="ebx-cmp-cell"><span class="ebx-cv">Oui</span></div>
+          <div class="ebx-cmp-cell"><span class="ebx-cv">Oui</span></div>
+        </div>
+        <div class="ebx-cmp-row">
+          <div class="ebx-cmp-lcell-row"><span class="ebx-cmp-label">Motorisation double</span></div>
+          <div class="ebx-cmp-cell"></div>
+          <div class="ebx-cmp-cell ft"></div>
+          <div class="ebx-cmp-cell"></div>
+          <div class="ebx-cmp-cell"><span class="ebx-cv">Oui</span></div>
+        </div>
+        <div class="ebx-cmp-row">
+          <div class="ebx-cmp-lcell-row"><span class="ebx-cmp-label">Indice de protection</span></div>
+          <div class="ebx-cmp-cell"><span class="ebx-cv">IP54</span></div>
+          <div class="ebx-cmp-cell ft"><span class="ebx-cv">IP54</span></div>
+          <div class="ebx-cmp-cell"><span class="ebx-cv">IP54</span></div>
+          <div class="ebx-cmp-cell"><span class="ebx-cv">IP54</span></div>
+        </div>
+        <div class="ebx-cmp-row">
+          <div class="ebx-cmp-lcell-row"><span class="ebx-cmp-label">Tailles disponibles</span></div>
+          <div class="ebx-cmp-cell"><span class="ebx-cv">S &agrave; XL</span></div>
+          <div class="ebx-cmp-cell ft"><span class="ebx-cv">S &agrave; XL</span></div>
+          <div class="ebx-cmp-cell"><span class="ebx-cv">S &agrave; XL</span></div>
+          <div class="ebx-cmp-cell"><span class="ebx-cv">S &agrave; XL</span></div>
+        </div>
+        <div class="ebx-cmp-row">
+          <div class="ebx-cmp-lcell-row"><span class="ebx-cmp-label">Bluetooth + application</span></div>
+          <div class="ebx-cmp-cell"><span class="ebx-cv">Oui</span></div>
+          <div class="ebx-cmp-cell ft"><span class="ebx-cv">Oui</span></div>
+          <div class="ebx-cmp-cell"><span class="ebx-cv">Oui</span></div>
+          <div class="ebx-cmp-cell"><span class="ebx-cv">Oui</span></div>
+        </div>
+        <div class="ebx-cmp-row">
+          <div class="ebx-cmp-lcell-row"><span class="ebx-cmp-label">Charge rapide (~88 min)</span></div>
+          <div class="ebx-cmp-cell"><span class="ebx-cv">Oui</span></div>
+          <div class="ebx-cmp-cell ft"><span class="ebx-cv">Oui</span></div>
+          <div class="ebx-cmp-cell"><span class="ebx-cv">Oui</span></div>
+          <div class="ebx-cmp-cell"><span class="ebx-cv">Oui</span></div>
+        </div>
+        <div class="ebx-cmp-row">
+          <div class="ebx-cmp-lcell-row"><span class="ebx-cmp-label">Usage recommand&eacute;</span></div>
+          <div class="ebx-cmp-cell"><span class="ebx-cm-usage">Promenades,<br>usage urbain l&eacute;ger</span></div>
+          <div class="ebx-cmp-cell ft"><span class="ebx-cm-usage">Randonn&eacute;e,<br>usage quotidien</span></div>
+          <div class="ebx-cmp-cell"><span class="ebx-cm-usage">Randonn&eacute;e,<br>performance &amp; l&eacute;g&egrave;ret&eacute;</span></div>
+          <div class="ebx-cmp-cell"><span class="ebx-cm-usage">Trail, longues distances,<br>v&eacute;lo</span></div>
+        </div>
+        <div class="ebx-cmp-cta">
+          <div class="ebx-cmp-cta-spacer"></div>
+          <div class="ebx-cmp-cta-cell"><a href="/products/hypershell-go-x" class="ebx-btn-v">Voir le X Go</a></div>
+          <div class="ebx-cmp-cta-cell ft"><a href="/products/hypershell-pro-x" class="ebx-btn-v prim">Voir le X Pro</a></div>
+          <div class="ebx-cmp-cta-cell"><a href="/products/hypershell-x-carbon" class="ebx-btn-v">Voir le X Carbon</a></div>
+          <div class="ebx-cmp-cta-cell"><a href="/products/hypershell-x-ultra" class="ebx-btn-v">Voir le X Ultra</a></div>
+        </div>
+        <div class="ebx-cmp-spacer"></div>
+      </div>
+      <script>
+      function ebxBuyNow(){
+        var inp = document.querySelector('[data-product-form] input[name="id"]');
+        if(!inp) return;
+        fetch('/cart/add.js',{
+          method:'POST',
+          headers:{'Content-Type':'application/json'},
+          body:JSON.stringify({items:[{id:parseInt(inp.value),quantity:1}]})
+        }).then(function(r){ if(r.ok) window.location.href='/checkout'; });
+      }
+      (function(){
+        var col = {{ ebx_col }};
+        var wrap = document.querySelector('.ebx-cmp-wrap');
+        if (!wrap) return;
+        /* Move ft (featured) highlight to current product column */
+        wrap.querySelectorAll('.ft').forEach(function(el){ el.classList.remove('ft'); });
+        wrap.querySelectorAll('.ebx-cmp-heads,.ebx-cmp-row,.ebx-cmp-cta').forEach(function(row){
+          var cells = row.children;
+          if (cells.length === 5 && cells[col + 1]) cells[col + 1].classList.add('ft');
+        });
+        /* Move badge to current product header */
+        var oldBadge = wrap.querySelector('.ebx-badge');
+        if (oldBadge) oldBadge.remove();
+        var heads = wrap.querySelectorAll('.ebx-cmp-hcell');
+        if (heads[col]) {
+          var spacer = heads[col].querySelector('div[style*="flex:1"]');
+          if (spacer) spacer.remove();
+          var badge = document.createElement('span');
+          badge.className = 'ebx-badge';
+          badge.textContent = 'Vous consultez';
+          heads[col].insertBefore(badge, heads[col].firstChild);
+        }
+        /* Swap CTA button for current product to "Acheter maintenant" or "Précommande" */
+        {%- assign _cv_cmp = product.selected_or_first_available_variant -%}
+        {%- assign _preorder_handles_cmp = 'hypershell-x-ultra' | split: ',' -%}
+        {%- assign _is_preorder_continue = false -%}
+        {% if _preorder_handles_cmp contains product.handle and _cv_cmp.inventory_policy == 'continue' and _cv_cmp.inventory_management == 'shopify' and settings.show_preOrder_btn and _cv_cmp.inventory_quantity <= 0 %}
+          {%- assign _is_preorder_continue = true -%}
+        {% endif %}
+        var needsPreorderCta = {% if _is_preorder_continue or product.available == false %}true{% else %}false{% endif %};
+        var isSoldOutCapture = {% if product.available == false %}true{% else %}false{% endif %};
+        var ctaCells = wrap.querySelectorAll('.ebx-cmp-cta-cell');
+        if (ctaCells[col]) {
+          var link = ctaCells[col].querySelector('a');
+          if (link) {
+            if (needsPreorderCta) {
+              link.textContent = 'Pr\u00e9commande';
+              link.classList.add('prim');
+              link.href = '#';
+              link.onclick = function(e){
+                e.preventDefault();
+                var topBtn = document.querySelector('[data-add-to-cart]');
+                if (!topBtn) return;
+                try { topBtn.scrollIntoView({ behavior: 'smooth', block: 'center' }); } catch(err){ topBtn.scrollIntoView(); }
+                if (isSoldOutCapture && topBtn.getAttribute('data-preorder-trigger') === 'true') {
+                  setTimeout(function(){ topBtn.click(); }, 550);
+                }
+              };
+            } else {
+              link.textContent = 'Acheter maintenant';
+              link.classList.add('prim');
+              link.href = '#';
+              link.onclick = function(e){ e.preventDefault(); ebxBuyNow(); };
+            }
+          }
+        }
+        /* Remove prim from other CTA buttons */
+        ctaCells.forEach(function(cell, i){
+          if (i !== col) {
+            var a = cell.querySelector('a');
+            if (a) a.classList.remove('prim');
+          }
+        });
+      })();
+      </script>
+    </div>
+
+    <!-- Pane 1: Mensurations -->
+    <div class="ebx-tw-pane" id="ebx-p1">
+      <div class="ebx-fit-pane">
+        <div class="ebx-fit-title">L'exosquelette Hypershell est-il fait pour vous&nbsp;?</div>
+        <div class="ebx-fit-sub">Renseignez vos mensurations ci-dessous &mdash; nous v&eacute;rifions instantan&eacute;ment si le mod&egrave;le vous convient.</div>
+        <div class="ebx-genre-row">
+          <button class="ebx-gb" id="ebx-gf" type="button" onclick="ebxSelG('F')"><span class="ebx-gi">&#9792;</span><span>Femme</span></button>
+          <button class="ebx-gb" id="ebx-gm" type="button" onclick="ebxSelG('M')"><span class="ebx-gi">&#9794;</span><span>Homme</span></button>
+        </div>
+        <div class="ebx-sel-cols">
+          <div>
+            <span class="ebx-sw-label">Taille</span>
+            <div class="ebx-sw"><select id="ebx-sel-h" onchange="ebxOnH()" disabled><option value="">&mdash; cm &mdash;</option></select></div>
+          </div>
+          <div>
+            <span class="ebx-sw-label">Poids</span>
+            <div class="ebx-sw"><select id="ebx-sel-w" onchange="ebxOnW()" disabled><option value="">&mdash; kg &mdash;</option></select></div>
+          </div>
+        </div>
+        <button class="ebx-btn-verif" id="ebx-vbtn" type="button" onclick="ebxCheckFit()" disabled>V&eacute;rifier ma compatibilit&eacute;</button>
+        <div class="ebx-fit-result" id="ebx-fit-res">
+          <div class="ebx-fit-ok" id="ebx-fit-ok">
+            <div class="ebx-fit-ok-icon">&#10003;</div>
+            <div>
+              <div class="ebx-fit-ok-title">L'exosquelette Hypershell vous va parfaitement&nbsp;!</div>
+              <a class="ebx-btn-buy" href="#" onclick="event.preventDefault();ebxBuyNow();">Acheter maintenant</a>
+            </div>
+          </div>
+          <div class="ebx-fit-ko" id="ebx-fit-ko" style="display:none">
+            <div class="ebx-fit-ko-t">Profil hors de la plage recommand&eacute;e</div>
+            <div class="ebx-fit-ko-d" id="ebx-fit-ko-d"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Pane 2: Description -->
+    <div class="ebx-tw-pane{% if _ebx_is_accessory %} on{% endif %}" id="ebx-p2">
+      <div class="ebx-rte-pane">
+        {%- case product.handle -%}
+        {%- when 'batterie-intelligente-hypershell' -%}
+          <h2>La puissance dont vous avez besoin, toujours disponible.</h2>
+          <p>La batterie intelligente Hypershell est con&ccedil;ue pour la gamme S&eacute;rie X. Avec 5&nbsp;000&nbsp;mAh et 72&nbsp;Wh, elle assure une autonomie maximale et se recharge int&eacute;gralement en 88&nbsp;minutes via USB-C. La <strong>Batterie Standard</strong> est parfaite pour un usage &agrave; partir de &minus;10&nbsp;&deg;C&nbsp;: randonn&eacute;e, trail, usage quotidien en toutes saisons. La <strong>Batterie Anti-Froid Pro</strong> repousse les limites jusqu'&agrave; &minus;20&nbsp;&deg;C, pour les environnements hivernaux et les sorties en haute montagne o&ugrave; les batteries conventionnelles perdent rapidement leurs performances.</p>
+        {%- when 'kit-hypershell-aeroflex' -%}
+          <h2>L'usure des sangles ne doit pas limiter votre libert&eacute;.</h2>
+          <p>Le Kit AeroFlex est le kit de remplacement officiel de la ceinture hanche et des sangles de jambes de l'exosquelette Hypershell S&eacute;rie X. Apr&egrave;s des centaines de kilom&egrave;tres, ces pi&egrave;ces s'usent&nbsp;: remplacez-les simplement pour retrouver le confort et la fixation d'un exosquelette neuf. Le <strong>Kit Nylon</strong> est l'option polyvalente pour la randonn&eacute;e, le trail et l'usage quotidien&nbsp;: l&eacute;ger et r&eacute;sistant, c'est le choix id&eacute;al pour les conditions normales. Le <strong>Kit AquaTex</strong> utilise une membrane &eacute;tanche haute performance pour offrir une protection compl&egrave;te en cas de pluie ou d'humidit&eacute;, tout en conservant la respirabilit&eacute; du mat&eacute;riau.</p>
+        {%- when 'hub-de-charge-a-4-ports' -%}
+          <h2>Charge multiple sans tracas.</h2>
+          <p>Le Hub de Charge Hypershell &agrave; 4&nbsp;ports r&eacute;pond &agrave; un besoin simple&nbsp;: recharger plusieurs batteries en une nuit, sans multiplier les prises. Que vous rentriez d'une randonn&eacute;e multi-jours ou que vous g&eacute;riez un parc d'exosquelettes pour une &eacute;quipe, ce hub centralise tout. Avec seulement 70&nbsp;g et des dimensions compactes (240&nbsp;&times;&nbsp;350&nbsp;&times;&nbsp;170&nbsp;mm), il se glisse dans n'importe quel sac et ne n&eacute;cessite qu'une seule prise secteur pour alimenter les 4&nbsp;sorties simultan&eacute;ment.</p>
+        {%- else -%}
+          <h2>Un soutien essentiel pour vos mouvements quotidiens.</h2>
+          <p>L'Hypershell X Go est un exosquelette portable dot&eacute; d'une intelligence artificielle, con&ccedil;u pour la marche, la randonn&eacute;e et les aventures du quotidien. Aliment&eacute; par un moteur MotionEngine LLT de 0,5&nbsp;CV offrant une puissance de pointe de 400&nbsp;W et un couple de 18&nbsp;N&middot;m, il fournit une assistance adaptative et fluide pour 6 postures de mouvement. Pesant seulement 2&nbsp;kg et pliable, il offre une autonomie jusqu'&agrave; 15&nbsp;km et une r&eacute;sistance &agrave; la poussi&egrave;re et &agrave; l'eau (IP54).</p>
+        {%- endcase -%}
+      </div>
+    </div>
+
+    <!-- Pane 3: Caract -->
+    <div class="ebx-tw-pane" id="ebx-p3">
+      <div class="ebx-rte-pane">
+        <h3>Caract&eacute;ristiques principales</h3>
+        {%- case product.handle -%}
+        {%- when 'batterie-intelligente-hypershell' -%}
+          <ul style="list-style-type: disc !important; padding-left: 28px !important; margin: 16px 0 !important;">
+            <li style="display: list-item !important;">Capacit&eacute;&nbsp;: 5&nbsp;000&nbsp;mAh &middot; 72&nbsp;Wh</li>
+            <li style="display: list-item !important;">Charge compl&egrave;te en 88&nbsp;minutes (chargeur 65&nbsp;W + c&acirc;ble USB-C)</li>
+            <li style="display: list-item !important;">Compatible Hub de Charge 4 Ports Hypershell</li>
+            <li style="display: list-item !important;">Port USB-C PD Protocol</li>
+            <li style="display: list-item !important;">Anti-Froid Pro&nbsp;: fonctionnement maintenu jusqu'&agrave; &minus;20&nbsp;&deg;C</li>
+          </ul>
+        {%- when 'kit-hypershell-aeroflex' -%}
+          <ul style="list-style-type: disc !important; padding-left: 28px !important; margin: 16px 0 !important;">
+            <li style="display: list-item !important;">Ceinture hanche + 2&nbsp;sangles de jambes de remplacement</li>
+            <li style="display: list-item !important;">Outils de montage inclus pour un remplacement autonome</li>
+            <li style="display: list-item !important;">Nylon&nbsp;: r&eacute;sistant et l&eacute;ger, usage toutes saisons hors pluie</li>
+            <li style="display: list-item !important;">AquaTex&nbsp;: membrane &eacute;tanche haute performance, respirant</li>
+            <li style="display: list-item !important;">Compatible avec toute la gamme Hypershell S&eacute;rie X</li>
+          </ul>
+        {%- when 'hub-de-charge-a-4-ports' -%}
+          <ul style="list-style-type: disc !important; padding-left: 28px !important; margin: 16px 0 !important;">
+            <li style="display: list-item !important;">Rechargez 4&nbsp;batteries Hypershell en une seule nuit (90&nbsp;min par batterie avec chargeur 65&nbsp;W)</li>
+            <li style="display: list-item !important;">Compatible avec tous les chargeurs USB-C PD&nbsp;: 5&nbsp;V, 9&nbsp;V, 12&nbsp;V</li>
+            <li style="display: list-item !important;">Une seule prise pour tout le parc de batteries</li>
+            <li style="display: list-item !important;">R&eacute;sistant aux temp&eacute;ratures extr&ecirc;mes (&minus;20&nbsp;&deg;C &agrave; +60&nbsp;&deg;C)</li>
+            <li style="display: list-item !important;">Id&eacute;al pour les randonn&eacute;es multi-jours, les &eacute;quipes et les pros</li>
+          </ul>
+        {%- else -%}
+          <ul style="list-style-type: disc !important; padding-left: 28px !important; margin: 16px 0 !important;">
+            <li style="display: list-item !important;">Puissance de pointe de 400&nbsp;W (0,5&nbsp;CV)</li>
+            <li style="display: list-item !important;">Autonomie de 15&nbsp;km</li>
+            <li style="display: list-item !important;">6 postures de mouvement assist&eacute;es par IA&nbsp;: Marche, Marche athl&eacute;tique, Gravier, Mont&eacute;e, Descente, Mont&eacute;e d'escaliers</li>
+            <li style="display: list-item !important;">R&eacute;duction de l'effort physique jusqu'&agrave; 20&nbsp;%</li>
+            <li style="display: list-item !important;">Assistance jusqu'&agrave; 12&nbsp;km/h</li>
+            <li style="display: list-item !important;">Conception pliable ultra-l&eacute;g&egrave;re de 2&nbsp;kg</li>
+            <li style="display: list-item !important;">R&eacute;sistance &agrave; l'eau et &agrave; la poussi&egrave;re IP54</li>
+            <li style="display: list-item !important;">Temp&eacute;rature de fonctionnement&nbsp;: -10&nbsp;&deg;C &agrave; 60&nbsp;&deg;C</li>
+            <li style="display: list-item !important;">Charge rapide de 88&nbsp;minutes (USB-C 65&nbsp;W)</li>
+            <li style="display: list-item !important;">Libert&eacute; de torsion de 300&deg;</li>
+            <li style="display: list-item !important;">Tissu en nylon tiss&eacute; diamant ultra l&eacute;ger</li>
+          </ul>
+        {%- endcase -%}
+      </div>
+    </div>
+
+    <!-- Pane 4: Box -->
+    <div class="ebx-tw-pane" id="ebx-p4">
+      <div class="ebx-rte-pane">
+        <h3>Contenu de la bo&icirc;te</h3>
+        {%- case product.handle -%}
+        {%- when 'batterie-intelligente-hypershell' -%}
+          <ul style="list-style-type: disc !important; padding-left: 28px !important; margin: 16px 0 !important;">
+            <li style="display: list-item !important;">Batterie intelligente Hypershell &times;1</li>
+          </ul>
+          <p class="ebx-app-note"><strong>Compatibilit&eacute;&nbsp;:</strong> Hypershell S&eacute;rie X (X Go, X Pro, X Carbon, X Ultra). C&acirc;ble USB-C et chargeur 65&nbsp;W vendus s&eacute;par&eacute;ment.</p>
+        {%- when 'kit-hypershell-aeroflex' -%}
+          <ul style="list-style-type: disc !important; padding-left: 28px !important; margin: 16px 0 !important;">
+            <li style="display: list-item !important;">Ceinture hanche &times;1</li>
+            <li style="display: list-item !important;">Sangles de jambes &times;2</li>
+            <li style="display: list-item !important;">Outils de montage &times;1</li>
+          </ul>
+          <p class="ebx-app-note"><strong>Compatibilit&eacute;&nbsp;:</strong> Hypershell S&eacute;rie X (X Go, X Pro, X Carbon, X Ultra).</p>
+        {%- when 'hub-de-charge-a-4-ports' -%}
+          <ul style="list-style-type: disc !important; padding-left: 28px !important; margin: 16px 0 !important;">
+            <li style="display: list-item !important;">Hub de Charge Hypershell 4 Ports &times;1</li>
+            <li style="display: list-item !important;">C&acirc;ble USB-C &times;1</li>
+            <li style="display: list-item !important;">Manuel d'utilisation &times;1</li>
+          </ul>
+          <p class="ebx-app-note"><strong>Compatibilit&eacute;&nbsp;:</strong> toutes les batteries Hypershell S&eacute;rie X (Standard et Anti-Froid Pro). Le chargeur Hypershell&nbsp;65&nbsp;W et les batteries sont vendus s&eacute;par&eacute;ment.</p>
+        {%- else -%}
+          <ul style="list-style-type: disc !important; padding-left: 28px !important; margin: 16px 0 !important;">
+            {%- assign ebx_model_box = product.title | remove: 'Hypershell ' | remove: 'Hypershell' | strip -%}
+            <li style="display: list-item !important;">Exosquelette{% if ebx_model_box != blank %} {{ ebx_model_box }}{% endif %} &times;1</li>
+            <li style="display: list-item !important;">Batterie intelligente &times;1</li>
+            <li style="display: list-item !important;">C&acirc;ble USB-C &times;1</li>
+            <li style="display: list-item !important;">Carte de garantie &times;1</li>
+            <li style="display: list-item !important;">Manuel d'utilisation &times;1</li>
+          </ul>
+          <p class="ebx-app-note"><strong>Application compatible&nbsp;:</strong> Hypershell+ (iOS, Android)</p>
+        {%- endcase -%}
+      </div>
+    </div>
+
+    {%- if _ebx_is_accessory -%}
+    <!-- Pane 5: Spécifications -->
+    <div class="ebx-tw-pane" id="ebx-p5">
+      <div class="ebx-rte-pane">
+        {%- case product.handle -%}
+        {%- when 'batterie-intelligente-hypershell' -%}
+          <table class="ebx-spec-table">
+            <thead>
+              <tr><th>Param&egrave;tre</th><th>Standard</th><th>Anti-Froid Pro</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>Mod&egrave;le</td><td>ABA-5000-50E</td><td>ABA-5000-50S</td></tr>
+              <tr><td>Type</td><td>Batterie Li-ion rechargeable</td><td>Batterie Li-ion rechargeable</td></tr>
+              <tr><td>Dimensions</td><td>80 &times; 40 &times; 50&nbsp;mm</td><td>80 &times; 40 &times; 50&nbsp;mm</td></tr>
+              <tr><td>Poids</td><td>410&nbsp;g</td><td>410&nbsp;g</td></tr>
+              <tr><td>Capacit&eacute;</td><td>5&nbsp;000&nbsp;mAh &middot; 72&nbsp;Wh</td><td>5&nbsp;000&nbsp;mAh &middot; 72&nbsp;Wh</td></tr>
+              <tr><td>Tension nominale</td><td>14,4&nbsp;V</td><td>14,4&nbsp;V</td></tr>
+              <tr><td>Tension de charge max.</td><td>16,8&nbsp;V</td><td>16,8&nbsp;V</td></tr>
+              <tr><td>Port de charge</td><td>USB-C &middot; PD Protocol</td><td>USB-C &middot; PD Protocol</td></tr>
+              <tr><td>Temp. fonctionnement</td><td>&minus;10&nbsp;&deg;C &agrave; +60&nbsp;&deg;C</td><td>&minus;20&nbsp;&deg;C &agrave; +60&nbsp;&deg;C</td></tr>
+              <tr><td>Temp. stockage</td><td>0&nbsp;&deg;C &agrave; +40&nbsp;&deg;C</td><td>0&nbsp;&deg;C &agrave; +40&nbsp;&deg;C</td></tr>
+              <tr><td>Temps de charge</td><td>88&nbsp;min (chargeur 65&nbsp;W)</td><td>88&nbsp;min (chargeur 65&nbsp;W)</td></tr>
+              <tr><td>Compatibilit&eacute;</td><td>Hypershell S&eacute;rie X</td><td>Hypershell S&eacute;rie X</td></tr>
+            </tbody>
+          </table>
+        {%- when 'kit-hypershell-aeroflex' -%}
+          <table class="ebx-spec-table">
+            <thead>
+              <tr><th>Param&egrave;tre</th><th>Nylon</th><th>AquaTex</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>Mod&egrave;le</td><td>ASP-BELT-NYL</td><td>ASP-BELT-TEX</td></tr>
+              <tr><td>Mat&eacute;riau</td><td>Nylon</td><td>Membrane &eacute;tanche HP</td></tr>
+              <tr><td>Caract&eacute;ristiques</td><td>R&eacute;sistant &amp; l&eacute;ger</td><td>Imperm&eacute;able &amp; respirant</td></tr>
+              <tr><td>Compatibilit&eacute;</td><td>Hypershell S&eacute;rie X</td><td>Hypershell S&eacute;rie X</td></tr>
+              <tr><td>Lieu d'origine</td><td>Chine</td><td>Chine</td></tr>
+              <tr><td>Prix conseill&eacute;</td><td>159&nbsp;&euro;</td><td>159&nbsp;&euro;</td></tr>
+            </tbody>
+          </table>
+        {%- when 'hub-de-charge-a-4-ports' -%}
+          <table class="ebx-spec-table">
+            <thead>
+              <tr><th>Param&egrave;tre</th><th>Valeur</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>Mod&egrave;le</td><td>ACH-65PD-4PT</td></tr>
+              <tr><td>Dimensions</td><td>240 &times; 350 &times; 170&nbsp;mm</td></tr>
+              <tr><td>Poids net</td><td>70&nbsp;g</td></tr>
+              <tr><td>Entr&eacute;e</td><td>5&ndash;20&nbsp;V AC &middot; 65&nbsp;W &middot; 3&nbsp;250&nbsp;mA</td></tr>
+              <tr><td>Sortie</td><td>16,8&nbsp;V DC max.</td></tr>
+              <tr><td>Nombre de ports</td><td>4 ports USB-C</td></tr>
+              <tr><td>Protocole</td><td>PD (Power Delivery)</td></tr>
+              <tr><td>Temp. fonctionnement</td><td>&minus;20&nbsp;&deg;C &agrave; +60&nbsp;&deg;C</td></tr>
+              <tr><td>Temp. de charge</td><td>0&nbsp;&deg;C &agrave; +40&nbsp;&deg;C</td></tr>
+              <tr><td>Temps de charge</td><td>90&nbsp;min par batterie (chargeur 65&nbsp;W)</td></tr>
+              <tr><td>Chargeurs support&eacute;s</td><td>Hypershell&nbsp;65&nbsp;W / USB-C 5&nbsp;V, 9&nbsp;V, 12&nbsp;V PD</td></tr>
+              <tr><td>Compatibilit&eacute;</td><td>Toutes batteries Hypershell S&eacute;rie X</td></tr>
+            </tbody>
+          </table>
+        {%- endcase -%}
+      </div>
+    </div>
+    {%- endif -%}
+  </div>
+
+
+
+
+  <!-- ========== REVIEWS (below tabs) ========== -->
+  <div id="product-reviews-section" class="ebx-rv" style="margin-top:32px;">
+
+    {%- assign ebx_model_name = product.title | default: '' | remove: 'Hypershell ' | remove: 'Hypershell' | strip -%}
+    {%- assign _ebx_is_accessory = false -%}
+    {%- if _ebx_accessory_handles contains product.handle -%}{%- assign _ebx_is_accessory = true -%}{%- endif -%}
+    <div class="ebx-rv-intro">
+      {%- if _ebx_is_accessory -%}
+        <h2>Les avis client sur {{ product.title }}</h2>
+      {%- else -%}
+        <h2>Les avis client sur l'exosquelette Hypershell{% if ebx_model_name != blank %} {{ ebx_model_name }}{% endif %}</h2>
+      {%- endif -%}
+      <p>Avis authentiques recueillis et v&eacute;rifi&eacute;s par Hypershell</p>
+    </div>
+
+    {%- case product.handle -%}
+      {%- when 'batterie-intelligente-hypershell' -%}
+        {%- render 'product-reviews-head-batterie-intelligente-hypershell' -%}
+      {%- when 'kit-hypershell-aeroflex' -%}
+        {%- render 'product-reviews-head-kit-hypershell-aeroflex' -%}
+      {%- when 'hub-de-charge-a-4-ports' -%}
+        {%- render 'product-reviews-head-hub-de-charge-a-4-ports' -%}
+      {%- else -%}
+        {%- if product.handle contains 'ultra' -%}
+          {%- render 'product-reviews-head-hypershell-x-ultra' -%}
+        {%- else -%}
+          {%- render 'product-reviews-head-hypershell-x' -%}
+        {%- endif -%}
+    {%- endcase -%}
+
+    <div class="ebx-rv-controls">
+      <div class="ebx-rv-filters">
+        <button class="ebx-rv-chip on" type="button">Tous</button>
+        <button class="ebx-rv-chip" type="button"><span class="ebx-star-i">&#9733;</span> 5</button>
+        <button class="ebx-rv-chip" type="button"><span class="ebx-star-i">&#9733;</span> 4</button>
+        <button class="ebx-rv-chip" type="button"><span class="ebx-star-i">&#9733;</span> 3</button>
+        <button class="ebx-rv-chip" type="button"><span class="ebx-star-i">&#9733;</span> 2</button>
+        <button class="ebx-rv-chip" type="button"><span class="ebx-star-i">&#9733;</span> 1</button>
+      </div>
+      <div class="ebx-rv-sort-wrap">
+        <span class="ebx-rv-sort-label">Trier par</span>
+        <select class="ebx-rv-sort-select"><option>Plus r&eacute;cents</option><option>Mieux not&eacute;s</option><option>Moins bien not&eacute;s</option></select>
+      </div>
+    </div>
+
+    {%- case product.handle -%}
+      {%- when 'batterie-intelligente-hypershell' -%}
+        {%- render 'product-reviews-list-batterie-intelligente-hypershell' -%}
+      {%- when 'kit-hypershell-aeroflex' -%}
+        {%- render 'product-reviews-list-kit-hypershell-aeroflex' -%}
+      {%- when 'hub-de-charge-a-4-ports' -%}
+        {%- render 'product-reviews-list-hub-de-charge-a-4-ports' -%}
+      {%- else -%}
+        {%- if product.handle contains 'ultra' -%}
+          {%- render 'product-reviews-list-hypershell-x-ultra' -%}
+        {%- else -%}
+          {%- render 'product-reviews-list-hypershell-x' -%}
+        {%- endif -%}
+    {%- endcase -%}
+
+    <div id="shopify-product-reviews" data-id="{{ product.id }}" style="display:none;">
+      {{ product.metafields.spr.reviews }}
+    </div>
+  </div>
+
+</div>
+</div>
+
+<script>
+(function () {
+  /* ========= TABS ========= */
+  window.ebxSwitchTab = function (i, btn) {
+    var panes = document.querySelectorAll('.ebx-tw-pane');
+    var btns = document.querySelectorAll('.ebx-tw-btn');
+    for (var j = 0; j < panes.length; j++) panes[j].classList.toggle('on', j === i);
+    for (var k = 0; k < btns.length; k++) btns[k].classList.remove('on');
+    btn.classList.add('on');
+  };
+
+  window.ebxScrollToReviews = function (btn) {
+    var btns = document.querySelectorAll('.ebx-tw-btn');
+    for (var k = 0; k < btns.length; k++) btns[k].classList.remove('on');
+    btn.classList.add('on');
+    var target = document.getElementById('product-reviews-section');
+    if (target) {
+      setTimeout(function () {
+        target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }, 50);
+    }
+    if (window.SPR) { window.SPR.initDomEls(); window.SPR.loadProducts(); }
+  };
+
+  /* Initialize SPR on page load since reviews are always visible now */
+  function ebxInitSPR() {
+    if (window.SPR) { window.SPR.initDomEls(); window.SPR.loadProducts(); }
+  }
+  document.addEventListener('DOMContentLoaded', ebxInitSPR);
+  document.addEventListener('SPRReady', ebxInitSPR);
+
+  /* Hide fallback message once SPR injects real content */
+  function ebxCheckSPRContent() {
+    var host = document.getElementById('shopify-product-reviews');
+    var fallback = document.querySelector('#product-reviews-section .spr-empty-fallback');
+    if (host && fallback && host.querySelector('.spr-container, .spr-reviews, .spr-review')) {
+      fallback.style.display = 'none';
+    }
+  }
+  setTimeout(ebxCheckSPRContent, 1500);
+  setTimeout(ebxCheckSPRContent, 3500);
+
+  /* ========= FIT CHECK ========= */
+  var EBX_SD = {
+    F: {155:[45,70],157:[45,73],160:[48,75],162:[48,78],165:[48,81],167:[49,82],170:[50,85],172:[52,88],175:[53,90],177:[53,92],180:[54,94],182:[57,95],185:[59,96]},
+    M: {165:[46,85],167:[48,88],170:[50,92],172:[52,94],175:[53,97],177:[54,99],180:[55,100],182:[57,103],185:[59,106],187:[60,109],190:[60,112],192:[62,116],195:[62,118]}
+  };
+  var ebxFg = null;
+
+  window.ebxSelG = function (g) {
+    ebxFg = g;
+    document.getElementById('ebx-gf').classList.toggle('sel', g === 'F');
+    document.getElementById('ebx-gm').classList.toggle('sel', g === 'M');
+    var h = document.getElementById('ebx-sel-h'), w = document.getElementById('ebx-sel-w');
+    h.innerHTML = '<option value="">&mdash; cm &mdash;</option>';
+    w.innerHTML = '<option value="">&mdash; kg &mdash;</option>';
+    h.disabled = false; w.disabled = true;
+    document.getElementById('ebx-vbtn').disabled = true;
+    ebxHideFitRes();
+    Object.keys(EBX_SD[g]).sort(function (a, b) { return +a - +b; }).forEach(function (v) {
+      var o = document.createElement('option'); o.value = v; o.textContent = v + ' cm'; h.appendChild(o);
+    });
+  };
+
+  window.ebxOnH = function () {
+    var h = document.getElementById('ebx-sel-h').value, w = document.getElementById('ebx-sel-w');
+    w.innerHTML = '<option value="">&mdash; kg &mdash;</option>';
+    document.getElementById('ebx-vbtn').disabled = true; ebxHideFitRes();
+    if (!ebxFg || !h) { w.disabled = true; return; }
+    var r = EBX_SD[ebxFg][h]; if (!r) { w.disabled = true; return; }
+    w.disabled = false;
+    for (var v = r[0]; v <= r[1]; v++) {
+      var o = document.createElement('option'); o.value = v; o.textContent = v + ' kg'; w.appendChild(o);
+    }
+  };
+
+  window.ebxOnW = function () {
+    document.getElementById('ebx-vbtn').disabled = !document.getElementById('ebx-sel-w').value;
+    ebxHideFitRes();
+  };
+
+  function ebxHideFitRes() {
+    document.getElementById('ebx-fit-res').classList.remove('show');
+    document.getElementById('ebx-fit-ok').style.display = 'none';
+    document.getElementById('ebx-fit-ko').style.display = 'none';
+  }
+
+  window.ebxCheckFit = function () {
+    var h = document.getElementById('ebx-sel-h').value;
+    var w = parseInt(document.getElementById('ebx-sel-w').value);
+    var r = EBX_SD[ebxFg] && EBX_SD[ebxFg][h];
+    document.getElementById('ebx-fit-res').classList.add('show');
+    if (r && w >= r[0] && w <= r[1]) {
+      document.getElementById('ebx-fit-ok').style.display = 'flex';
+      document.getElementById('ebx-fit-ko').style.display = 'none';
+    } else if (r) {
+      document.getElementById('ebx-fit-ko-d').textContent = 'Pour ' + h + ' cm, le poids recommand\u00e9 est entre ' + r[0] + ' et ' + r[1] + ' kg. Contactez-nous pour \u00e9tudier votre profil.';
+      document.getElementById('ebx-fit-ok').style.display = 'none';
+      document.getElementById('ebx-fit-ko').style.display = 'block';
+    }
+  };
+
+})();
+
+  // Reviews filter & sort
+  document.addEventListener('DOMContentLoaded', function() {
+    document.querySelectorAll('.ebx-rv-card').forEach(function(card, i) {
+      var stars = card.querySelector('.ebx-rv-card-stars');
+      if (stars) card.dataset.rating = (stars.textContent.match(/★/g) || []).length;
+      card.dataset.origIdx = i;
+    });
+    var chips = document.querySelectorAll('.ebx-rv-chip');
+    chips.forEach(function(chip) {
+      chip.addEventListener('click', function() {
+        chips.forEach(function(c) { c.classList.remove('on'); });
+        chip.classList.add('on');
+        var m = chip.textContent.trim().match(/\d/);
+        var rating = m ? parseInt(m[0]) : 0;
+        document.querySelectorAll('.ebx-rv-card').forEach(function(card) {
+          card.classList.toggle('is-hidden', rating !== 0 && parseInt(card.dataset.rating) !== rating);
+        });
+      });
+    });
+    var sortSel = document.querySelector('.ebx-rv-sort-select');
+    if (sortSel) {
+      sortSel.addEventListener('change', function() {
+        ['rv-list-hypershell-x', 'rv-list-hypershell-x-ultra'].forEach(function(id) {
+          var list = document.getElementById(id);
+          if (!list) return;
+          var cards = Array.prototype.slice.call(list.querySelectorAll('.ebx-rv-card'));
+          var mode = sortSel.selectedIndex;
+          cards.sort(function(a, b) {
+            if (mode === 1) return parseInt(b.dataset.rating) - parseInt(a.dataset.rating);
+            if (mode === 2) return parseInt(a.dataset.rating) - parseInt(b.dataset.rating);
+            return parseInt(a.dataset.origIdx) - parseInt(b.dataset.origIdx);
+          });
+          cards.forEach(function(c) { list.appendChild(c); });
+        });
+      });
+    }
+  });
+</script>
+
+{%- endif -%}

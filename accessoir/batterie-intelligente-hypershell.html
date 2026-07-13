@@ -1,0 +1,514 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Batterie Intelligente Hypershell &#8211; Standard &amp; Anti-Froid Pro &#8211; ExoBoost</title>
+<meta name="description" content="Batterie de remplacement Hypershell 5000 mAh 72 Wh. Deux variantes : Standard (119&#160;&#8364;) et Anti-Froid Pro (139&#160;&#8364;). Compatible Hypershell S&#233;rie X. Charge en 88 min.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --blue:#307CF9;--blue-dark:#005df6;--blue-light:#e8f0fe;
+  --orange:#EA0606;--text:#232323;--grey:rgba(35,35,35,.6);
+  --border:#e2e2e2;--bg:#f4f4f4;--white:#fff;
+  --radius:14px;--radius-sm:10px;--shadow:0 4px 24px rgba(48,124,249,.10);--shadow-lg:0 12px 40px rgba(48,124,249,.18);
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"Instrument Sans",sans-serif;background:var(--bg);color:var(--text);font-size:16px;line-height:1.5}
+a{text-decoration:none;color:inherit}
+img{max-width:100%;display:block}
+
+/* HEADER */
+.site-hd{background:#212121;padding:0 40px;height:72px;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:100}
+.hd-logo{font-size:1.4rem;font-weight:700;color:#f4f4f4;letter-spacing:1px}
+.hd-logo span{color:#307cf9}
+.hd-nav{display:flex;gap:24px}
+.hd-nav a{color:rgba(244,244,244,.75);font-size:.88rem;font-weight:500;transition:color .15s}
+.hd-nav a:hover{color:#307cf9}
+.hd-cta{background:#307cf9;color:#fff;padding:9px 20px;border-radius:8px;font-weight:700;font-size:.88rem;transition:background .15s}
+.hd-cta:hover{background:#005df6;color:#fff!important}
+@media(max-width:700px){.hd-nav{display:none}.site-hd{padding:0 16px}}
+
+/* BREADCRUMB */
+.bc{padding:12px 40px;font-size:.82rem;color:rgba(35,35,35,.55);display:flex;gap:6px;align-items:center;background:#fff;border-bottom:1px solid var(--border)}
+.bc a{color:rgba(35,35,35,.55)}.bc a:hover{color:#307cf9}.bc .sep{opacity:.4}
+
+/* PRODUCT LAYOUT */
+.product-wrap{max-width:1320px;margin:0 auto;padding:0 40px}
+.product-grid{display:grid;grid-template-columns:1fr 1fr;gap:48px;padding:40px 0 0}
+@media(max-width:900px){.product-grid{grid-template-columns:1fr;gap:0;padding:24px 0 0}.product-wrap{padding:0 16px}.bc{padding:12px 16px}}
+
+/* GALLERY */
+.pg-gallery{position:sticky;top:80px;height:calc(100vh - 80px);overflow:hidden}
+.pg-main{background:#fff;border-radius:var(--radius);border:1px solid var(--border);height:480px;display:flex;align-items:center;justify-content:center;margin-bottom:14px;box-shadow:var(--shadow);position:relative;overflow:hidden}
+.pg-badge{position:absolute;top:14px;left:14px;background:#307cf9;color:#fff;font-size:.7rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;padding:5px 12px;border-radius:20px}
+.pg-badge-promo{position:absolute;top:14px;right:14px;background:#EA0606;color:#fff;font-size:.7rem;font-weight:700;padding:5px 12px;border-radius:20px}
+.pg-thumbs{display:flex;gap:10px}
+.pg-thumb{width:72px;height:72px;border-radius:10px;border:2px solid transparent;background:#fff;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:border-color .15s;box-shadow:0 2px 8px rgba(0,0,0,.07);overflow:hidden}
+.pg-thumb.on{border-color:#307cf9}
+.pg-thumb:hover:not(.on){border-color:rgba(48,124,249,.4)}
+@media(max-width:900px){.pg-gallery{position:relative;top:0;height:auto;margin-bottom:24px}.pg-main{height:340px}}
+
+/* PRODUCT META */
+.pg-meta{padding:0 0 60px}
+.pg-eyebrow{font-size:.73rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:#307cf9;margin-bottom:8px}
+.pg-meta h1{font-size:2.2rem;font-weight:700;letter-spacing:-.5px;line-height:1.1;margin-bottom:10px}
+.pg-stars{display:flex;align-items:center;gap:8px;margin-bottom:18px;color:rgba(35,35,35,.6);font-size:.88rem}
+.pg-stars .st{color:#f59e0b;font-size:1rem;letter-spacing:1px}
+.pg-stars a{color:#307cf9;font-weight:600}
+.pg-price-row{display:flex;align-items:baseline;gap:12px;margin-bottom:8px}
+.pg-price{font-size:2.2rem;font-weight:700;color:var(--text);letter-spacing:-.5px}
+.pg-price-original{font-size:1.2rem;color:rgba(35,35,35,.4);text-decoration:line-through;font-weight:500}
+.pg-price-tax{font-size:.88rem;color:rgba(35,35,35,.55)}
+.pg-desc-box{background:#fff;border:1px solid var(--border);border-radius:12px;padding:20px 24px;margin-bottom:24px}
+.pg-desc-box h2{font-size:1.05rem;font-weight:700;margin-bottom:8px}
+.pg-desc-box p{font-size:.92rem;line-height:1.65;color:rgba(35,35,35,.8)}
+
+/* VARIANTS */
+.pg-var-label{font-size:.78rem;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:rgba(35,35,35,.55);margin-bottom:10px}
+.pg-var-btns{display:flex;gap:10px;margin-bottom:24px;flex-wrap:wrap}
+.pg-var-btn{padding:10px 20px;border:1.5px solid var(--border);border-radius:9px;background:#fff;font-family:"Instrument Sans",sans-serif;font-size:.9rem;font-weight:600;cursor:pointer;transition:all .15s;display:flex;flex-direction:column;align-items:center;gap:3px}
+.pg-var-btn .vb-name{font-size:.9rem;font-weight:700}
+.pg-var-btn .vb-price{font-size:.78rem;color:rgba(35,35,35,.55);font-weight:500}
+.pg-var-btn.on{border-color:#307cf9;background:#e8f0fe;color:#307cf9}
+.pg-var-btn.on .vb-price{color:#307cf9}
+.pg-var-btn:hover:not(.on){border-color:#307cf9}
+
+/* ADD TO CART */
+.pg-add{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;padding:17px 24px;background:#307cf9;color:#fff;border:none;border-radius:50px;font-family:"Instrument Sans",sans-serif;font-size:.95rem;font-weight:700;cursor:pointer;transition:background .15s,box-shadow .2s;box-shadow:0 4px 16px rgba(48,124,249,.3);margin-bottom:12px;text-decoration:none}
+.pg-add:hover{background:#005df6;box-shadow:0 6px 20px rgba(48,124,249,.4)}
+
+/* TRUST */
+.pg-trust{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:24px}
+.pg-trust-pill{display:flex;align-items:center;gap:6px;padding:8px 14px;background:#fff;border:1.5px solid #e2e2e2;border-radius:9px;font-size:.8rem;font-weight:500;color:rgba(35,35,35,.7)}
+
+/* INCLUDED */
+.pg-included{background:#fff;border:1px solid var(--border);border-radius:12px;overflow:hidden}
+.pg-inc-row{display:flex;align-items:center;gap:14px;padding:12px 18px;border-bottom:1px solid var(--border);font-size:.88rem;font-weight:500}
+.pg-inc-row:last-child{border-bottom:none}
+.pg-inc-icon{width:32px;height:32px;background:#e8f0fe;border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:.95rem;flex-shrink:0}
+
+/* EBX TABS */
+.ebx-section{font-family:"Instrument Sans",sans-serif;background:#f4f4f4;padding:48px 0}
+.ebx-section *,.ebx-section *::before,.ebx-section *::after{box-sizing:border-box;margin:0;padding:0}
+.ebx-inner{max-width:1320px;margin:0 auto;padding:0 40px}
+@media(max-width:680px){.ebx-inner{padding:0 16px}.ebx-section{padding:32px 0 48px}}
+@media(max-width:749px){.ebx-section{margin-left:calc(-50vw + 50%);width:100vw;padding:32px 0 48px}.ebx-inner{padding:0 16px}}
+
+.ebx-tw{font-family:"Instrument Sans",sans-serif;width:100%;background:#fff;border:1px solid #e2e2e2;border-radius:14px;overflow:hidden;margin-bottom:32px}
+.ebx-tw-bar{display:flex;border-bottom:1px solid #e2e2e2;overflow-x:auto;scrollbar-width:none;background:#fff}
+.ebx-tw-bar::-webkit-scrollbar{display:none}
+.ebx-tw-btn{padding:18px 26px;font-family:inherit;font-size:17px;font-weight:600;color:rgba(35,35,35,.48);background:none;border:none;border-bottom:2.5px solid transparent;white-space:nowrap;cursor:pointer;transition:color .15s,border-color .15s;margin-bottom:-1px}
+.ebx-tw-btn.on{color:#307cf9;border-bottom-color:#307cf9}
+.ebx-tw-btn:hover:not(.on){color:#232323}
+.ebx-tw-pane{display:none}.ebx-tw-pane.on{display:block}
+
+/* RTE pane */
+.ebx-rte-pane{padding:32px 36px;color:#232323}
+@media(max-width:600px){.ebx-rte-pane{padding:22px 18px}}
+.ebx-rte-pane h2{font-size:26px;font-weight:700;letter-spacing:-.3px;margin-bottom:16px}
+.ebx-rte-pane h3{font-size:20px;font-weight:700;margin:22px 0 12px}
+.ebx-rte-pane p{font-size:18px;line-height:1.75;margin-bottom:12px}
+.ebx-rte-pane ul{padding-left:28px!important;margin:16px 0!important;list-style:disc!important}
+.ebx-rte-pane ul li{margin-bottom:10px;font-size:18px;line-height:1.6;display:list-item!important;list-style-type:disc!important}
+.ebx-rte-pane ul li::marker{color:#307cf9}
+.ebx-rte-pane .note{margin-top:20px;font-size:16px;color:rgba(35,35,35,.6)}
+.ebx-rte-pane .note strong{color:#232323}
+
+/* Specs table pane */
+.ebx-specs-pane{padding:32px 36px}
+@media(max-width:600px){.ebx-specs-pane{padding:22px 18px}}
+.ebx-specs-pane h3{font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#307cf9;margin-bottom:16px}
+.specs-table{width:100%;border-collapse:collapse;margin-bottom:24px}
+.specs-table th{background:#307cf9;color:#fff;padding:12px 16px;text-align:left;font-size:13px;letter-spacing:.06em;text-transform:uppercase}
+.specs-table th:first-child{border-radius:10px 0 0 0}.specs-table th:last-child{border-radius:0 10px 0 0}
+.specs-table td{padding:11px 16px;border-bottom:1px solid #e2e2e2;font-size:16px}
+.specs-table tr:hover td{background:#f5f9ff}
+.specs-table td:first-child{color:rgba(35,35,35,.6);width:50%}
+.specs-table td:last-child{font-weight:600}
+
+/* Box content pane */
+.ebx-box-pane{padding:32px 36px}
+.box-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:16px;margin-top:16px}
+.box-item{background:#fff;border:1.5px solid #e2e2e2;border-radius:12px;padding:20px 16px;text-align:center}
+.box-item .bi-icon{font-size:2rem;margin-bottom:10px}
+.box-item .bi-name{font-size:.88rem;font-weight:600;color:#232323}
+.box-item .bi-qty{font-size:.78rem;color:rgba(35,35,35,.5);margin-top:3px}
+
+/* Reviews */
+.ebx-rv{background:#fff;border:1px solid #e2e2e2;border-radius:14px;overflow:hidden;margin-top:32px}
+.ebx-rv-intro{padding:28px 32px 20px;border-bottom:1px solid #e2e2e2;text-align:center}
+.ebx-rv-intro h2{font-size:26px;font-weight:700;letter-spacing:-.3px;margin:0 0 8px;line-height:1.25}
+.ebx-rv-intro p{font-size:16px;color:rgba(35,35,35,.6);margin:0}
+.ebx-rv-head{padding:28px 32px;border-bottom:1px solid #e2e2e2;display:grid;grid-template-columns:minmax(240px,320px) 1fr;gap:40px;align-items:center}
+@media(max-width:780px){.ebx-rv-head{grid-template-columns:1fr;gap:24px;padding:20px}}
+.ebx-rv-score{display:flex;align-items:center;gap:18px}
+.ebx-rv-score-big{font-size:56px;font-weight:700;letter-spacing:-2px;line-height:1}
+.ebx-rv-score-stars{color:#f59e0b;font-size:22px;letter-spacing:2px;margin:6px 0}
+.ebx-rv-score-count{font-size:16px;color:rgba(35,35,35,.6)}
+.ebx-rv-dist{flex:1;display:flex;flex-direction:column;gap:8px}
+.ebx-rv-dist-row{display:grid;grid-template-columns:44px 1fr 44px;gap:12px;align-items:center;font-size:15px;color:rgba(35,35,35,.7)}
+.ebx-rv-dist-bar{height:8px;background:#e2e2e2;border-radius:4px;overflow:hidden}
+.ebx-rv-dist-fill{height:100%;background:#f59e0b;border-radius:4px}
+.ebx-rv-dist-count{text-align:right;font-size:15px}
+.ebx-rv-list{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:#e2e2e2}
+@media(max-width:900px){.ebx-rv-list{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:560px){.ebx-rv-list{grid-template-columns:1fr}}
+.ebx-rv-card{background:#fff;padding:26px 28px;display:flex;flex-direction:column;gap:12px}
+.ebx-rv-card-head{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.ebx-rv-card-stars{color:#f59e0b;font-size:18px;letter-spacing:1px}
+.ebx-rv-card-verif{display:inline-flex;align-items:center;gap:5px;font-size:12px;color:#16a34a;font-weight:600;background:#f0fdf4;padding:3px 9px;border-radius:20px}
+.ebx-rv-card-text{font-size:16px;line-height:1.65;color:#232323;flex:1}
+.ebx-rv-card-meta{display:flex;align-items:center;justify-content:space-between;gap:10px;padding-top:10px;border-top:1px solid #f4f4f4}
+.ebx-rv-card-author{font-size:15px;font-weight:700}
+.ebx-rv-card-loc{font-size:13px;color:rgba(35,35,35,.6)}
+.ebx-rv-card-date{font-size:13px;color:rgba(35,35,35,.6)}
+.ebx-rv-footer{padding:24px 32px 40px;border-top:1px solid #e2e2e2;text-align:center;background:#fff}
+.ebx-rv-more{display:inline-flex;align-items:center;gap:8px;padding:13px 28px;background:transparent;border:1.5px solid #e2e2e2;border-radius:10px;font-family:"Instrument Sans",sans-serif;font-size:16px;font-weight:700;color:#232323;cursor:pointer;transition:all .15s}
+.ebx-rv-more:hover{border-color:#307cf9;color:#307cf9}
+
+/* Compatible banner */
+.compat-banner{margin-bottom:24px;background:linear-gradient(135deg,#e8f0fe,#d4e6fe);border:1.5px solid #307cf9;border-radius:12px;padding:14px 18px;display:flex;align-items:center;gap:12px;font-size:.9rem;color:#1346a0;font-weight:600}
+.compat-banner svg{flex-shrink:0;color:#307cf9}
+
+@media(max-width:560px){.ebx-tw-btn{padding:12px 14px;font-size:14px}}
+
+.var-compare{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:24px}
+.vc-card{border:1.5px solid var(--border);border-radius:12px;padding:16px;cursor:pointer;transition:all .15s;background:#fff}
+.vc-card:hover,.vc-card.on{border-color:#307cf9;background:#e8f0fe}
+.vc-name{font-weight:700;font-size:.95rem;margin-bottom:4px}
+.vc-price{font-size:1.3rem;font-weight:700;color:#307cf9;margin-bottom:6px}
+.vc-tag{font-size:.72rem;font-weight:700;padding:3px 8px;border-radius:20px;background:#e8f0fe;color:#307cf9}
+.vc-card.on .vc-tag{background:#307cf9;color:#fff}
+.vc-temp{font-size:.78rem;color:rgba(35,35,35,.55);margin-top:4px}
+</style>
+</head>
+<body>
+<header class="site-hd">
+  <a href="/" class="hd-logo">exo<span>boost</span></a>
+  <nav class="hd-nav">
+    <a href="/">Accueil</a>
+    <a href="/collections/all">Exosquelettes</a>
+    <a href="/collections/accessoires">Accessoires</a>
+    <a href="/pages/contact">Contact</a>
+  </nav>
+  <a href="/pages/contact" class="hd-cta hd-nav">Commander</a>
+</header>
+<div class="bc"><a href="/">Accueil</a><span class="sep"> &rsaquo; </span><a href="/collections/accessoires">Accessoires</a><span class="sep"> &rsaquo; </span>Batterie Intelligente Hypershell</div>
+
+<div class="product-wrap">
+<div class="product-grid">
+
+  <div class="pg-gallery">
+    <div class="pg-main" id="pg-main">
+      <svg viewBox="0 0 300 300" xmlns="http://www.w3.org/2000/svg" width="240" height="240">
+  <defs>
+    <linearGradient id="bg1" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#e8f0fe"/><stop offset="100%" stop-color="#c8dcfd"/></linearGradient>
+    <linearGradient id="battGrad" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#307CF9"/><stop offset="100%" stop-color="#1346a0"/></linearGradient>
+  </defs>
+  <rect width="300" height="300" fill="url(#bg1)" rx="16"/>
+  <!-- Battery body -->
+  <rect x="95" y="80" width="110" height="145" rx="14" fill="#0d2b45"/>
+  <!-- Battery terminal -->
+  <rect x="130" y="70" width="40" height="14" rx="5" fill="#0d2b45"/>
+  <!-- Battery charge bar bg -->
+  <rect x="110" y="100" width="80" height="110" rx="8" fill="#1a3d6b"/>
+  <!-- Charge level (full) -->
+  <rect x="114" y="104" width="72" height="102" rx="6" fill="url(#battGrad)" opacity=".9"/>
+  <!-- Charge indicators -->
+  <rect x="114" y="192" width="72" height="14" rx="5" fill="#307CF9"/>
+  <rect x="114" y="174" width="72" height="14" rx="5" fill="#307CF9" opacity=".8"/>
+  <rect x="114" y="156" width="72" height="14" rx="5" fill="#307CF9" opacity=".6"/>
+  <rect x="114" y="138" width="72" height="14" rx="5" fill="#307CF9" opacity=".4"/>
+  <rect x="114" y="120" width="72" height="14" rx="5" fill="#307CF9" opacity=".2"/>
+  <rect x="114" y="104" width="72" height="12" rx="5" fill="#307CF9" opacity=".12"/>
+  <!-- USB-C port bottom -->
+  <rect x="135" y="218" width="30" height="7" rx="3.5" fill="#307CF9" opacity=".6"/>
+  <!-- LED -->
+  <circle cx="150" cy="242" r="5" fill="#7eeaff" opacity=".9"/>
+  <circle cx="150" cy="242" r="10" fill="#7eeaff" opacity=".15"/>
+  <!-- Capacity label -->
+  <text x="150" y="275" text-anchor="middle" fill="#307CF9" font-size="13" font-weight="700" font-family="sans-serif">5000 mAh &middot; 72 Wh</text>
+</svg>
+      <div class="pg-badge">Accessoire officiel</div>
+    </div>
+    <div class="pg-thumbs">
+      <div class="pg-thumb on" onclick="pgThumb(0,this)"><svg viewBox="0 0 300 300" xmlns="http://www.w3.org/2000/svg" width="240" height="240">
+  <defs>
+    <linearGradient id="bg1" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#e8f0fe"/><stop offset="100%" stop-color="#c8dcfd"/></linearGradient>
+    <linearGradient id="battGrad" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#307CF9"/><stop offset="100%" stop-color="#1346a0"/></linearGradient>
+  </defs>
+  <rect width="300" height="300" fill="url(#bg1)" rx="16"/>
+  <!-- Battery body -->
+  <rect x="95" y="80" width="110" height="145" rx="14" fill="#0d2b45"/>
+  <!-- Battery terminal -->
+  <rect x="130" y="70" width="40" height="14" rx="5" fill="#0d2b45"/>
+  <!-- Battery charge bar bg -->
+  <rect x="110" y="100" width="80" height="110" rx="8" fill="#1a3d6b"/>
+  <!-- Charge level (full) -->
+  <rect x="114" y="104" width="72" height="102" rx="6" fill="url(#battGrad)" opacity=".9"/>
+  <!-- Charge indicators -->
+  <rect x="114" y="192" width="72" height="14" rx="5" fill="#307CF9"/>
+  <rect x="114" y="174" width="72" height="14" rx="5" fill="#307CF9" opacity=".8"/>
+  <rect x="114" y="156" width="72" height="14" rx="5" fill="#307CF9" opacity=".6"/>
+  <rect x="114" y="138" width="72" height="14" rx="5" fill="#307CF9" opacity=".4"/>
+  <rect x="114" y="120" width="72" height="14" rx="5" fill="#307CF9" opacity=".2"/>
+  <rect x="114" y="104" width="72" height="12" rx="5" fill="#307CF9" opacity=".12"/>
+  <!-- USB-C port bottom -->
+  <rect x="135" y="218" width="30" height="7" rx="3.5" fill="#307CF9" opacity=".6"/>
+  <!-- LED -->
+  <circle cx="150" cy="242" r="5" fill="#7eeaff" opacity=".9"/>
+  <circle cx="150" cy="242" r="10" fill="#7eeaff" opacity=".15"/>
+  <!-- Capacity label -->
+  <text x="150" y="275" text-anchor="middle" fill="#307CF9" font-size="13" font-weight="700" font-family="sans-serif">5000 mAh &middot; 72 Wh</text>
+</svg></div>
+      <div class="pg-thumb" onclick="pgThumb(1,this)"><svg viewBox="0 0 300 300" xmlns="http://www.w3.org/2000/svg" width="240" height="240">
+  <defs><linearGradient id="bg2" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#e8f0fe"/><stop offset="100%" stop-color="#c8dcfd"/></linearGradient></defs>
+  <rect width="300" height="300" fill="url(#bg2)" rx="16"/>
+  <!-- Battery Anti-Froid variant -->
+  <rect x="95" y="80" width="110" height="145" rx="14" fill="#0a1f44"/>
+  <rect x="130" y="70" width="40" height="14" rx="5" fill="#0a1f44"/>
+  <!-- Snow/cold icon -->
+  <g transform="translate(150,130)" stroke="#7eeaff" stroke-width="2.5" stroke-linecap="round" fill="none" opacity=".8">
+    <line x1="0" y1="-22" x2="0" y2="22"/>
+    <line x1="-22" y1="0" x2="22" y2="0"/>
+    <line x1="-15" y1="-15" x2="15" y2="15"/>
+    <line x1="15" y1="-15" x2="-15" y2="15"/>
+    <circle cx="0" cy="0" r="5" fill="#7eeaff" stroke="none"/>
+  </g>
+  <!-- Anti-cold label -->
+  <rect x="100" y="168" width="100" height="26" rx="13" fill="#307CF9" opacity=".2"/>
+  <text x="150" y="185" text-anchor="middle" fill="#7eeaff" font-size="10" font-weight="700" font-family="sans-serif">ANTI-FROID PRO</text>
+  <!-- Temp range -->
+  <text x="150" y="218" text-anchor="middle" fill="rgba(255,255,255,.5)" font-size="9" font-family="sans-serif">&#8722;20&#176; &#224; +60&#176;C</text>
+  <rect x="135" y="220" width="30" height="7" rx="3.5" fill="#307CF9" opacity=".6"/>
+  <text x="150" y="275" text-anchor="middle" fill="#307CF9" font-size="13" font-weight="700" font-family="sans-serif">Anti-Froid Pro &middot; 139 &#8364;</text>
+</svg></div>
+    </div>
+  </div>
+
+  <div class="pg-meta">
+    <div class="pg-eyebrow">Batterie de remplacement &middot; Hypershell S&#233;rie X</div>
+    <h1>Batterie Intelligente<br>Hypershell</h1>
+    <div class="pg-stars">
+      <span class="st">&#9733;&#9733;&#9733;&#9733;&#9733;</span>
+      <span>4,7 / 5</span>
+      <a href="#reviews"> &#8212; 19 avis v&#233;rifi&#233;s</a>
+    </div>
+
+    <div class="pg-var-label">Choisissez votre variante</div>
+    <div class="var-compare">
+      <div class="vc-card on" id="vc-std" onclick="vcSelect('std')">
+        <div class="vc-name">Batterie Standard</div>
+        <div class="vc-price">119 &#8364;</div>
+        <span class="vc-tag">Standard</span>
+        <div class="vc-temp">&#8722;10&#176; &#224; +60&#176;C</div>
+      </div>
+      <div class="vc-card" id="vc-pro" onclick="vcSelect('pro')">
+        <div class="vc-name">Anti-Froid Pro</div>
+        <div class="vc-price">139 &#8364;</div>
+        <span class="vc-tag">&#10052;&#65039; Pro</span>
+        <div class="vc-temp">&#8722;20&#176; &#224; +60&#176;C</div>
+      </div>
+    </div>
+
+    <div class="pg-price-row">
+      <div class="pg-price" id="sel-price">119 &#8364;</div>
+    </div>
+    <div class="pg-price-tax">TTC &middot; Livraison 2 &#224; 10 jours ouvrables</div>
+
+    <div class="pg-desc-box" style="margin-top:16px">
+      <h2>La batterie officielle de votre Hypershell</h2>
+      <p>5 000 mAh &middot; 72 Wh &middot; Charge en 88 minutes. La batterie Anti-Froid Pro est optimis&#233;e pour les conditions hivernales (performances maintenues jusqu&rsquo;&#224; &#8722;20&#176;C).</p>
+    </div>
+
+    <div class="compat-banner">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>
+      Compatible avec <strong style="margin:0 4px">Hypershell S&#233;rie X</strong> (Go, Pro, Carbon, Ultra)
+    </div>
+
+    <a href="/pages/contact" class="pg-add" id="pg-add-btn">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+      Ajouter au panier &#8212; <span id="btn-price">119 &#8364;</span>
+    </a>
+
+    <div class="pg-trust">
+      <div class="pg-trust-pill">&#9889; Charge en 88 min</div>
+      <div class="pg-trust-pill">&#128214; 5 000 mAh &middot; 72 Wh</div>
+      <div class="pg-trust-pill">&#9940; USB-C PD</div>
+      <div class="pg-trust-pill">&#9989; Garantie Hypershell</div>
+    </div>
+
+    <div class="pg-var-label" style="margin-bottom:10px">Contenu de la bo&#238;te</div>
+    <div class="pg-included">
+      <div class="pg-inc-row"><div class="pg-inc-icon">&#128267;</div>Batterie Hypershell &#215;1</div>
+      <div class="pg-inc-row"><div class="pg-inc-icon">&#128214;</div>Manuel de s&#233;curit&#233; &#215;1</div>
+    </div>
+    <p style="margin-top:10px;font-size:.82rem;color:rgba(35,35,35,.5)">Le c&#226;ble USB-C et le chargeur 65W sont vendus s&#233;par&#233;ment.</p>
+  </div>
+</div>
+</div>
+
+<div class="ebx-section">
+<div class="ebx-inner">
+<div class="ebx-tw">
+  <div class="ebx-tw-bar">
+    <button class="ebx-tw-btn on" onclick="ebxTab(0,this)">Description</button>
+    <button class="ebx-tw-btn" onclick="ebxTab(1,this)">Sp&#233;cifications</button>
+    <button class="ebx-tw-btn" onclick="ebxTab(2,this)">Contenu bo&#238;te</button>
+    <button class="ebx-tw-btn" onclick="ebxScrollRev(this)">Avis (19)</button>
+  </div>
+
+  <div class="ebx-tw-pane on" id="ebx-p0">
+    <div class="ebx-rte-pane">
+      <h2>La puissance dont vous avez besoin, toujours disponible.</h2>
+      <p>La batterie intelligente Hypershell est con&#231;ue pour la gamme S&#233;rie X. Avec 5&#160;000&#160;mAh et 72&#160;Wh, elle assure une autonomie maximale et se recharge int&#233;gralement en 88 minutes via USB-C.</p>
+      <h3>Standard vs Anti-Froid Pro</h3>
+      <p>La <strong>Batterie Standard</strong> est parfaite pour un usage &#224; partir de &#8722;10&#176;C : randonn&#233;e, trail, usage quotidien en toutes saisons. La <strong>Batterie Anti-Froid Pro</strong> repousse les limites jusqu&rsquo;&#224; &#8722;20&#176;C, pour les environnements hivernaux et les sorties en haute montagne o&#249; les batteries conventionnelles perdent rapidement leurs performances.</p>
+      <ul>
+        <li>Capacit&#233; : 5&#160;000&#160;mAh &middot; 72&#160;Wh</li>
+        <li>Charge compl&#232;te en 88 minutes (chargeur 65W + c&#226;ble USB-C)</li>
+        <li>Compatible Hub de Charge 4 Ports Hypershell</li>
+        <li>Port USB-C PD Protocol</li>
+        <li>Anti-Froid Pro : fonctionnement maintenu jusqu&rsquo;&#224; &#8722;20&#176;C</li>
+      </ul>
+      <p class="note"><strong>Conseil&#160;:</strong> associez cette batterie au Hub de Charge 4 Ports Hypershell pour optimiser vos cycles de recharge lors de sorties multi-jours.</p>
+    </div>
+  </div>
+
+  <div class="ebx-tw-pane" id="ebx-p1">
+    <div class="ebx-specs-pane">
+      <h3>Sp&#233;cifications techniques</h3>
+      <table class="specs-table">
+        <thead><tr><th>Param&#232;tre</th><th>Standard</th><th>Anti-Froid Pro</th></tr></thead>
+        <tbody>
+          <tr><td>Mod&#232;le</td><td>ABA-5000-50E</td><td>ABA-5000-50S</td></tr>
+          <tr><td>Type</td><td colspan="2">Batterie Li-ion rechargeable</td></tr>
+          <tr><td>Dimensions</td><td colspan="2">80 &#215; 40 &#215; 50 mm</td></tr>
+          <tr><td>Poids</td><td colspan="2">410 g</td></tr>
+          <tr><td>Capacit&#233;</td><td colspan="2">5&#160;000 mAh &middot; 72 Wh</td></tr>
+          <tr><td>Tension nominale</td><td colspan="2">14,4 V</td></tr>
+          <tr><td>Tension de charge max.</td><td colspan="2">16,8 V</td></tr>
+          <tr><td>Port de charge</td><td colspan="2">USB-C &middot; PD Protocol</td></tr>
+          <tr><td>Temp. fonctionnement</td><td>&#8722;10&#176; &#224; +60&#176;C</td><td>&#8722;20&#176; &#224; +60&#176;C</td></tr>
+          <tr><td>Temp. stockage</td><td colspan="2">0&#176; &#224; +40&#176;C</td></tr>
+          <tr><td>Temps de charge</td><td colspan="2">88 min (chargeur 65W)</td></tr>
+          <tr><td>Compatibilit&#233;</td><td colspan="2">Hypershell S&#233;rie X</td></tr>
+          <tr><td>Prix</td><td>119 &#8364;</td><td>139 &#8364;</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class="ebx-tw-pane" id="ebx-p2">
+    <div class="ebx-box-pane">
+      <h3 style="font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#307cf9;margin-bottom:16px">Contenu de la bo&#238;te</h3>
+      <div class="box-grid">
+        <div class="box-item"><div class="bi-icon">&#128267;</div><div class="bi-name">Batterie</div><div class="bi-qty">&#215;1</div></div>
+        <div class="box-item"><div class="bi-icon">&#128214;</div><div class="bi-name">Manuel s&#233;curit&#233;</div><div class="bi-qty">&#215;1</div></div>
+      </div>
+      <p style="margin-top:16px;font-size:.88rem;color:rgba(35,35,35,.55)">C&#226;ble USB-C et chargeur 65W vendus s&#233;par&#233;ment. Le Hub de Charge 4 Ports est disponible pour 69&#160;&#8364;.</p>
+    </div>
+  </div>
+</div>
+
+<div class="ebx-rv" id="reviews">
+  <div class="ebx-rv-intro">
+    <h2>Les avis clients sur la Batterie Intelligente</h2>
+    <p>Avis authentiques v&#233;rifi&#233;s</p>
+  </div>
+  <div class="ebx-rv-head">
+    <div class="ebx-rv-score">
+      <div class="ebx-rv-score-big">4,7</div>
+      <div>
+        <div class="ebx-rv-score-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+        <div class="ebx-rv-score-count">19 avis v&#233;rifi&#233;s</div>
+      </div>
+    </div>
+    <div class="ebx-rv-dist">
+      <div class="ebx-rv-dist-row"><span>5 &#9733;</span><div class="ebx-rv-dist-bar"><div class="ebx-rv-dist-fill" style="width:79%"></div></div><span class="ebx-rv-dist-count">15</span></div>
+      <div class="ebx-rv-dist-row"><span>4 &#9733;</span><div class="ebx-rv-dist-bar"><div class="ebx-rv-dist-fill" style="width:16%"></div></div><span class="ebx-rv-dist-count">3</span></div>
+      <div class="ebx-rv-dist-row"><span>3 &#9733;</span><div class="ebx-rv-dist-bar"><div class="ebx-rv-dist-fill" style="width:5%"></div></div><span class="ebx-rv-dist-count">1</span></div>
+      <div class="ebx-rv-dist-row"><span>2 &#9733;</span><div class="ebx-rv-dist-bar"><div class="ebx-rv-dist-fill" style="width:0%"></div></div><span class="ebx-rv-dist-count">0</span></div>
+      <div class="ebx-rv-dist-row"><span>1 &#9733;</span><div class="ebx-rv-dist-bar"><div class="ebx-rv-dist-fill" style="width:0%"></div></div><span class="ebx-rv-dist-count">0</span></div>
+    </div>
+  </div>
+  <div class="ebx-rv-list"><div class="ebx-rv-card">
+      <div class="ebx-rv-card-head"><span class="ebx-rv-card-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</span><span class="ebx-rv-card-verif"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" style="width:13px;height:13px"><polyline points="20 6 9 17 4 12"></polyline></svg> V&#233;rifi&#233;</span></div>
+      <div style="font-size:.72rem;color:#307cf9;font-weight:600;text-transform:uppercase;letter-spacing:.06em;margin-bottom:4px">Batterie Anti-Froid Pro</div>
+      <div class="ebx-rv-card-text">Utilisé en haute montagne à -15°C, la batterie tient parfaitement là où la Standard se déchargeait prématurément. Indispensable pour l'hiver.</div>
+      <div class="ebx-rv-card-meta"><span class="ebx-rv-card-author">Lucas B.</span><span class="ebx-rv-card-loc">X Pro, randonnée alpine</span><span class="ebx-rv-card-date">Il y a 2 semaines</span></div>
+    </div><div class="ebx-rv-card">
+      <div class="ebx-rv-card-head"><span class="ebx-rv-card-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</span><span class="ebx-rv-card-verif"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" style="width:13px;height:13px"><polyline points="20 6 9 17 4 12"></polyline></svg> V&#233;rifi&#233;</span></div>
+      <div style="font-size:.72rem;color:#307cf9;font-weight:600;text-transform:uppercase;letter-spacing:.06em;margin-bottom:4px">Batterie Standard</div>
+      <div class="ebx-rv-card-text">Batterie de remplacement parfaite. 88 min pour une charge complète, c'est vraiment rapide. Compatible avec le hub 4 ports, top.</div>
+      <div class="ebx-rv-card-meta"><span class="ebx-rv-card-author">Amélie D.</span><span class="ebx-rv-card-loc">X Go, usage quotidien</span><span class="ebx-rv-card-date">Il y a 1 mois</span></div>
+    </div><div class="ebx-rv-card">
+      <div class="ebx-rv-card-head"><span class="ebx-rv-card-stars">&#9733;&#9733;&#9733;&#9733;&#9734;</span><span class="ebx-rv-card-verif"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" style="width:13px;height:13px"><polyline points="20 6 9 17 4 12"></polyline></svg> V&#233;rifi&#233;</span></div>
+      <div style="font-size:.72rem;color:#307cf9;font-weight:600;text-transform:uppercase;letter-spacing:.06em;margin-bottom:4px">Batterie Standard</div>
+      <div class="ebx-rv-card-text">Bonne batterie, autonomie conforme à ce qui est annoncé. J'aurais aimé un câble USB-C inclus mais sinon RAS.</div>
+      <div class="ebx-rv-card-meta"><span class="ebx-rv-card-author">Julien M.</span><span class="ebx-rv-card-loc">X Carbon, trail</span><span class="ebx-rv-card-date">Il y a 6 semaines</span></div>
+    </div></div>
+  <div class="ebx-rv-footer"><button class="ebx-rv-more">Voir plus d&rsquo;avis (16 restants)</button></div>
+</div>
+</div>
+</div>
+
+<script>
+var SVGS=[`<svg viewBox="0 0 300 300" xmlns="http://www.w3.org/2000/svg" width="240" height="240">
+  <defs>
+    <linearGradient id="bg1" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#e8f0fe"/><stop offset="100%" stop-color="#c8dcfd"/></linearGradient>
+    <linearGradient id="battGrad" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#307CF9"/><stop offset="100%" stop-color="#1346a0"/></linearGradient>
+  </defs>
+  <rect width="300" height="300" fill="url(#bg1)" rx="16"/>
+  <!-- Battery body -->
+  <rect x="95" y="80" width="110" height="145" rx="14" fill="#0d2b45"/>
+  <!-- Battery terminal -->
+  <rect x="130" y="70" width="40" height="14" rx="5" fill="#0d2b45"/>
+  <!-- Battery charge bar bg -->
+  <rect x="110" y="100" width="80" height="110" rx="8" fill="#1a3d6b"/>
+  <!-- Charge level (full) -->
+  <rect x="114" y="104" width="72" height="102" rx="6" fill="url(#battGrad)" opacity=".9"/>
+  <!-- Charge indicators -->
+  <rect x="114" y="192" width="72" height="14" rx="5" fill="#307CF9"/>
+  <rect x="114" y="174" width="72" height="14" rx="5" fill="#307CF9" opacity=".8"/>
+  <rect x="114" y="156" width="72" height="14" rx="5" fill="#307CF9" opacity=".6"/>
+  <rect x="114" y="138" width="72" height="14" rx="5" fill="#307CF9" opacity=".4"/>
+  <rect x="114" y="120" width="72" height="14" rx="5" fill="#307CF9" opacity=".2"/>
+  <rect x="114" y="104" width="72" height="12" rx="5" fill="#307CF9" opacity=".12"/>
+  <!-- USB-C port bottom -->
+  <rect x="135" y="218" width="30" height="7" rx="3.5" fill="#307CF9" opacity=".6"/>
+  <!-- LED -->
+  <circle cx="150" cy="242" r="5" fill="#7eeaff" opacity=".9"/>
+  <circle cx="150" cy="242" r="10" fill="#7eeaff" opacity=".15"/>
+  <!-- Capacity label -->
+  <text x="150" y="275" text-anchor="middle" fill="#307CF9" font-size="13" font-weight="700" font-family="sans-serif">5000 mAh &middot; 72 Wh</text>
+</svg>`,`<svg viewBox="0 0 300 300" xmlns="http://www.w3.org/2000/svg" width="240" height="240">
+  <defs><linearGradient id="bg2" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#e8f0fe"/><stop offset="100%" stop-color="#c8dcfd"/></linearGradient></defs>
+  <rect width="300" height="300" fill="url(#bg2)" rx="16"/>
+  <!-- Battery Anti-Froid variant -->
+  <rect x="95" y="80" width="110" height="145" rx="14" fill="#0a1f44"/>
+  <rect x="130" y="70" width="40" height="14" rx="5" fill="#0a1f44"/>
+  <!-- Snow/cold icon -->
+  <g transform="translate(150,130)" stroke="#7eeaff" stroke-width="2.5" stroke-linecap="round" fill="none" opacity=".8">
+    <line x1="0" y1="-22" x2="0" y2="22"/>
+    <line x1="-22" y1="0" x2="22" y2="0"/>
+    <line x1="-15" y1="-15" x2="15" y2="15"/>
+    <line x1="15" y1="-15" x2="-15" y2="15"/>
+    <circle cx="0" cy="0" r="5" fill="#7eeaff" stroke="none"/>
+  </g>
+  <!-- Anti-cold label -->
+  <rect x="100" y="168" width="100" height="26" rx="13" fill="#307CF9" opacity=".2"/>
+  <text x="150" y="185" text-anchor="middle" fill="#7eeaff" font-size="10" font-weight="700" font-family="sans-serif">ANTI-FROID PRO</text>
+  <!-- Temp range -->
+  <text x="150" y="218" text-anchor="middle" fill="rgba(255,255,255,.5)" font-size="9" font-family="sans-serif">&#8722;20&#176; &#224; +60&#176;C</text>
+  <rect x="135" y="220" width="30" height="7" rx="3.5" fill="#307CF9" opacity=".6"/>
+  <text x="150" y="275" text-anchor="middle" fill="#307CF9" font-size="13" font-weight="700" font-family="sans-serif">Anti-Froid Pro &middot; 139 &#8364;</text>
+</svg>`];
+function pgThumb(n,btn){document.querySelectorAll('.pg-thumb').forEach(t=>t.classList.remove('on'));btn.classList.add('on');var badge='<div class="pg-badge">Accessoire officiel</div>';document.getElementById('pg-main').innerHTML=SVGS[n]+badge;}
+function vcSelect(v){document.getElementById('vc-std').classList.toggle('on',v==='std');document.getElementById('vc-pro').classList.toggle('on',v==='pro');var p=v==='std'?'119 &#8364;':'139 &#8364;';document.getElementById('sel-price').innerHTML=p;document.getElementById('btn-price').innerHTML=p;if(v==='pro'){pgThumb(1,document.querySelectorAll('.pg-thumb')[1]);}else{pgThumb(0,document.querySelectorAll('.pg-thumb')[0]);}}
+function ebxTab(n,btn){document.querySelectorAll('.ebx-tw-btn').forEach(b=>b.classList.remove('on'));document.querySelectorAll('.ebx-tw-pane').forEach(p=>p.classList.remove('on'));btn.classList.add('on');document.getElementById('ebx-p'+n).classList.add('on');}
+function ebxScrollRev(btn){document.querySelectorAll('.ebx-tw-btn').forEach(b=>b.classList.remove('on'));btn.classList.add('on');document.querySelectorAll('.ebx-tw-pane').forEach(p=>p.classList.remove('on'));document.getElementById('reviews').scrollIntoView({behavior:'smooth'});}
+</script>
+</body></html>

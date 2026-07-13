@@ -1,0 +1,200 @@
+{% comment %}
+  Snippet: product-reassurance.liquid
+  Refonte 2026-05-15 v2 — carte « Accompagnement » au design Lukasz :
+  bordure bleue, badge check inclus, prix 99,99 € barré en rouge,
+  pastille de statut « Inclus dans votre commande ».
+  La variante Shopify `accompagnement` est silencieusement forcée sur
+  « Avec accompagnement » (prix réconcilié côté admin, plus de surcharge).
+  Scope: tout produit dont le handle contient 'hypershell' (hors accessoires).
+{% endcomment %}
+
+{%- assign _ob_excluded_handles = 'batterie-intelligente-hypershell|kit-hypershell-aeroflex|hub-de-charge-a-4-ports' | split: '|' -%}
+{%- assign _ob_skip = false -%}
+{%- if _ob_excluded_handles contains product.handle -%}{%- assign _ob_skip = true -%}{%- endif -%}
+{%- if product.handle contains 'hypershell' and _ob_skip == false -%}
+
+<style>
+  .prd-coaching-card {
+    font-family: "Instrument Sans", sans-serif;
+    margin: 24px 0 32px;
+    background: #ffffff;
+    border: 1.5px solid #307CF9;
+    border-radius: 14px;
+    overflow: hidden;
+  }
+
+  .prd-coaching-card .pc-top { padding: 24px 28px 20px; }
+
+  .prd-coaching-card .pc-header {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-bottom: 14px;
+  }
+  .prd-coaching-card .pc-check {
+    width: 32px; height: 32px;
+    border-radius: 8px;
+    background: #307CF9;
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+    color: #ffffff;
+  }
+  .prd-coaching-card .pc-check svg { width: 18px; height: 18px; }
+  .prd-coaching-card .pc-title {
+    font-size: 1.75rem;
+    line-height: 1.25;
+    font-weight: 700;
+    color: #232323;
+    margin: 0;
+    letter-spacing: 0;
+    text-transform: none;
+  }
+
+  .prd-coaching-card .pc-prices {
+    display: flex; align-items: baseline; gap: 12px;
+    margin-bottom: 16px;
+  }
+  .prd-coaching-card .pc-price-now {
+    font-size: 28px;
+    font-weight: 700;
+    color: #232323;
+    letter-spacing: -0.5px;
+  }
+  .prd-coaching-card .pc-price-old {
+    font-size: 20px;
+    font-weight: 700;
+    color: #dc2626;
+    text-decoration: line-through;
+    text-decoration-thickness: 2px;
+  }
+
+  .prd-coaching-card .pc-lead {
+    font-size: 16px;
+    font-weight: 700;
+    color: #232323;
+    line-height: 1.45;
+    margin: 0 0 8px;
+  }
+  .prd-coaching-card .pc-body {
+    font-size: 15px;
+    color: rgba(35, 35, 35, 0.72);
+    line-height: 1.65;
+    margin: 0;
+  }
+
+  .prd-coaching-card .pc-footer {
+    border-top: 1px solid #e2e2e2;
+    padding: 13px 24px;
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+  }
+  .prd-coaching-card .pc-status {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: #22C55E;
+    color: #ffffff;
+    border-radius: 10px;
+    padding: 10px 18px;
+    font-size: 15px;
+    font-weight: 700;
+    letter-spacing: 0;
+    white-space: nowrap;
+  }
+  .prd-coaching-card .pc-status svg { width: 16px; height: 16px; }
+
+  @media (max-width: 749px) {
+    .prd-coaching-card .pc-top { padding: 20px 20px 16px; }
+    .prd-coaching-card .pc-header { gap: 10px; margin-bottom: 12px; }
+    .prd-coaching-card .pc-check { width: 28px; height: 28px; border-radius: 7px; }
+    .prd-coaching-card .pc-check svg { width: 16px; height: 16px; }
+    .prd-coaching-card .pc-title { font-size: 1.25rem; }
+    .prd-coaching-card .pc-prices { margin-bottom: 14px; gap: 10px; }
+    .prd-coaching-card .pc-price-now { font-size: 24px; }
+    .prd-coaching-card .pc-price-old { font-size: 17px; }
+    .prd-coaching-card .pc-lead { font-size: 15px; }
+    .prd-coaching-card .pc-body { font-size: 14px; }
+    .prd-coaching-card .pc-footer {
+      padding: 12px 20px;
+      justify-content: stretch;
+    }
+    .prd-coaching-card .pc-status {
+      width: 100%;
+      justify-content: center;
+      padding: 11px 16px;
+      font-size: 14px;
+    }
+  }
+
+  /* Hide the standard swatch row for accompagnement (replaced by the card above) */
+  .product_swatches { display: none !important; }
+</style>
+
+<div class="prd-coaching-card">
+  <div class="pc-top">
+    <div class="pc-header">
+      <span class="pc-check" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+      </span>
+      <h2 class="pc-title">Votre accompagnement personnalis&eacute; inclus</h2>
+    </div>
+
+    <div class="pc-prices">
+      <span class="pc-price-now">0&nbsp;&euro;</span>
+      <span class="pc-price-old">99,99&nbsp;&euro;</span>
+    </div>
+
+    <p class="pc-lead">Pas de notice &agrave; lire. Pas de vid&eacute;o &agrave; chercher.</p>
+    <p class="pc-body">Un vrai conseiller vous appelle en visio, prend le temps qu'il faut, r&egrave;gle l'exosquelette avec vous et ne raccroche pas tant que vous n'&ecirc;tes pas &agrave; l'aise.</p>
+  </div>
+
+  <div class="pc-footer">
+    <span class="pc-status">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+      Inclus dans votre commande
+    </span>
+  </div>
+</div>
+
+<script>
+  (function () {
+    function hideAccompSwatch() {
+      document.querySelectorAll('.swatch[data-option-index]').forEach(function (sw) {
+        var hdr = sw.querySelector('.header');
+        if (hdr && hdr.textContent.trim().toLowerCase().indexOf('accompagnement') === 0) {
+          var row = sw.closest('.form_bg_row') || sw.closest('.clearfix') || sw.parentElement;
+          if (row) row.style.display = 'none';
+        }
+      });
+      document.querySelectorAll('.selector-wrapper select[data-option-name="accompagnement"]').forEach(function (s) {
+        var wrap = s.closest('.selector-wrapper');
+        if (wrap) wrap.style.display = 'none';
+      });
+    }
+
+    function forceAccompOn() {
+      var radio = document.querySelector('.swatch input[type="radio"][data-option-value="Avec accompagnement"]');
+      if (radio && !radio.checked) radio.click();
+
+      var select = document.querySelector('select[data-option-name="accompagnement"]');
+      if (select) {
+        for (var i = 0; i < select.options.length; i++) {
+          if (select.options[i].getAttribute('data-option-value') === 'Avec accompagnement') {
+            if (select.selectedIndex !== i) {
+              select.selectedIndex = i;
+              select.dispatchEvent(new Event('change', { bubbles: true }));
+            }
+            break;
+          }
+        }
+      }
+    }
+
+    hideAccompSwatch();
+    document.addEventListener('DOMContentLoaded', function () { hideAccompSwatch(); forceAccompOn(); });
+    window.addEventListener('load', function () { setTimeout(function () { hideAccompSwatch(); forceAccompOn(); }, 200); });
+  })();
+</script>
+
+{%- endif -%}

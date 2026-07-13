@@ -1,0 +1,1517 @@
+{% comment %}
+  ═══════════════════════════════════════════════════════════════
+  LOCATION CONFIGURATOR — ExoBoost
+  Custom Shopify section for the rental/location product page
+  
+  UPDATED: Applied all changes from specification document
+  - New rental prices (Go/Pro/Carbon × 2j/3j/7j)
+  - New caution amounts (with/without Option Sérénité)
+  - Option Sérénité flat pricing (39€/39€/49€)
+  - Battery surcharge +50€
+  - White text on selected battery
+  - Renamed "Protection du matériel" → "Option Sérénité ExoBoost"
+  - Removed "Assurance casse & vol" trust badge
+  - Fixed selected/unselected readability
+  ═══════════════════════════════════════════════════════════════
+{% endcomment %}
+
+<style>
+  /* ── RESET & VARS ── */
+  .loc-page *, .loc-page *::before, .loc-page *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  .loc-page {
+    --blue:        #307CF9;
+    --blue-dark:   #1a5fd4;
+    --blue-light:  #e8f0fe;
+    --orange:      #EA0606;
+    --orange-dark: #b50000;
+    --black:       #0d0d0d;
+    --white:       #ffffff;
+    --bg:          var(--color-body, #f4f4f4);
+    --grey-100:    #f0f2f8;
+    --grey-200:    #dde1ec;
+    --grey-400:    #8f95aa;
+    --grey-600:    #555b72;
+    --gold:        #c9a84c;
+    --text:        #232323;
+    --radius:      12px;
+    --radius-md:   10px;
+    --radius-sm:   8px;
+    --shadow:      0 4px 24px rgba(48,124,249,0.10);
+    --shadow-lg:   0 12px 48px rgba(48,124,249,0.16);
+    font-family: var(--font-stack-body, 'Instrument Sans', sans-serif);
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.5;
+  }
+  @import url('https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&display=swap');
+
+  /* ── BREADCRUMB ── */
+  .loc-breadcrumb { padding: 14px 40px; font-size: .8rem; color: var(--grey-400); display: flex; gap: 8px; align-items: center; background: var(--white); border-bottom: 1px solid var(--grey-200); }
+  .loc-breadcrumb a { color: var(--grey-400); text-decoration: none; }
+  .loc-breadcrumb a:hover { color: var(--text); }
+  .loc-breadcrumb .sep { color: var(--grey-200); }
+
+  /* ── MAIN LAYOUT ── */
+  .loc-layout {
+    display: grid; grid-template-columns: 1fr 1fr;
+    max-width: 1320px; margin: 0 auto;
+    padding: 0 40px; gap: 60px;
+  }
+
+  /* ── GALLERY ── */
+  .loc-gallery { position: sticky; top: 80px; height: calc(100vh - 80px); overflow: hidden; padding: 32px 0; }
+  .loc-gallery-main {
+    width: 100%; height: 480px;
+    background: var(--white); border-radius: var(--radius);
+    overflow: hidden; position: relative; margin-bottom: 14px;
+    border: 1px solid var(--grey-200); box-shadow: var(--shadow);
+  }
+  .loc-gallery-main img { width: 100%; height: 100%; object-fit: contain; transition: opacity .35s ease; }
+  .loc-gallery-main .badge-model {
+    position: absolute; top: 16px; left: 16px;
+    background: var(--blue); color: var(--white);
+    font-size: .7rem; font-weight: 700; letter-spacing: .1em;
+    padding: 5px 12px; border-radius: 20px; text-transform: uppercase;
+  }
+  .loc-thumbs { display: flex; gap: 10px; }
+  .loc-thumbs .thumb {
+    width: 72px; height: 72px; flex-shrink: 0;
+    border-radius: var(--radius-sm); overflow: hidden;
+    border: 2px solid transparent; background: var(--white);
+    cursor: pointer; transition: border-color .2s, transform .15s, box-shadow .15s; box-shadow: var(--shadow);
+  }
+  .loc-thumbs .thumb:hover { transform: scale(1.05); border-color: var(--blue-light); }
+  .loc-thumbs .thumb.active { border-color: var(--blue); box-shadow: 0 0 0 3px rgba(48,124,249,0.2); }
+  .loc-thumbs .thumb img { width: 100%; height: 100%; object-fit: contain; }
+
+  /* ── CONFIG PANEL ── */
+  .loc-config { padding: 32px 0 60px; }
+  .loc-config .eyebrow { font-size: .85rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--blue); margin-bottom: 6px; }
+  .loc-config h1 { font-size: 2.3rem; font-weight: 700; line-height: 1.15; margin-bottom: 10px; }
+  .loc-config .subtitle { font-size: 1.05rem; color: var(--grey-600); margin-bottom: 24px; max-width: 460px; }
+  .loc-stars { display: inline-flex; align-items: center; gap: 6px; margin-bottom: 24px; cursor: pointer; user-select: none; color: inherit; transition: opacity .15s; }
+  .loc-stars:hover { opacity: .75; }
+  .loc-stars .stars-icons { color: #f5a623; letter-spacing: 1px; font-size: 1rem; }
+  .loc-stars .stars-count { font-size: .82rem; color: var(--grey-400); text-decoration: underline; cursor: pointer; }
+
+  /* ── SELECTOR LABEL ── */
+  .loc-label { font-size: 1.05rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--grey-600); margin-bottom: 12px; }
+  .loc-label .hint { font-size:.85rem; font-weight:400; color:var(--grey-400); text-transform:none; letter-spacing:0; }
+
+  /* ── MODEL CARDS ── */
+  .loc-models { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 28px; }
+  .loc-mc {
+    border: 2px solid var(--grey-200); border-radius: var(--radius-md); padding: 14px;
+    cursor: pointer; transition: all .2s ease, transform .15s ease; position: relative; background: var(--white);
+  }
+  .loc-mc:hover { border-color: var(--blue); transform: translateY(-2px); box-shadow: var(--shadow); }
+  .loc-mc:active { transform: translateY(0); }
+  .loc-mc.active { border-color: var(--blue); background: var(--blue-light); box-shadow: var(--shadow); }
+  .loc-mc.active::after {
+    content: '✓'; position: absolute; top: 10px; right: 12px;
+    width: 20px; height: 20px; background: var(--blue); color: var(--white);
+    border-radius: 50%; font-size: .65rem; display: flex; align-items: center; justify-content: center;
+  }
+  .loc-mc.ultra-card { border-color: #c9a84c33; }
+  .loc-mc.ultra-card.active { border-color: var(--gold); background: #fffdf3; box-shadow: 0 4px 24px rgba(201,168,76,0.15); }
+  .mc-name { font-weight: 700; font-size: 1rem; margin-bottom: 2px; display: flex; align-items: center; gap: 6px; }
+  .mc-tag { font-size: .6rem; font-weight: 700; padding: 2px 7px; border-radius: 10px; text-transform: uppercase; letter-spacing: .05em; }
+  .tag-go { background: #ddeeff; color: #1a5fd4; }
+  .tag-pro { background: #e0f0ff; color: #1253c7; }
+  .tag-carbon { background: #e8e8e8; color: #444; }
+  .tag-ultra { background: #fff4d4; color: #7a5a00; }
+  .mc-assist { font-size: .88rem; color: var(--grey-400); }
+  .mc-price-hint { font-size: .88rem; color: var(--blue); margin-top: 6px; font-weight: 700; }
+
+  /* ── DIVIDER ── */
+  .loc-divider { border: none; border-top: 1px solid var(--grey-200); margin: 24px 0; }
+
+  /* ── DURATION PILLS — now 3 pills instead of 4 ── */
+  .loc-durations { display: grid; grid-template-columns: repeat(3,1fr); gap: 10px; margin-bottom: 0; }
+  .dur-pill {
+    border: 2px solid var(--grey-200); background: var(--white);
+    padding: 14px 8px 12px; border-radius: var(--radius-md); font-size: .82rem; font-weight: 700;
+    cursor: pointer; transition: all .2s; font-family: var(--font-stack-body, 'Instrument Sans', sans-serif); color: var(--grey-600);
+    text-align: center; position: relative;
+  }
+  .dur-pill:hover { border-color: var(--blue); color: var(--blue); }
+  .dur-pill.active { border-color: var(--blue); background: var(--blue); color: var(--white); }
+  .dur-pill .dur-label { font-size: 1rem; font-weight: 800; display: block; }
+  .dur-pill .dur-price { display: block; font-size: .92rem; font-weight: 500; color: var(--grey-400); margin-top: 4px; }
+  .dur-pill.active .dur-price { color: rgba(255,255,255,.7); }
+  .dur-pill .dur-badge { display: inline-block; margin-top: 6px; font-size: .62rem; font-weight: 800; padding: 2px 7px; border-radius: 20px; background: #e8f8ee; color: #16a34a; }
+  .dur-pill.active .dur-badge { background: rgba(255,255,255,.22); color: var(--white); }
+  .dur-pill:active { transform: scale(.97); }
+
+  /* ── CALENDAR ── */
+  .cal-wrap { background: var(--white); border: 2px solid var(--blue); border-radius: 12px; padding: 0; margin-bottom: 0; overflow: hidden; max-height: 0; opacity: 0; margin-top: 0; transition: max-height .35s cubic-bezier(.4,0,.2,1), opacity .25s ease, padding .3s ease, margin .3s ease; }
+  .cal-wrap.open { max-height: 480px; opacity: 1; padding: 20px; margin-bottom: 24px; margin-top: 10px; }
+  .cal-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 16px; }
+  .cal-header h4 { font-size: .9rem; font-weight: 700; color: var(--blue-dark); }
+  .cal-nav { display: flex; align-items: center; gap: 8px; }
+  .cal-nav button { background: none; border: 1.5px solid var(--grey-200); border-radius: var(--radius-sm); width: 34px; height: 34px; cursor: pointer; font-size: .85rem; color: var(--grey-600); transition: all .15s, transform .1s; font-family: var(--font-stack-body, 'Instrument Sans', sans-serif); }
+  .cal-nav button:hover { border-color: var(--blue); color: var(--blue); background: var(--blue-light); }
+  .cal-nav button:active { transform: scale(.9); }
+  .cal-nav .cn-month { font-size: .87rem; font-weight: 700; min-width: 120px; text-align: center; }
+  .cal-grid { display: grid; grid-template-columns: repeat(7,1fr); gap: 3px; }
+  .cal-day-name { text-align: center; font-size: .66rem; font-weight: 700; letter-spacing: .05em; text-transform: uppercase; color: var(--grey-400); padding: 4px 0 8px; }
+  .cal-day { text-align: center; font-size: .82rem; font-weight: 600; padding: 7px 2px; border-radius: 7px; cursor: pointer; transition: background .12s, color .12s; border: 1.5px solid transparent; line-height: 1; }
+  .cal-day:not(.disabled):not(.empty):hover { background: var(--blue-light); color: var(--blue); }
+  .cal-day.empty, .cal-day.disabled { cursor: default; color: var(--grey-200); }
+  .cal-day.start { background: var(--blue); color: var(--white); border-radius: 7px 0 0 7px; }
+  .cal-day.end   { background: var(--blue); color: var(--white); border-radius: 0 7px 7px 0; }
+  .cal-day.start.end { border-radius: 7px; }
+  .cal-day.in-range { background: var(--blue-light); color: var(--blue-dark); border-radius: 0; }
+  .cal-day.today { border-color: var(--orange); }
+  .cal-info { margin-top: 12px; font-size: .82rem; color: var(--grey-600); background: #f0f5ff; border-radius: 8px; padding: 10px 14px; }
+  .cal-info.done { background: #f0fdf4; color: #16a34a; font-weight: 600; }
+  .cal-actions { margin-top: 10px; display: flex; gap: 8px; justify-content: flex-end; }
+  .cal-confirm { background: var(--blue); color: var(--white); border: none; border-radius: 8px; padding: 8px 18px; font-family: var(--font-stack-body, 'Instrument Sans', sans-serif); font-size: .82rem; font-weight: 700; cursor: pointer; }
+  .cal-confirm:hover { background: var(--blue-dark); }
+  .cal-clear { background: none; border: 1.5px solid var(--grey-200); border-radius: 8px; padding: 8px 14px; font-family: var(--font-stack-body, 'Instrument Sans', sans-serif); font-size: .82rem; font-weight: 600; cursor: pointer; color: var(--grey-600); }
+
+  /* ── PRICE BOX ── */
+  .loc-price-box {
+    background: linear-gradient(135deg, var(--white) 0%, #f0f5ff 100%); border-radius: var(--radius); padding: 20px 24px;
+    margin-bottom: 12px; border: 2px solid var(--blue); box-shadow: var(--shadow-lg);
+  }
+  .price-row { display: flex; align-items: baseline; gap: 10px; }
+  .price-main { font-size: 2.4rem; font-weight: 700; font-family: 'Space Mono', monospace; color: var(--blue); }
+  .price-period { font-size: .95rem; color: var(--grey-400); }
+  .price-sub { font-size: .92rem; color: var(--grey-600); margin-top: 6px; display: flex; align-items: center; gap: 6px; }
+  .price-badge-promo { font-size: .68rem; font-weight: 700; padding: 2px 8px; border-radius: 10px; background: #e8f8ee; color: #1a8050; }
+  .price-total { font-size: .95rem; color: var(--grey-600); margin-top: 4px; }
+  .price-total strong { color: var(--text); }
+
+  /* ── KLARNA ── */
+  .loc-klarna {
+    display: flex; align-items: center; gap: 10px;
+    background: var(--white); border: 1.5px solid var(--grey-200);
+    border-radius: var(--radius-md); padding: 12px 16px; margin-bottom: 16px;
+    font-size: .84rem; color: var(--grey-600); box-shadow: var(--shadow);
+  }
+  .klarna-logo { background: #ffb3c7; color: #000; font-weight: 900; font-size: .78rem; padding: 3px 9px; border-radius: 6px; letter-spacing: -.02em; flex-shrink: 0; }
+  .loc-klarna strong { color: var(--text); }
+  .loc-klarna a { color: var(--blue); font-weight: 600; text-decoration: none; margin-left: 4px; }
+
+  /* ── CAUTION BOX ── */
+  .loc-caution {
+    background: #f0f7ff; border: 1.5px solid #c5d9fc; border-radius: var(--radius-md);
+    padding: 14px 18px; margin-bottom: 20px; display: flex; align-items: center; gap: 14px;
+    box-shadow: var(--shadow);
+  }
+  .caution-icon { font-size: 1.5rem; flex-shrink: 0; }
+  .caution-label { font-size: .8rem; font-weight: 700; text-transform: uppercase; letter-spacing: .06em; color: var(--blue); }
+  .caution-savings { font-size: .65rem; font-weight: 700; background: #e7f7ee; color: #1a7a3a; padding: 2px 8px; border-radius: 20px; }
+  .caution-text { font-size: .92rem; color: var(--grey-600); line-height: 1.5; }
+
+  /* ── CTA ── */
+  .loc-cta { display: flex; flex-direction: column; gap: 10px; margin-bottom: 24px; }
+  .btn-primary {
+    background: linear-gradient(135deg, #EA0606, #b50000); color: var(--white);
+    border: none; border-radius: 50px; padding: 16px 28px;
+    font-family: var(--font-stack-body, 'Instrument Sans', sans-serif); font-size: 1.05rem; font-weight: 700;
+    cursor: pointer; transition: background .2s, transform .15s, box-shadow .2s;
+    letter-spacing: .02em; display: flex; align-items: center; justify-content: center; gap: 8px;
+    box-shadow: 0 4px 16px rgba(234,6,6,0.3);
+  }
+  .btn-primary:hover { background: linear-gradient(135deg, #b50000, #8a0000); box-shadow: 0 6px 20px rgba(234,6,6,0.4); transform: translateY(-1px); }
+  .btn-primary:active { transform: translateY(0) scale(.98); box-shadow: 0 2px 8px rgba(234,6,6,0.3); }
+  .btn-secondary {
+    background: transparent; color: var(--blue);
+    border: 2px solid var(--blue); border-radius: 50px; padding: 14px 28px;
+    font-family: var(--font-stack-body, 'Instrument Sans', sans-serif); font-size: 1rem; font-weight: 600;
+    cursor: pointer; transition: all .2s;
+    display: flex; align-items: center; justify-content: center; gap: 8px;
+  }
+  .btn-secondary:hover { background: var(--blue-light); transform: translateY(-1px); box-shadow: 0 4px 12px rgba(48,124,249,0.15); }
+
+  /* ── HOW IT WORKS ── */
+  .loc-how-it-works { margin-bottom: 28px; }
+  .loc-how-it-works h3 {
+    font-size: .85rem; font-weight: 700; text-transform: uppercase;
+    letter-spacing: .08em; color: var(--blue); margin-bottom: 14px;
+  }
+  .how-steps-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
+  .how-step-card {
+    background: var(--white); border-radius: var(--radius-md); padding: 18px 16px;
+    border-left: 3px solid var(--blue); box-shadow: var(--shadow);
+    display: flex; align-items: flex-start; gap: 12px;
+  }
+  .step-number {
+    width: 28px; height: 28px; flex-shrink: 0;
+    display: flex; align-items: center; justify-content: center;
+    background: var(--blue); color: var(--white);
+    border-radius: 50%; font-size: .8rem; font-weight: 700;
+    font-family: 'Space Mono', monospace;
+  }
+  .how-step-card h4 { font-size: 1.05rem; font-weight: 800; color: var(--text); margin-bottom: 6px; line-height: 1.3; }
+  .how-step-card p { font-size: .78rem; color: var(--grey-600); line-height: 1.45; }
+
+  /* ── TRUST PILLS ── */
+  .loc-trust { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 28px; }
+  .trust-pill {
+    display: flex; align-items: center; gap: 7px;
+    background: var(--white); border: 1.5px solid var(--blue-light);
+    border-radius: var(--radius-sm); padding: 10px 16px;
+    font-size: .82rem; font-weight: 500; color: var(--grey-600);
+    box-shadow: 0 2px 8px rgba(48,124,249,0.06);
+    transition: transform .15s, box-shadow .15s;
+  }
+  .trust-pill:hover { transform: translateY(-2px); box-shadow: 0 4px 12px rgba(48,124,249,0.12); }
+  .trust-pill strong { color: var(--text); }
+
+  /* ── SERVICE LIST ── */
+  .loc-services { display: flex; flex-direction: column; gap: 0; margin-bottom: 32px; border: 1.5px solid var(--grey-200); border-radius: var(--radius-md); overflow: hidden; background: var(--white); }
+  .service-item {
+    display: flex; align-items: center; gap: 14px;
+    padding: 13px 18px; border-bottom: 1px solid var(--grey-200);
+    font-size: .88rem; font-weight: 500; color: var(--text);
+  }
+  .service-item:last-child { border-bottom: none; }
+  .si-icon {
+    width: 34px; height: 34px; flex-shrink: 0;
+    display: flex; align-items: center; justify-content: center;
+    background: var(--blue-light); border-radius: 8px; font-size: 1rem;
+  }
+
+  /* ── INSURANCE / OPTION SÉRÉNITÉ ── */
+  .loc-ins-option {
+    display: flex; align-items: center; gap: 14px;
+    padding: 14px 16px; border-radius: var(--radius-md); border: 2px solid var(--grey-200);
+    background: var(--white); cursor: pointer; transition: all .25s cubic-bezier(.4,0,.2,1);
+    box-shadow: var(--shadow);
+  }
+  .loc-ins-option:hover { border-color: var(--blue); }
+  .loc-ins-option:active { transform: scale(.985); }
+  /* SELECTED state: blue bg, all text white */
+  .loc-ins-option.active { border-color: var(--blue); background: var(--blue); box-shadow: var(--shadow-lg); }
+  .loc-ins-option.active .ins-title,
+  .loc-ins-option.active .ins-sub,
+  .loc-ins-option.active .ins-price-tag { color: var(--white) !important; }
+  .loc-ins-option.active .ins-sub span { color: #7eeaaa !important; }
+  /* UNSELECTED state: ensure readable dark text */
+  .loc-ins-option:not(.active) .ins-title { color: var(--text); }
+  .loc-ins-option:not(.active) .ins-sub { color: var(--grey-600); }
+  .loc-ins-option:not(.active) .ins-sub span { color: #1a8050; }
+  .loc-ins-option:not(.active) .ins-price-tag { color: var(--grey-600); }
+  .ins-price-tag { font-family: 'Space Mono', monospace; font-size: .85rem; font-weight: 700; }
+  .loc-ins-radio { width: 18px; height: 18px; border-radius: 50%; border: 2px solid var(--grey-400); flex-shrink: 0; display: flex; align-items: center; justify-content: center; }
+  .loc-ins-option.active .loc-ins-radio { border-color: var(--white); }
+  .loc-ins-dot { width: 8px; height: 8px; border-radius: 50%; background: transparent; }
+  .loc-ins-option.active .loc-ins-dot { background: var(--white); }
+  .ins-badge-reco { font-size: .65rem; font-weight: 700; background: var(--orange); color: var(--white); padding: 2px 8px; border-radius: 20px; text-transform: uppercase; }
+
+  /* ── BATTERY SELECTOR — FIX: white text when selected ── */
+  .loc-bat-btn {
+    flex: 1; padding: 12px; border-radius: var(--radius-md); border: 2px solid var(--grey-200);
+    background: var(--white); color: var(--text); font-family: var(--font-stack-body, 'Instrument Sans', sans-serif);
+    font-size: .87rem; font-weight: 700; cursor: pointer; transition: all .2s;
+  }
+  .loc-bat-btn:hover { border-color: var(--blue); }
+  .loc-bat-btn.active { border-color: var(--blue); background: var(--blue); color: var(--white); }
+  /* Force ALL child text white when battery selected */
+  .loc-bat-btn.active span,
+  .loc-bat-btn.active * { color: var(--white) !important; }
+  .loc-bat-btn:not(.active) .bat-sub { color: var(--grey-400); }
+
+  /* ── TABS ── */
+  .loc-tabs {
+    max-width: 1320px; margin: 0 auto;
+    padding: 0 40px 80px; border-top: 1px solid var(--grey-200);
+    background: var(--white); box-shadow: var(--shadow);
+  }
+  .tabs-nav { display: flex; gap: 4px; padding: 0 8px; border-bottom: 2px solid var(--grey-200); margin-bottom: 40px; overflow-x: auto; -ms-overflow-style: none; scrollbar-width: none; }
+  .tabs-nav::-webkit-scrollbar { display: none; }
+  .tab-btn {
+    background: none; border: none; font-family: var(--font-stack-body, 'Instrument Sans', sans-serif);
+    font-size: 1.05rem; font-weight: 600; color: var(--grey-400);
+    padding: 20px 28px; cursor: pointer; white-space: nowrap;
+    border-radius: var(--radius-sm) var(--radius-sm) 0 0;
+    border-bottom: 3px solid transparent; margin-bottom: -2px; transition: color .2s, border-color .2s, background .2s;
+  }
+  .tab-btn:hover { color: var(--text); background: var(--grey-100); }
+  .tab-btn.active { color: var(--blue); border-bottom-color: var(--blue); background: var(--blue-light); }
+  .tab-pane { display: none; animation: locFadeIn .3s ease; }
+  .tab-pane.active { display: block; }
+  @keyframes locFadeIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
+
+  /* Tab: Specs */
+  .specs-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+  .spec-group { background: var(--white); border-radius: var(--radius-md); padding: 28px; border: 1px solid var(--grey-200); border-top: 3px solid var(--blue); box-shadow: var(--shadow); }
+  .spec-group h3 { font-size: .9rem; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--blue); margin-bottom: 18px; }
+  .spec-row { display: flex; justify-content: space-between; align-items: center; padding: 11px 0; border-bottom: 1px solid var(--grey-200); font-size: 1.02rem; }
+  .spec-row:last-child { border-bottom: none; }
+  .spec-row .sk { color: var(--grey-600); }
+  .spec-row .sv { font-weight: 600; text-align: right; display: flex; align-items: center; gap: 4px; justify-content: flex-end; }
+  .spec-check { flex-shrink: 0; vertical-align: middle; }
+
+  /* Compare table */
+  .compare-table { width: 100%; border-collapse: collapse; margin-top: 36px; font-size: 1.02rem; }
+  .compare-table th { padding: 16px 20px; text-align: left; background: var(--blue); color: var(--white); font-size: .88rem; letter-spacing: .08em; text-transform: uppercase; }
+  .compare-table th:first-child { border-radius: 10px 0 0 0; }
+  .compare-table th:last-child { border-radius: 0 10px 0 0; }
+  .compare-table td { padding: 15px 20px; border-bottom: 1px solid var(--grey-200); background: var(--white); }
+  .compare-table tr:hover td { background: var(--blue-light); }
+
+  /* Tab: Description */
+  .desc-hero { background: linear-gradient(135deg, var(--blue) 0%, #1a5fd4 100%); color: var(--white); border-radius: var(--radius); padding: 44px; margin-bottom: 36px; }
+  .desc-hero h2 { font-size: 2.3rem; font-weight: 700; margin-bottom: 14px; line-height: 1.2; }
+  .desc-hero p { font-size: 1.2rem; color: rgba(255,255,255,.88); line-height: 1.7; max-width: 680px; }
+  .benefits-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+  .benefit-card { background: var(--white); border-radius: var(--radius-md); padding: 28px; border-left: 3px solid var(--blue); box-shadow: var(--shadow); }
+  .benefit-card .b-icon { margin-bottom: 12px; line-height: 0; }
+  .benefit-card h4 { font-size: 1.18rem; font-weight: 700; margin-bottom: 8px; }
+  .benefit-card p { font-size: 1.05rem; color: var(--grey-600); line-height: 1.55; }
+
+  /* Tab: Prevention */
+  .prev-layout { display: grid; grid-template-columns: 1fr 1fr; gap: 32px; }
+  .prev-card { border-radius: var(--radius-md); overflow: hidden; }
+  .prev-card .pc-header { padding: 22px 26px; font-weight: 700; font-size: 1.05rem; color: var(--white); display: flex; align-items: center; gap: 10px; }
+  .prev-card.do .pc-header { background: linear-gradient(135deg, #1a8050, #15663e); }
+  .prev-card.dont .pc-header { background: linear-gradient(135deg, #c0392b, #962d22); }
+  .prev-card .pc-body { background: var(--white); padding: 24px 26px; border: 1px solid var(--grey-200); border-top: none; }
+  .prev-item { display: flex; align-items: flex-start; gap: 14px; margin-bottom: 16px; font-size: 1.02rem; line-height: 1.55; }
+  .prev-item:last-child { margin-bottom: 0; }
+  .pi-dot { width: 24px; height: 24px; border-radius: 50%; flex-shrink: 0; margin-top: 2px; display: flex; align-items: center; justify-content: center; font-size: .8rem; color: var(--white); font-weight: 700; }
+  .do .pi-dot { background: #3db87a; }
+  .dont .pi-dot { background: var(--orange); }
+
+  /* Tab: Reviews */
+  .reviews-header { display: flex; align-items: center; gap: 40px; margin-bottom: 36px; padding: 36px; background: var(--grey-100); border-radius: var(--radius); }
+  .rv-score { text-align: center; }
+  .rv-score .rs-num { font-size: 4rem; font-weight: 700; font-family: 'Space Mono', monospace; line-height: 1; }
+  .rv-score .rs-stars { color: #f5a623; font-size: 1.4rem; letter-spacing: 2px; margin: 8px 0; }
+  .rv-score .rs-count { font-size: .95rem; color: var(--grey-400); }
+  .rv-bars { flex: 1; display: flex; flex-direction: column; gap: 10px; }
+  .rv-bar-row { display: flex; align-items: center; gap: 12px; font-size: .98rem; }
+  .rv-bar-row span:first-child { width: 54px; flex-shrink: 0; color: var(--grey-600); }
+  .rv-bar-track { flex: 1; height: 7px; background: var(--grey-200); border-radius: 3px; overflow: hidden; }
+  .rv-bar-fill { height: 100%; background: var(--blue); border-radius: 3px; }
+  .rv-bar-row span:last-child { width: 34px; text-align: right; color: var(--grey-400); font-size: .9rem; }
+  .reviews-list { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+  .review-card.is-hidden { display: none; }
+  .reviews-more-wrap { text-align: center; margin-top: 28px; }
+  .reviews-more-btn { background: var(--white); border: 1.5px solid var(--blue); color: var(--blue); padding: 12px 32px; border-radius: 8px; font-size: 1rem; font-weight: 600; cursor: pointer; transition: background .2s, color .2s; }
+  .reviews-more-btn:hover { background: var(--blue); color: var(--white); }
+  .review-card { background: var(--white); border-radius: var(--radius-md); padding: 28px; border: 1px solid var(--grey-200); border-left: 3px solid var(--blue); box-shadow: var(--shadow); }
+  .rc-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; }
+  .rc-author { font-weight: 700; font-size: 1.05rem; }
+  .rc-stars { color: #f5a623; font-size: 1.05rem; letter-spacing: 1px; }
+  .rc-model { font-size: .82rem; color: var(--blue); font-weight: 600; text-transform: uppercase; letter-spacing: .06em; margin-bottom: 10px; }
+  .rc-text { font-size: 1.02rem; color: var(--grey-600); line-height: 1.65; }
+  .rc-date { font-size: .88rem; color: var(--grey-400); margin-top: 12px; }
+  .prev-warning { margin-top:32px; padding:22px 26px; background:#fff8e1; border-radius:10px; border-left:4px solid var(--gold); font-size:1.02rem; line-height:1.65; }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 960px) {
+    .loc-layout { grid-template-columns: 1fr; gap: 0; padding: 0 20px; }
+    .loc-gallery { position: relative; top: 0; height: auto; padding: 24px 0 0; }
+    .loc-breadcrumb { padding: 12px 20px; }
+    .loc-tabs { padding: 0 20px 60px; }
+    .specs-grid { grid-template-columns: 1fr; }
+    .benefits-grid { grid-template-columns: 1fr 1fr; }
+    .prev-layout { grid-template-columns: 1fr; }
+
+    .reviews-list { grid-template-columns: 1fr; }
+    .loc-durations { grid-template-columns: repeat(3, 1fr); }
+  }
+  @media (max-width: 600px) {
+    .loc-models { grid-template-columns: 1fr; }
+    .benefits-grid { grid-template-columns: 1fr; }
+
+    .loc-gallery-main { height: 320px; }
+    .loc-config h1 { font-size: 1.6rem; }
+    .price-main { font-size: 1.8rem; }
+    .btn-primary, .btn-secondary { width: 100%; }
+    .tab-btn { padding: 14px 16px; font-size: .8rem; }
+    .reviews-header { flex-direction: column; gap: 20px; }
+    .rv-score .rs-num { font-size: 2.5rem; }
+    #loc-tab-specs { overflow-x: auto; -ms-overflow-style: none; scrollbar-width: none; }
+    #loc-tab-specs::-webkit-scrollbar { display: none; }
+    .compare-table { min-width: 600px; }
+    .desc-hero { padding: 28px; }
+    .desc-hero h2 { font-size: 1.5rem; }
+  }
+  @media (max-width: 480px) {
+    .how-steps-grid { grid-template-columns: 1fr; }
+    .loc-layout { padding: 0 16px; }
+    .loc-breadcrumb { padding: 10px 16px; font-size: .75rem; }
+    .loc-gallery-main { height: 260px; }
+    .loc-thumbs .thumb { width: 56px; height: 56px; }
+    .loc-config h1 { font-size: 1.4rem; }
+    .dur-pill { padding: 10px 6px 8px; }
+    .dur-pill .dur-label { font-size: .82rem; }
+    .dur-pill .dur-price { font-size: .82rem; }
+    .cal-day { padding: 5px 1px; font-size: .75rem; }
+    .cal-day-name { font-size: .6rem; }
+    .price-main { font-size: 1.6rem; }
+    .loc-bat-row { flex-direction: column; }
+    .loc-ins-option { flex-wrap: wrap; }
+    .loc-caution { flex-direction: column; align-items: flex-start; gap: 10px; }
+    .trust-pill { padding: 6px 10px; }
+    .loc-tabs { padding: 0 16px 40px; }
+    .tab-btn { padding: 12px 12px; font-size: .75rem; }
+    .loc-klarna { flex-wrap: wrap; font-size: .78rem; }
+    .desc-hero { padding: 24px; }
+    .desc-hero h2 { font-size: 1.4rem; }
+  }
+
+  /* ── Bon d'achat / voucher card ── */
+  .loc-voucher{max-width:1320px;margin:40px auto;padding:0 40px;font-family:'Instrument Sans',sans-serif}
+  .loc-voucher-inner{border-radius:14px;overflow:hidden;border:1.5px solid #e2e2e2;background:#fff}
+  .loc-voucher-main{padding:28px 32px;display:flex;align-items:center;gap:32px;flex-wrap:wrap}
+  .loc-voucher-left{flex:1;min-width:220px}
+  .loc-voucher-h1{font-size:20px;font-weight:700;color:#212121;line-height:1.3;letter-spacing:-.3px;margin-bottom:4px}
+  .loc-voucher-h2{font-size:20px;font-weight:700;line-height:1.3;letter-spacing:-.3px}
+  .loc-voucher-h2 .blue{color:#307cf9}
+  .loc-voucher-h2 .black{color:#212121}
+  .loc-voucher-right{flex-shrink:0}
+  .loc-voucher-coupon{background:#fff;border:1.5px dashed rgba(48,124,249,.5);border-radius:12px;padding:16px 28px;text-align:center;min-width:200px}
+  .loc-voucher-coupon-label{font-size:13px;font-weight:600;color:#232323;margin-bottom:7px}
+  .loc-voucher-coupon-code{font-size:28px;font-weight:700;color:#307cf9;letter-spacing:-.5px}
+  .loc-voucher-coupon-val{font-size:13px;font-weight:500;color:rgba(35,35,35,.55);margin-top:6px}
+  @media(max-width:960px){.loc-voucher{padding:0 20px;margin:32px auto}}
+  @media(max-width:600px){.loc-voucher{padding:0 20px;margin:28px auto}.loc-voucher-main{padding:22px 20px;gap:20px;flex-direction:column;text-align:center}.loc-voucher-right{width:100%}.loc-voucher-coupon{min-width:0}}
+</style>
+
+<div class="loc-page">
+
+  <!-- BREADCRUMB -->
+  <div class="loc-breadcrumb">
+    <a href="/">Accueil</a><span class="sep">›</span>
+    <a href="/collections/all">Exosquelettes</a><span class="sep">›</span>
+    <a href="#">Hypershell Série X</a><span class="sep">›</span>
+    Location
+  </div>
+
+  <!-- ═══ PRODUCT LAYOUT ═══ -->
+  <div class="loc-layout">
+
+    <!-- LEFT: GALLERY -->
+    <div class="loc-gallery">
+      <div class="loc-gallery-main">
+        <img id="loc-main-img" src="https://eu.hypershell.tech/cdn/shop/files/XGO1_da4be0c2-9af1-4452-a8fb-786f184bf279_1200x1200.png" alt="Hypershell X Go">
+        <div class="badge-model" id="loc-badge-model">X Go</div>
+      </div>
+      <div class="loc-thumbs">
+        <div class="thumb active" onclick="locSetThumb(0)"><img id="loc-thumb0" src="https://eu.hypershell.tech/cdn/shop/files/XGO1_da4be0c2-9af1-4452-a8fb-786f184bf279_1200x1200.png" alt=""></div>
+        <div class="thumb" onclick="locSetThumb(1)"><img id="loc-thumb1" src="https://eu.hypershell.tech/cdn/shop/files/XGO2_c9a88132-19c0-47f1-9303-9e1af1b64911_1200x1200.png" alt=""></div>
+        <div class="thumb" onclick="locSetThumb(2)"><img id="loc-thumb2" src="https://eu.hypershell.tech/cdn/shop/files/XGO3_1dd551d8-3808-4cee-9bdd-267160502042_1200x1200.png" alt=""></div>
+        <div class="thumb" onclick="locSetThumb(3)"><img id="loc-thumb3" src="https://eu.hypershell.tech/cdn/shop/files/XGO4_8784b390-4b39-46b5-8ea6-b7a8eeba23bc_1200x1200.png" alt=""></div>
+      </div>
+    </div>
+
+    <!-- RIGHT: CONFIG -->
+    <div class="loc-config">
+      <div class="eyebrow">Location d'exosquelette motorisé</div>
+      <h1 id="loc-product-title">Hypershell X Go</h1>
+      <div class="subtitle" id="loc-product-subtitle">Idéal pour la marche et la randonnée</div>
+      <a href="#loc-tab-reviews" class="loc-stars" onclick="locJumpToReviews(event)" role="button" aria-label="Voir les avis clients" style="text-decoration:none;">
+        <span class="stars-icons">★★★★★</span>
+        <span class="stars-count">4,8 / 5 — 142 avis</span>
+      </a>
+
+      <!-- MODEL SELECTOR -->
+      <div class="loc-label">Choisissez votre modèle</div>
+      <div class="loc-models">
+        <div class="loc-mc active" id="loc-mc-go" onclick="locSelectModel('go')">
+          <div class="mc-name">X Go</div>
+          <div class="mc-assist">Force +10 kg</div>
+          <div class="mc-price-hint">À partir de 36€/j</div>
+        </div>
+        <div class="loc-mc" id="loc-mc-pro" onclick="locSelectModel('pro')">
+          <div class="mc-name">X Pro</div>
+          <div class="mc-assist">Force +20 kg</div>
+          <div class="mc-price-hint">À partir de 43€/j</div>
+        </div>
+        <div class="loc-mc" id="loc-mc-carbon" onclick="locSelectModel('carbon')">
+          <div class="mc-name">X Carbon</div>
+          <div class="mc-assist">+20 kg · 1,9 kg</div>
+          <div class="mc-price-hint">À partir de 60€/j</div>
+        </div>
+        <div class="loc-mc ultra-card" id="loc-mc-ultra" onclick="locSelectModel('ultra')" style="display:none;">
+          <div class="mc-name">X Ultra</div>
+          <div class="mc-assist">+30 kg · Edition prestige</div>
+          <div class="mc-price-hint">À partir de 80€/j</div>
+        </div>
+      </div>
+
+      <hr class="loc-divider">
+
+      <!-- DURATION — CHANGED: 3 options (2j / 3j / 7j), removed 2 semaines & personnalisé -->
+      <div class="loc-label">Durée de location</div>
+      <div class="loc-durations">
+        <button class="dur-pill active" onclick="locSetDuration('2j')" id="loc-dur-2j">
+          <span class="dur-label">2 jours</span>
+          <span class="dur-price" id="loc-dp-2j">— €</span>
+          <span class="dur-price" id="loc-dpd-2j" style="font-size:.82rem;">— €/jour</span>
+        </button>
+        <button class="dur-pill" onclick="locSetDuration('3j')" id="loc-dur-3j">
+          <span class="dur-label">3 jours</span>
+          <span class="dur-price" id="loc-dp-3j">— €</span>
+          <span class="dur-price" id="loc-dpd-3j" style="font-size:.82rem;">— €/jour</span>
+        </button>
+        <button class="dur-pill" onclick="locSetDuration('7j')" id="loc-dur-7j">
+          <span class="dur-label">7 jours</span>
+          <span class="dur-price" id="loc-dp-7j">— €</span>
+          <span class="dur-price" id="loc-dpd-7j" style="font-size:.82rem;">— €/jour</span>
+          <span class="dur-badge">Meilleur tarif</span>
+        </button>
+      </div>
+
+      <!-- CALENDAR -->
+      <div class="cal-wrap" id="loc-cal-wrap">
+        <div class="cal-header">
+          <h4 id="loc-cal-title">Choisissez votre date de début</h4>
+          <div class="cal-nav">
+            <button onclick="locCalPrev()">‹</button>
+            <span class="cn-month" id="loc-cal-month-label"></span>
+            <button onclick="locCalNext()">›</button>
+          </div>
+        </div>
+        <div class="cal-grid" id="loc-cal-grid"></div>
+        <div class="cal-info" id="loc-cal-info">Cliquez sur une date pour choisir le début de votre location.</div>
+        <div class="cal-actions">
+          <button class="cal-clear" onclick="locCalClear()">Effacer</button>
+          <button class="cal-confirm" id="loc-cal-confirm" onclick="locCalConfirm()" style="display:none;">Confirmer ces dates →</button>
+        </div>
+      </div>
+
+      <!-- BATTERIES — HIDDEN per doc item 16; replaced visually by Livraison offerte block below -->
+      <div id="loc-bat-wrap" style="display:none;">
+        <div class="loc-label" style="margin-top:24px;">Nombre de batteries</div>
+        <div class="loc-bat-row" style="display:flex; gap:10px; margin-bottom:20px;">
+          <button class="loc-bat-btn active" id="loc-bat-1" onclick="locSelectBat(1)">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="1" y="6" width="18" height="12" rx="2"/><line x1="23" y1="13" x2="23" y2="11"/></svg> 1 batterie
+            <span class="bat-sub" style="display:block;font-size:.72rem;font-weight:400;margin-top:2px;">Autonomie standard</span>
+          </button>
+          <button class="loc-bat-btn" id="loc-bat-2" onclick="locSelectBat(2)">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="1" y="6" width="18" height="12" rx="2"/><line x1="23" y1="13" x2="23" y2="11"/></svg><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="1" y="6" width="18" height="12" rx="2"/><line x1="23" y1="13" x2="23" y2="11"/></svg> 2 batteries
+            <span class="bat-sub" style="display:block;font-size:.72rem;font-weight:400;margin-top:2px;">Autonomie doublée +50€</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- LIVRAISON OFFERTE — replacement for battery selector (doc item 16) -->
+      <div class="loc-livraison-offerte" style="display:flex;gap:14px;align-items:center;margin:18px 0 24px;padding:16px 18px;border:1px solid var(--grey-200);border-radius:10px;background:var(--grey-50);">
+        <span style="font-size:1.7rem;line-height:1;" aria-hidden="true">🚚</span>
+        <div>
+          <div style="font-weight:700;font-size:1.1rem;">Livraison offerte</div>
+          <div style="font-size:.98rem;color:var(--grey-600);line-height:1.45;">Sans frais partout en France, avec expédition rapide et suivie</div>
+        </div>
+      </div>
+
+      <!-- OPTION SÉRÉNITÉ — RENAMED from "Protection du matériel" -->
+      <div class="loc-label">Option Sérénité ExoBoost</div>
+      <div style="display:flex; flex-direction:column; gap:10px; margin-bottom:20px;">
+        <!-- Option 1: Sans Option Sérénité -->
+        <div class="loc-ins-option" id="loc-ins-none" onclick="locSelectInsurance(false)">
+          <div class="loc-ins-radio" id="loc-radio-none"><div class="loc-ins-dot" id="loc-radio-none-dot"></div></div>
+          <div style="flex:1;">
+            <div class="ins-title" style="font-size:1.05rem;font-weight:600;">Sans Option Sérénité</div>
+            <div class="ins-sub" style="font-size:.92rem;margin-top:3px;">Caution complète</div>
+          </div>
+          <div class="ins-price-tag">+0 €</div>
+        </div>
+        <!-- Option 2: Option Sérénité ExoBoost -->
+        <div class="loc-ins-option active" id="loc-ins-yes" onclick="locSelectInsurance(true)">
+          <div class="loc-ins-radio" id="loc-radio-yes"><div class="loc-ins-dot" id="loc-radio-yes-dot"></div></div>
+          <div style="flex:1;">
+            <div style="display:flex;align-items:center;gap:8px;">
+              <span class="ins-title" style="font-size:1.05rem;font-weight:700;">Option Sérénité ExoBoost</span>
+              <span class="ins-badge-reco">Recommandé</span>
+            </div>
+            <div class="ins-sub" style="font-size:.92rem;margin-top:4px;">
+              Caution réduite
+            </div>
+          </div>
+          <div class="ins-price-tag" id="loc-ins-price-tag">+39 €</div>
+        </div>
+      </div>
+
+      <!-- PRICE BOX -->
+      <div class="loc-price-box">
+        <div class="price-row">
+          <div class="price-main" id="loc-price-main">—</div>
+          <div class="price-period" id="loc-price-period">choisissez vos dates</div>
+        </div>
+        <div class="price-sub">
+          <span>soit <strong id="loc-price-per-day">— €/jour</strong></span>
+          <span class="price-badge-promo" id="loc-promo-badge" style="display:none;">—</span>
+        </div>
+        <div class="price-total" id="loc-price-total">Sélectionnez vos dates pour voir le total.</div>
+      </div>
+
+      <!-- KLARNA -->
+      <div class="loc-klarna" style="display:none;">
+        <span class="klarna-logo">klarna</span>
+        3 paiements de <strong id="loc-klarna-amount">— €</strong> à 0&nbsp;% d'intérêt avec Klarna
+        <a href="#">En savoir plus</a>
+      </div>
+
+      <!-- CAUTION -->
+      <div class="loc-caution">
+        <div class="caution-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#307CF9" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg></div>
+        <div style="flex:1;">
+          <div style="display:flex;align-items:center;gap:8px;margin-bottom:3px;">
+            <span class="caution-label">Caution de garantie</span>
+            <span class="caution-savings" id="loc-caution-savings-badge">−50% avec Option Sérénité</span>
+          </div>
+          <div class="caution-text">
+            Une caution de
+            <strong id="loc-caution-original" style="color:var(--grey-400);text-decoration:line-through;margin-right:4px;"></strong><strong id="loc-caution-amount" style="color:#1a7a3a;">300 €</strong>
+            est prélevée à la réservation et restituée intégralement sous 5 jours ouvrés.
+          </div>
+        </div>
+      </div>
+
+      <!-- CTA -->
+      <div class="loc-cta">
+        <a href="#" onclick="saveAndNavigate(); return false;" class="btn-primary" style="text-decoration:none;">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+          Réserver maintenant
+        </a>
+      </div>
+
+      <!-- HOW IT WORKS -->
+      <div class="loc-how-it-works">
+        <h3>Comment ça marche ?</h3>
+        <div class="how-steps-grid">
+          <div class="how-step-card">
+            <div class="step-number">1</div>
+            <div>
+              <h4>Vous réservez en ligne</h4>
+              <p>Choisissez votre modèle, votre date de début et votre date de fin</p>
+            </div>
+          </div>
+          <div class="how-step-card">
+            <div class="step-number">2</div>
+            <div>
+              <h4>Livraison en 48h</h4>
+              <p>On vous prévient par email + SMS, livraison en point relais ou à domicile</p>
+            </div>
+          </div>
+          <div class="how-step-card">
+            <div class="step-number">3</div>
+            <div>
+              <h4>Vous en profitez</h4>
+              <p>Assistance téléphonique pendant toute la durée de la location</p>
+            </div>
+          </div>
+          <div class="how-step-card">
+            <div class="step-number">4</div>
+            <div>
+              <h4>Retour sans effort</h4>
+              <p>Remettez l'exosquelette dans le carton, collez l'étiquette RETOUR et déposez-le en point relais.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- TRUST PILLS — REMOVED: "Assurance casse & vol" -->
+      <div class="loc-trust">
+        <div class="trust-pill"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#307CF9" stroke-width="2.5"><polyline points="20 12 20 22 4 22 4 12"/><rect x="2" y="7" width="20" height="5"/><path d="M12 22V7"/></svg><span><strong>Retour gratuit</strong></span></div>
+        <div class="trust-pill"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#EA0606" stroke-width="2.5"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg><span><strong>Stock immédiat</strong></span></div>
+        <div class="trust-pill"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#307CF9" stroke-width="2.5"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg><span><strong>Caution libérée</strong> sous 7j ouvrés</span></div>
+      </div>
+
+      <hr class="loc-divider">
+
+      <!-- SERVICE LIST -->
+      <div class="loc-label">Nos engagements qualité</div>
+      <div class="loc-services">
+        <div class="service-item"><div class="si-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#307CF9" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22c4-4 8-7.5 8-12a8 8 0 1 0-16 0c0 4.5 4 8 8 12z"/><circle cx="12" cy="10" r="3"/></svg></div><span>Hygiène certifiée — désinfection complète entre chaque locataire</span></div>
+        <div class="service-item"><div class="si-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#307CF9" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg></div><span>Batterie chargée à 100 % à l'expédition, chargeur fourni</span></div>
+        <div class="service-item"><div class="si-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#307CF9" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><rect x="8" y="2" width="8" height="4" rx="1"/><path d="M9 14l2 2 4-4"/></svg></div><span>Test fonctionnel & calibrage effectués avant chaque envoi</span></div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ── Bon d'achat voucher card ── -->
+  <div class="loc-voucher">
+    <div class="loc-voucher-inner">
+      <div class="loc-voucher-main">
+        <div class="loc-voucher-left">
+          <div class="loc-voucher-h1">Louez avant d'acheter</div>
+          <div class="loc-voucher-h2"><span class="blue">Recevez un bon d'achat</span> <span class="black">pour le mod&egrave;le que vous avez essay&eacute;.</span></div>
+        </div>
+        <div class="loc-voucher-right">
+          <div class="loc-voucher-coupon">
+            <div class="loc-voucher-coupon-label">Votre code apr&egrave;s location</div>
+            <div class="loc-voucher-coupon-code" id="loc-voucher-amount">50 &euro;</div>
+            <div class="loc-voucher-coupon-val">remise sur le mod&egrave;le essay&eacute;</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══ TABS SECTION ═══ -->
+  <div class="loc-tabs">
+    <nav class="tabs-nav">
+      <button class="tab-btn active" onclick="locOpenTab('specs', this)">Spécifications techniques</button>
+      <button class="tab-btn" onclick="locOpenTab('desc', this)">Description & Avantages</button>
+      <button class="tab-btn" onclick="locOpenTab('prev', this)">Prévention & Sécurité</button>
+
+      <button class="tab-btn" onclick="locOpenTab('reviews', this)">Avis clients <span style="color:var(--orange); margin-left:4px;">(142)</span></button>
+    </nav>
+
+    <!-- TAB: SPECS -->
+    <div class="tab-pane active" id="loc-tab-specs">
+      <div class="spec-warning" style="display:flex;gap:12px;align-items:flex-start;margin-bottom:24px;padding:14px 16px;border:1px solid #f0c36d;background:#fff8e1;border-radius:8px;">
+        <span style="font-size:1.3rem;line-height:1;" aria-hidden="true">⚠️</span>
+        <div>
+          <div style="font-weight:700;color:#b26a00;margin-bottom:2px;">Smartphone requis pour utilisation</div>
+          <div style="font-size:.88rem;color:var(--grey-700);">Les exosquelettes Hypershell fonctionnent uniquement avec une application mobile (iOS / Android).</div>
+        </div>
+      </div>
+      <div class="specs-grid">
+        <div class="spec-group">
+          <h3>Caractéristiques générales</h3>
+          <div class="spec-row"><span class="sk">Modèle actif</span><span class="sv" id="loc-spec-model">Hypershell X Go</span></div>
+          <div class="spec-row"><span class="sk">Poids de l'appareil</span><span class="sv" id="loc-spec-weight">2,3 kg</span></div>
+          <div class="spec-row"><span class="sk">Assistance maximale</span><span class="sv" id="loc-spec-assist">+10 kg</span></div>
+          <div class="spec-row"><span class="sk">Taille ajustable</span><span class="sv">S / M / L / XL</span></div>
+          <div class="spec-row"><span class="sk">Matière principale</span><span class="sv" id="loc-spec-mat">Polycarbonate renforcé</span></div>
+          <div class="spec-row"><span class="sk">Indice de protection</span><span class="sv">IPX4</span></div>
+        </div>
+        <div class="spec-group">
+          <h3>Batterie & Performance</h3>
+          <div class="spec-row"><span class="sk">Autonomie</span><span class="sv" id="loc-spec-aut">5–7 heures</span></div>
+          <div class="spec-row"><span class="sk">Temps de charge</span><span class="sv">3h (charge rapide)</span></div>
+          <div class="spec-row"><span class="sk">Type de batterie</span><span class="sv">Li-Ion 36V</span></div>
+          <div class="spec-row"><span class="sk">Modes d'assistance</span><span class="sv" id="loc-spec-modes">3 niveaux</span></div>
+          <div class="spec-row"><span class="sk">Connectivité</span><span class="sv">Bluetooth 5.0 + App</span></div>
+          <div class="spec-row"><span class="sk">Température d'usage</span><span class="sv">−10°C à +45°C</span></div>
+        </div>
+        <div class="spec-group">
+          <h3>Conditions de location</h3>
+
+          <div class="spec-row"><span class="sk">Livraison</span><span class="sv">48h partout en France</span></div>
+          <div class="spec-row"><span class="sk">Retour</span><span class="sv">Étiquette prépayée</span></div>
+          <div class="spec-row"><span class="sk">Contrat minimum</span><span class="sv">2 jours</span></div>
+          <div class="spec-row"><span class="sk">Paiement en plusieurs fois</span><span class="sv">3× 0% avec Klarna</span></div>
+          <div class="spec-row"><span class="sk">Disponibilité</span><span class="sv">Stock immédiat</span></div>
+        </div>
+        <div class="spec-group">
+          <h3>Fourni avec l'appareil</h3>
+          <div class="spec-row"><span class="sk">Chargeur</span><span class="sv"><svg class="spec-check" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#1a8050" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M9 12l2 2 4-4"/></svg> Inclus</span></div>
+          <div class="spec-row"><span class="sk">Sacoche de transport</span><span class="sv"><svg class="spec-check" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#1a8050" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M9 12l2 2 4-4"/></svg> Incluse</span></div>
+          <div class="spec-row"><span class="sk">Guide d'utilisation</span><span class="sv"><svg class="spec-check" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#1a8050" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M9 12l2 2 4-4"/></svg> FR / EN</span></div>
+
+          <div class="spec-row"><span class="sk">Accès App Hypershell</span><span class="sv"><svg class="spec-check" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#1a8050" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M9 12l2 2 4-4"/></svg> Inclus</span></div>
+          <div class="spec-row"><span class="sk">Support téléphonique</span><span class="sv"><svg class="spec-check" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#1a8050" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M9 12l2 2 4-4"/></svg> 7j/7</span></div>
+        </div>
+      </div>
+      <table class="compare-table" style="margin-top:40px;">
+        <thead><tr><th>Critère</th><th>X Go</th><th>X Pro</th><th>X Carbon</th><th style="color:#ffd166;">X Ultra</th></tr></thead>
+        <tbody>
+          <tr><td>Assistance max.</td><td>+10 kg</td><td>+20 kg</td><td>+20 kg</td><td style="color:var(--gold);font-weight:700;">+30 kg</td></tr>
+          <tr><td>Poids appareil</td><td>2,3 kg</td><td>2,1 kg</td><td>1,9 kg</td><td style="color:var(--gold);font-weight:700;">1,7 kg</td></tr>
+          <tr><td>Autonomie</td><td>5–7 h</td><td>6–8 h</td><td>7–9 h</td><td style="color:var(--gold);font-weight:700;">10–12 h</td></tr>
+          <tr><td>Modes d'assistance</td><td>3</td><td>5</td><td>5</td><td style="color:var(--gold);font-weight:700;">7</td></tr>
+          <tr><td>Mode trail / course</td><td style="color:var(--grey-200);">—</td><td style="color:#1a8050;">✓</td><td style="color:#1a8050;">✓</td><td style="color:var(--gold);">✓</td></tr>
+          <tr><td>Cadre carbone</td><td style="color:var(--grey-200);">—</td><td style="color:var(--grey-200);">—</td><td style="color:#1a8050;">✓</td><td style="color:var(--gold);">✓</td></tr>
+          <tr><td>Motorisation double</td><td style="color:var(--grey-200);">—</td><td style="color:var(--grey-200);">—</td><td style="color:var(--grey-200);">—</td><td style="color:var(--gold);">✓</td></tr>
+          <tr><td>Location 2 jours</td><td>160 €</td><td>200 €</td><td>280 €</td><td style="color:var(--gold);font-weight:700;">360 €</td></tr>
+          <tr><td>Location 7 jours</td><td>250 €</td><td>300 €</td><td>420 €</td><td style="color:var(--gold);font-weight:700;">560 €</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- TAB: DESCRIPTION -->
+    <div class="tab-pane" id="loc-tab-desc">
+      <div class="desc-hero">
+        <h2>La liberté de porter plus,<br>d'aller plus loin.</h2>
+        <p>La gamme Hypershell X redéfinit l'assistance physique motorisée. En location, bénéficiez d'une technologie de pointe sans l'investissement. Que vous soyez randonneur, coureur de trail, ou sportif passionné, l'exosquelette s'adapte à votre morphologie en quelques secondes.</p>
+      </div>
+      <div class="benefits-grid">
+        <div class="benefit-card"><div class="b-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#307CF9" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2L8 8l-4-2-2 6 6 4v6l6-2 6 2v-6l6-4-2-6-4 2-6-6z"/></svg></div><h4>Outdoor & randonnée</h4><p>Portez jusqu'à 30 kg de charge supplémentaire sans effort. Idéal pour les treks multi-jours ou les ascensions avec matériel photo.</p></div>
+        <div class="benefit-card"><div class="b-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#307CF9" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg></div><h4>Course & trail</h4><p>Assistance dynamique qui s'adapte à votre allure. Réduisez la fatigue musculaire sur les longues distances et les dénivelés importants.</p></div>
+        <div class="benefit-card"><div class="b-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#307CF9" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="2"/><rect x="9" y="9" width="6" height="6"/><path d="M9 1v3M15 1v3M9 20v3M15 20v3M20 9h3M20 14h3M1 9h3M1 14h3"/></svg></div><h4>Technologie intuitive</h4><p>Moteurs IA qui s'adaptent en temps réel à votre démarche. Aucun temps d'apprentissage — opérationnel en 2 minutes.</p></div>
+        <div class="benefit-card"><div class="b-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#307CF9" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg></div><h4>Tout terrain</h4><p>Conçu pour les surfaces irrégulières, pentes, escaliers. Résistant aux intempéries IPX4. Parfait pour les sorties nature.</p></div>
+        <div class="benefit-card"><div class="b-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#307CF9" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="2" width="14" height="20" rx="2"/><line x1="12" y1="18" x2="12.01" y2="18"/></svg></div><h4>App connectée</h4><p>Pilotez l'assistance, consultez vos données de mouvement et personnalisez les modes via l'application Hypershell.</p></div>
+      </div>
+    </div>
+
+    <!-- TAB: PREVENTION -->
+    <div class="tab-pane" id="loc-tab-prev">
+      <div style="margin-bottom:28px;">
+        <h3 style="font-size:1.1rem; margin-bottom:8px;">Consignes d'utilisation & sécurité</h3>
+        <p style="font-size:.9rem; color:var(--grey-600); max-width:600px;">Pour garantir votre sécurité et la longévité du matériel loué, respectez les recommandations ci-dessous.</p>
+      </div>
+      <div class="prev-layout">
+        <div class="prev-card do">
+          <div class="pc-header"><svg width="18" height="18" fill="none" stroke="white" stroke-width="2.5" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg> Bonnes pratiques</div>
+          <div class="pc-body">
+            <div class="prev-item"><div class="pi-dot">✓</div><div>Effectuer les ajustements de taille avant la première utilisation selon le guide inclus.</div></div>
+            <div class="prev-item"><div class="pi-dot">✓</div><div>Charger la batterie chaque soir avec le chargeur fourni. Ne pas utiliser de chargeur tiers.</div></div>
+            <div class="prev-item"><div class="pi-dot">✓</div><div>Porter l'exosquelette sur des vêtements ajustés, sans pièces métalliques saillantes.</div></div>
+            <div class="prev-item"><div class="pi-dot">✓</div><div>Vérifier les niveaux de batterie et le statut des capteurs via l'app avant chaque session.</div></div>
+            <div class="prev-item"><div class="pi-dot">✓</div><div>En cas de choc important, contacter le support avant de remettre l'appareil en service.</div></div>
+          </div>
+        </div>
+        <div class="prev-card dont">
+          <div class="pc-header"><svg width="18" height="18" fill="none" stroke="white" stroke-width="2.5" viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg> À éviter absolument</div>
+          <div class="pc-body">
+            <div class="prev-item"><div class="pi-dot">✗</div><div>Ne pas utiliser en conduite de véhicule ou en escalade libre.</div></div>
+            <div class="prev-item"><div class="pi-dot">✗</div><div>Ne pas immerger l'appareil. IPX4 couvre les projections d'eau, pas la plongée.</div></div>
+            <div class="prev-item"><div class="pi-dot">✗</div><div>Ne pas tenter de démonter l'appareil.</div></div>
+            <div class="prev-item"><div class="pi-dot">✗</div><div>Ne pas dépasser la charge maximale recommandée pour le modèle loué.</div></div>
+            <div class="prev-item"><div class="pi-dot">✗</div><div>Ne pas laisser l'appareil dans un véhicule en plein soleil (stockage : 5°C–35°C).</div></div>
+          </div>
+        </div>
+      </div>
+      <div class="prev-warning"><strong>⚠️ Contre-indications :</strong> L'utilisation est déconseillée en cas de grossesse, de troubles neuro-musculaires sévères, ou de pathologies rachidiennes aiguës. Consultez un médecin si vous avez un doute.</div>
+    </div>
+
+
+    <!-- TAB: REVIEWS -->
+    <div class="tab-pane" id="loc-tab-reviews">
+      <div class="reviews-header">
+        <div class="rv-score">
+          <div class="rs-num">4,8</div>
+          <div class="rs-stars">★★★★★</div>
+          <div class="rs-count">142 avis</div>
+        </div>
+        <div class="rv-bars">
+          <div class="rv-bar-row"><span>5 ★</span><div class="rv-bar-track"><div class="rv-bar-fill" style="width:82%"></div></div><span>116</span></div>
+          <div class="rv-bar-row"><span>4 ★</span><div class="rv-bar-track"><div class="rv-bar-fill" style="width:12%"></div></div><span>17</span></div>
+          <div class="rv-bar-row"><span>3 ★</span><div class="rv-bar-track"><div class="rv-bar-fill" style="width:4%"></div></div><span>6</span></div>
+          <div class="rv-bar-row"><span>2 ★</span><div class="rv-bar-track"><div class="rv-bar-fill" style="width:1%"></div></div><span>2</span></div>
+          <div class="rv-bar-row"><span>1 ★</span><div class="rv-bar-track"><div class="rv-bar-fill" style="width:0%"></div></div><span>1</span></div>
+        </div>
+      </div>
+      <div class="reviews-list">
+        <div class="review-card">
+          <div class="rc-header"><span class="rc-author">Thomas L.</span><span class="rc-stars">★★★★★</span></div>
+          <div class="rc-model">X Carbon — 7 jours</div>
+          <div class="rc-text">Utilisé pour un trek de 5 jours avec portage de matériel photo. Livraison ultra rapide, matériel impeccable.</div>
+          <div class="rc-date">Il y a 3 semaines</div>
+        </div>
+        <div class="review-card">
+          <div class="rc-header"><span class="rc-author">Amélie D.</span><span class="rc-stars">★★★★★</span></div>
+          <div class="rc-model">X Ultra — 3 jours</div>
+          <div class="rc-text">Loué pour une randonnée avec portage de matériel photo (22 kg). L'Ultra est impressionnant.</div>
+          <div class="rc-date">Il y a 1 mois</div>
+        </div>
+        <div class="review-card">
+          <div class="rc-header"><span class="rc-author">Marc P.</span><span class="rc-stars">★★★★☆</span></div>
+          <div class="rc-model">X Pro — 7 jours</div>
+          <div class="rc-text">Très bon rapport qualité/prix pour une location longue durée. Matériel propre et bien emballé.</div>
+          <div class="rc-date">Il y a 2 mois</div>
+        </div>
+        <div class="review-card">
+          <div class="rc-header"><span class="rc-author">Sandrine M.</span><span class="rc-stars">★★★★★</span></div>
+          <div class="rc-model">X Go — 2 jours</div>
+          <div class="rc-text">Essai de deux jours avant potentiel achat. Le X Go est parfait pour commencer.</div>
+          <div class="rc-date">Il y a 2 semaines</div>
+        </div>
+        <div class="review-card is-hidden">
+          <div class="rc-header"><span class="rc-author">Julien R.</span><span class="rc-stars">★★★★★</span></div>
+          <div class="rc-model">X Pro — 4 jours</div>
+          <div class="rc-text">Matériel en excellent état à la livraison. Vraiment une découverte, je recommande à 100%.</div>
+          <div class="rc-date">Il y a 3 semaines</div>
+        </div>
+        <div class="review-card is-hidden">
+          <div class="rc-header"><span class="rc-author">Claire B.</span><span class="rc-stars">★★★★★</span></div>
+          <div class="rc-model">X Carbon — 7 jours</div>
+          <div class="rc-text">Le X Carbon est bluffant sur les longues sorties. L'équipe est super réactive, SAV au top.</div>
+          <div class="rc-date">Il y a 1 mois</div>
+        </div>
+        <div class="review-card is-hidden">
+          <div class="rc-header"><span class="rc-author">Nicolas V.</span><span class="rc-stars">★★★★☆</span></div>
+          <div class="rc-model">X Go — 3 jours</div>
+          <div class="rc-text">Très bon produit pour la randonnée en moyenne montagne. Autonomie conforme à ce qui est annoncé.</div>
+          <div class="rc-date">Il y a 1 mois</div>
+        </div>
+        <div class="review-card is-hidden">
+          <div class="rc-header"><span class="rc-author">Laure T.</span><span class="rc-stars">★★★★★</span></div>
+          <div class="rc-model">X Pro — 7 jours</div>
+          <div class="rc-text">Utilisé pendant une semaine de trek en Savoie. Gain réel, fatigue divisée par deux. Merci !</div>
+          <div class="rc-date">Il y a 5 semaines</div>
+        </div>
+        <div class="review-card is-hidden">
+          <div class="rc-header"><span class="rc-author">Fabien O.</span><span class="rc-stars">★★★★★</span></div>
+          <div class="rc-model">X Carbon — 3 jours</div>
+          <div class="rc-text">Bonne prise en main, produit léger et discret. Location simple et rapide de A à Z.</div>
+          <div class="rc-date">Il y a 6 semaines</div>
+        </div>
+      </div>
+      <div class="reviews-more-wrap">
+        <button type="button" class="reviews-more-btn" id="loc-reviews-more-btn" onclick="locShowMoreReviews(this)">Voir plus d'avis</button>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<script>
+(function() {
+  'use strict';
+
+  /* ═══════════════════════════════════════════════════════════
+     DATA — COMPLETELY RESTRUCTURED
+     
+     Pricing is now FLAT per duration (not base × days × discount).
+     Insurance is now FLAT per model (not per-day).
+     Battery surcharge is now 50€ (was 19€).
+     Caution has explicit full/reduced values per model.
+     ═══════════════════════════════════════════════════════════ */
+  var MODELS = {
+    go: {
+      name: 'Hypershell X Go', badge: 'X Go',
+      subtitle: 'Idéal pour la marche et la randonnée',
+      imgs: [
+        'https://eu.hypershell.tech/cdn/shop/files/XGO1_da4be0c2-9af1-4452-a8fb-786f184bf279_1200x1200.png',
+        'https://eu.hypershell.tech/cdn/shop/files/XGO2_c9a88132-19c0-47f1-9303-9e1af1b64911_1200x1200.png',
+        'https://eu.hypershell.tech/cdn/shop/files/XGO3_1dd551d8-3808-4cee-9bdd-267160502042_1200x1200.png',
+        'https://eu.hypershell.tech/cdn/shop/files/XGO4_8784b390-4b39-46b5-8ea6-b7a8eeba23bc_1200x1200.png',
+      ],
+      prices: { '2j': 160, '3j': 190, '7j': 250 },
+      caution: { full: 500, reduced: 250 },
+      serenite: 39,
+      voucher: 50,
+      weight: '2,3 kg', assist: '+10 kg', material: 'Polycarbonate renforcé', autonomy: '5–7 heures', modes: '3 niveaux',
+    },
+    pro: {
+      name: 'Hypershell X Pro', badge: 'X Pro',
+      subtitle: "Pour les sportifs confirmés, idéal trail et trekking exigeant.",
+      imgs: [
+        'https://eu.hypershell.tech/cdn/shop/files/Pro_1_1200x1200.png',
+        'https://eu.hypershell.tech/cdn/shop/files/XPro2_1200x1200.png',
+        'https://eu.hypershell.tech/cdn/shop/files/XPro3_1200x1200.png',
+        'https://eu.hypershell.tech/cdn/shop/files/XPro4_1200x1200.png',
+      ],
+      prices: { '2j': 200, '3j': 260, '7j': 300 },
+      caution: { full: 600, reduced: 300 },
+      serenite: 39,
+      voucher: 70,
+      weight: '2,1 kg', assist: '+20 kg', material: 'Alliage aluminium', autonomy: '6–8 heures', modes: '5 niveaux',
+    },
+    carbon: {
+      name: 'Hypershell X Carbon', badge: 'X Carbon',
+      subtitle: 'Cadre carbone ultra-léger. Le meilleur rapport poids/performance de la gamme.',
+      imgs: [
+        'https://eu.hypershell.tech/cdn/shop/files/Carbon_1_1200x1200.png',
+        'https://eu.hypershell.tech/cdn/shop/files/XCarbon2_1200x1200.png',
+        'https://eu.hypershell.tech/cdn/shop/files/XCarbon3_1200x1200.png',
+        'https://eu.hypershell.tech/cdn/shop/files/XCarbon4_1200x1200.png',
+      ],
+      prices: { '2j': 280, '3j': 340, '7j': 420 },
+      caution: { full: 900, reduced: 450 },
+      serenite: 49,
+      voucher: 100,
+      weight: '1,9 kg', assist: '+20 kg', material: 'Fibre de carbone', autonomy: '7–9 heures', modes: '5 niveaux',
+    },
+    ultra: {
+      name: 'Hypershell X Ultra', badge: 'X Ultra ⭐',
+      subtitle: "Le summum de la gamme. Motorisation double, 7 modes, 10–12h d'autonomie.",
+      imgs: [
+        'https://cdn.shopify.com/s/files/1/0743/8503/1331/files/XUltra1_1200x1200_2x_b4288542-6a27-40c9-b825-643b4690692c.webp?v=1772794745',
+        'https://cdn.shopify.com/s/files/1/0743/8503/1331/files/XUltra2_1200x1200_2x_a3b861ac-fec8-4b9f-a5c2-407335137299.webp?v=1772794745',
+        'https://cdn.shopify.com/s/files/1/0743/8503/1331/files/XUltra3_1200x1200_2x_c38e18b9-76e4-4461-84a2-e8fe9675fb9a.webp?v=1772794745',
+        'https://cdn.shopify.com/s/files/1/0743/8503/1331/files/XUltra5_1200x1200_2x_0334152a-2ced-4d91-b388-f9492d581210.webp?v=1772794745',
+      ],
+      prices: { '2j': 360, '3j': 440, '7j': 560 },
+      caution: { full: 2299, reduced: 1150 },
+      serenite: 59,
+      voucher: 100,
+      weight: '1,7 kg', assist: '+30 kg', material: 'Carbone + Titane', autonomy: '10–12 heures', modes: '7 niveaux',
+    },
+  };
+
+  var DURATIONS = {
+    '2j': { label: '2 jours', days: 2 },
+    '3j': { label: '3 jours', days: 3 },
+    '7j': { label: '7 jours', days: 7 },
+  };
+
+  var currentModel = 'go', currentDuration = '2j', currentBat = 1, currentThumb = 0, currentInsurance = true;
+  var EXTRA_BATTERY_PRICE = 50;
+
+  /* ═══════════════════════════════════════════════════════════
+     BLOCKED DATES — admin-managed via section settings
+     Format per field: "YYYY-MM-DD:YYYY-MM-DD, YYYY-MM-DD:YYYY-MM-DD"
+     ═══════════════════════════════════════════════════════════ */
+  var LOC_BLOCKED_RAW = {
+    go:     {{ section.settings.blocked_go     | default: '' | json }},
+    pro:    {{ section.settings.blocked_pro    | default: '' | json }},
+    carbon: {{ section.settings.blocked_carbon | default: '' | json }},
+    ultra:  {{ section.settings.blocked_ultra  | default: '' | json }}
+  };
+  function locParseBlocked(str) {
+    var set = new Set();
+    if (!str) return set;
+    str.split(',').forEach(function(range) {
+      var parts = range.trim().split(':');
+      if (parts.length !== 2) return;
+      var start = new Date(parts[0]), end = new Date(parts[1]);
+      if (isNaN(start) || isNaN(end)) return;
+      for (var d = new Date(start); d <= end; d.setDate(d.getDate() + 1)) {
+        set.add(d.toISOString().slice(0, 10));
+      }
+    });
+    return set;
+  }
+  var BLOCKED = {
+    go:     locParseBlocked(LOC_BLOCKED_RAW.go),
+    pro:    locParseBlocked(LOC_BLOCKED_RAW.pro),
+    carbon: locParseBlocked(LOC_BLOCKED_RAW.carbon),
+    ultra:  locParseBlocked(LOC_BLOCKED_RAW.ultra)
+  };
+  function locIsBlocked(date) {
+    var iso = new Date(date.getTime() - date.getTimezoneOffset() * 60000).toISOString().slice(0, 10);
+    return BLOCKED[currentModel] && BLOCKED[currentModel].has(iso);
+  }
+
+  /* ═══════════════════════════════════════════════════════════
+     CALENDAR
+     ═══════════════════════════════════════════════════════════ */
+  var calYear, calMonth, calStartDate = null, calEndDate = null, calMode = 'start';
+  var MONTHS_FR = ['Janvier','Février','Mars','Avril','Mai','Juin','Juillet','Août','Septembre','Octobre','Novembre','Décembre'];
+  var DAYS_FR   = ['Lu','Ma','Me','Je','Ve','Sa','Di'];
+
+  function getMinSelectableDate() {
+    var nowParis = new Date(new Date().toLocaleString('en-US', { timeZone: 'Europe/Paris' }));
+    var hourParis = nowParis.getHours();
+    var today = new Date();
+    today.setHours(0, 0, 0, 0);
+    var offset = hourParis < 14 ? 2 : 3;
+    var minDate = new Date(today);
+    minDate.setDate(minDate.getDate() + offset);
+    return minDate;
+  }
+
+  function locCalInit() {
+    var now = new Date();
+    calYear  = now.getFullYear();
+    calMonth = now.getMonth();
+    calStartDate = null; calEndDate = null; calMode = 'start';
+    locRenderCal();
+  }
+
+  function locCalPrev() { calMonth--; if (calMonth < 0) { calMonth = 11; calYear--; } locRenderCal(); }
+  function locCalNext() { calMonth++; if (calMonth > 11) { calMonth = 0; calYear++; } locRenderCal(); }
+
+  function locRenderCal() {
+    document.getElementById('loc-cal-month-label').textContent = MONTHS_FR[calMonth] + ' ' + calYear;
+    var grid = document.getElementById('loc-cal-grid');
+    grid.innerHTML = '';
+
+    DAYS_FR.forEach(function(d) {
+      var el = document.createElement('div');
+      el.className = 'cal-day-name';
+      el.textContent = d;
+      grid.appendChild(el);
+    });
+
+    var firstDay = (new Date(calYear, calMonth, 1).getDay() + 6) % 7;
+    var daysInMonth = new Date(calYear, calMonth + 1, 0).getDate();
+    var today = new Date(); today.setHours(0,0,0,0);
+    var minDate = getMinSelectableDate();
+
+    for (var i = 0; i < firstDay; i++) {
+      var el = document.createElement('div');
+      el.className = 'cal-day empty';
+      grid.appendChild(el);
+    }
+
+    for (var d = 1; d <= daysInMonth; d++) {
+      var date = new Date(calYear, calMonth, d);
+      var el = document.createElement('div');
+      el.className = 'cal-day';
+      el.textContent = d;
+
+      if (date < minDate || locIsBlocked(date)) {
+        el.classList.add('disabled');
+      } else {
+        if (calStartDate && date.getTime() === calStartDate.getTime()) el.classList.add('start');
+        if (calEndDate && date.getTime() === calEndDate.getTime()) el.classList.add('end');
+        if (calStartDate && calEndDate && date > calStartDate && date < calEndDate) el.classList.add('in-range');
+        if (date.toDateString() === today.toDateString()) el.classList.add('today');
+        (function(dateRef) {
+          el.addEventListener('click', function() { locCalPickDay(dateRef); });
+        })(date);
+      }
+
+      grid.appendChild(el);
+    }
+    locUpdateCalInfo();
+  }
+
+  function locCalPickDay(date) {
+    var dur = DURATIONS[currentDuration];
+    calStartDate = new Date(date);
+    calEndDate = new Date(date);
+    calEndDate.setDate(calEndDate.getDate() + dur.days);
+    for (var d = new Date(calStartDate); d <= calEndDate; d.setDate(d.getDate() + 1)) {
+      if (locIsBlocked(d)) {
+        alert('Cette période chevauche des dates déjà réservées. Choisissez une autre date de début.');
+        calStartDate = null; calEndDate = null; calMode = 'start';
+        document.getElementById('loc-cal-confirm').style.display = 'none';
+        locRenderCal();
+        locUpdateCalInfo();
+        return;
+      }
+    }
+    calMode = 'done';
+    locRenderCal();
+    document.getElementById('loc-cal-confirm').style.display = '';
+    locUpdateCalInfo();
+  }
+
+  function locUpdateCalInfo() {
+    var info = document.getElementById('loc-cal-info');
+    if (!calStartDate) {
+      info.className = 'cal-info';
+      info.textContent = 'Cliquez sur une date pour choisir le début de votre location.';
+    } else if (calEndDate) {
+      var days = Math.round((calEndDate - calStartDate) / 86400000) + 1;
+      info.className = 'cal-info done';
+      info.textContent = '✓ Du ' + locFmtDate(calStartDate) + ' 18h au ' + locFmtDate(calEndDate) + ' 18h';
+    }
+  }
+
+  function locCalClear() {
+    calStartDate = null; calEndDate = null; calMode = 'start';
+    var wrap = document.getElementById('loc-cal-wrap');
+    if (wrap) wrap.classList.remove('confirmed');
+    var grid = document.getElementById('loc-cal-grid');
+    var header = wrap ? wrap.querySelector('.cal-header') : null;
+    var actions = wrap ? wrap.querySelector('.cal-actions') : null;
+    if (grid) grid.style.display = '';
+    if (header) header.style.display = '';
+    if (actions) actions.style.display = '';
+    document.getElementById('loc-cal-confirm').style.display = 'none';
+    locRenderCal();
+    locUpdatePrice();
+  }
+
+  function locCalConfirm() {
+    var info = document.getElementById('loc-cal-info');
+    info.className = 'cal-info done';
+    var wrap = document.getElementById('loc-cal-wrap');
+    if (wrap) wrap.classList.add('confirmed');
+    var grid = document.getElementById('loc-cal-grid');
+    var header = wrap ? wrap.querySelector('.cal-header') : null;
+    var actions = wrap ? wrap.querySelector('.cal-actions') : null;
+    if (grid) grid.style.display = 'none';
+    if (header) header.style.display = 'none';
+    if (actions) actions.style.display = 'none';
+    locUpdatePrice();
+  }
+
+  function locFmtDate(d) {
+    return d.getDate() + ' ' + MONTHS_FR[d.getMonth()].slice(0, 3) + '. ' + d.getFullYear();
+  }
+
+  function locOpenCal() {
+    var wrap = document.getElementById('loc-cal-wrap');
+    wrap.classList.add('open');
+    wrap.classList.remove('perso-mode');
+    var title = document.getElementById('loc-cal-title');
+    title.textContent = 'Choisissez votre date de début (' + DURATIONS[currentDuration].days + ' jours)';
+    locCalInit();
+  }
+
+  /* ═══════════════════════════════════════════════════════════
+     MODEL SELECTOR
+     ═══════════════════════════════════════════════════════════ */
+  window.locSelectModel = function(m) {
+    currentModel = m; currentThumb = 0;
+    var md = MODELS[m];
+    document.getElementById('loc-product-title').textContent = md.name;
+    document.getElementById('loc-product-subtitle').textContent = md.subtitle;
+    document.getElementById('loc-badge-model').textContent = md.badge;
+    document.getElementById('loc-main-img').src = md.imgs[0];
+    for (var i = 0; i < 4; i++) {
+      document.getElementById('loc-thumb' + i).src = md.imgs[i] || md.imgs[0];
+      document.querySelectorAll('.loc-thumbs .thumb')[i].classList.toggle('active', i === 0);
+    }
+    ['go','pro','carbon','ultra'].forEach(function(k) {
+      document.getElementById('loc-mc-' + k).classList.toggle('active', k === m);
+    });
+    document.getElementById('loc-spec-model').textContent = md.name;
+    document.getElementById('loc-spec-weight').textContent = md.weight;
+    document.getElementById('loc-spec-assist').textContent = md.assist;
+    document.getElementById('loc-spec-mat').textContent = md.material;
+    document.getElementById('loc-spec-aut').textContent = md.autonomy;
+    document.getElementById('loc-spec-modes').textContent = md.modes;
+
+    document.getElementById('loc-ins-price-tag').textContent = '+' + md.serenite + ' €';
+
+    var voucherEl = document.getElementById('loc-voucher-amount');
+    if (voucherEl) voucherEl.textContent = md.voucher + ' €';
+
+    locUpdateDurationHints();
+    locUpdateCaution();
+    locUpdatePrice();
+    calStartDate = null; calEndDate = null; calMode = 'start';
+    var confirmBtn = document.getElementById('loc-cal-confirm');
+    if (confirmBtn) confirmBtn.style.display = 'none';
+    locRenderCal();
+    locUpdateCalInfo();
+  };
+
+  window.locSetThumb = function(i) {
+    currentThumb = i;
+    document.getElementById('loc-main-img').src = MODELS[currentModel].imgs[i] || MODELS[currentModel].imgs[0];
+    document.querySelectorAll('.loc-thumbs .thumb').forEach(function(t, j) { t.classList.toggle('active', j === i); });
+  };
+
+  /* ═══════════════════════════════════════════════════════════
+     DURATION — now shows flat price per duration
+     ═══════════════════════════════════════════════════════════ */
+  function locUpdateDurationHints() {
+    var md = MODELS[currentModel];
+    ['2j','3j','7j'].forEach(function(key) {
+      var el = document.getElementById('loc-dp-' + key);
+      if (el) el.textContent = md.prices[key] + ' €';
+      var perDay = document.getElementById('loc-dpd-' + key);
+      if (perDay) perDay.textContent = Math.round(md.prices[key] / DURATIONS[key].days) + ' €/jour';
+    });
+
+    var mcGo = document.querySelector('#loc-mc-go .mc-price-hint');
+    var mcPro = document.querySelector('#loc-mc-pro .mc-price-hint');
+    var mcCarbon = document.querySelector('#loc-mc-carbon .mc-price-hint');
+    var mcUltra = document.querySelector('#loc-mc-ultra .mc-price-hint');
+    if (mcGo) mcGo.textContent = 'À partir de ' + Math.round(MODELS.go.prices['7j'] / 7) + '€/j';
+    if (mcPro) mcPro.textContent = 'À partir de ' + Math.round(MODELS.pro.prices['7j'] / 7) + '€/j';
+    if (mcCarbon) mcCarbon.textContent = 'À partir de ' + Math.round(MODELS.carbon.prices['7j'] / 7) + '€/j';
+    if (mcUltra) mcUltra.textContent = 'À partir de ' + Math.round(MODELS.ultra.prices['7j'] / 7) + '€/j';
+  }
+
+  window.locSetDuration = function(d) {
+    currentDuration = d;
+    document.querySelectorAll('.dur-pill').forEach(function(p) { p.classList.remove('active'); });
+    document.getElementById('loc-dur-' + d).classList.add('active');
+    locOpenCal();
+    locUpdatePrice();
+  };
+
+  /* ═══════════════════════════════════════════════════════════
+     BATTERY — surcharge now 50€
+     ═══════════════════════════════════════════════════════════ */
+  window.locSelectBat = function(n) {
+    currentBat = n;
+    var b1 = document.getElementById('loc-bat-1'), b2 = document.getElementById('loc-bat-2');
+    b1.classList.toggle('active', n === 1);
+    b2.classList.toggle('active', n === 2);
+    locUpdatePrice();
+  };
+
+  /* ═══════════════════════════════════════════════════════════
+     INSURANCE / OPTION SÉRÉNITÉ
+     ═══════════════════════════════════════════════════════════ */
+  window.locSelectInsurance = function(active) {
+    currentInsurance = active;
+    var insNone = document.getElementById('loc-ins-none');
+    var insYes = document.getElementById('loc-ins-yes');
+    if (active) {
+      insYes.classList.add('active');
+      insNone.classList.remove('active');
+    } else {
+      insNone.classList.add('active');
+      insYes.classList.remove('active');
+    }
+    locUpdateCaution();
+    locUpdatePrice();
+  };
+
+  /* ═══════════════════════════════════════════════════════════
+     CAUTION — now uses explicit full/reduced per model
+     ═══════════════════════════════════════════════════════════ */
+  function locUpdateCaution() {
+    var md = MODELS[currentModel];
+    var badge = document.getElementById('loc-caution-savings-badge');
+    var orig = document.getElementById('loc-caution-original');
+    var amt = document.getElementById('loc-caution-amount');
+    if (currentInsurance) {
+      badge.style.display = '';
+      orig.style.display = 'inline';
+      orig.textContent = md.caution.full.toLocaleString('fr-FR') + ' €';
+      amt.textContent = md.caution.reduced.toLocaleString('fr-FR') + ' €';
+      amt.style.color = '#1a7a3a';
+    } else {
+      badge.style.display = 'none';
+      orig.style.display = 'none';
+      amt.textContent = md.caution.full.toLocaleString('fr-FR') + ' €';
+      amt.style.color = 'var(--text)';
+    }
+  }
+
+  /* ═══════════════════════════════════════════════════════════
+     PRICE — completely reworked for flat pricing
+     ═══════════════════════════════════════════════════════════ */
+  function locUpdatePrice() {
+    var md = MODELS[currentModel];
+    var dur = DURATIONS[currentDuration];
+    var days = dur.days;
+
+    var rentalPrice = md.prices[currentDuration];
+    var batExtra = currentBat === 2 ? EXTRA_BATTERY_PRICE : 0;
+    var insExtra = currentInsurance ? md.serenite : 0;
+    var total = rentalPrice + batExtra + insExtra;
+    var perDay = Math.round(total / days);
+
+    document.getElementById('loc-price-main').textContent = total + ' €';
+    var durLabel = dur.label;
+    var periodParts = ['pour ' + durLabel];
+    if (currentBat === 2) periodParts.push('2 batteries');
+    if (currentInsurance) periodParts.push('Option Sérénité');
+    document.getElementById('loc-price-period').textContent = periodParts.join(' · ');
+    document.getElementById('loc-price-per-day').textContent = perDay + ' €/jour';
+
+    var badge = document.getElementById('loc-promo-badge');
+    if (currentDuration === '7j') {
+      badge.textContent = 'Meilleur tarif';
+      badge.style.display = '';
+    } else {
+      badge.style.display = 'none';
+    }
+
+    var line = 'Total estimé : <strong>' + total + ' €</strong>';
+    if (currentInsurance) line += ' · <span style="color:#1a7a3a;font-weight:600;">🛡 Option Sérénité +' + insExtra + '€</span>';
+    if (currentBat === 2) line += ' · <span style="color:var(--grey-600)">+' + EXTRA_BATTERY_PRICE + '€ 2e batterie</span>';
+    document.getElementById('loc-price-total').innerHTML = line;
+
+    var monthly = (total / 3).toFixed(2).replace('.', ',');
+    document.getElementById('loc-klarna-amount').textContent = monthly + ' €';
+  }
+
+  /* ═══════════════════════════════════════════════════════════
+     TABS
+     ═══════════════════════════════════════════════════════════ */
+  window.locOpenTab = function(id, btn) {
+    document.querySelectorAll('.loc-tabs .tab-pane').forEach(function(p) { p.classList.remove('active'); });
+    document.querySelectorAll('.loc-tabs .tab-btn').forEach(function(b) { b.classList.remove('active'); });
+    document.getElementById('loc-tab-' + id).classList.add('active');
+    btn.classList.add('active');
+  };
+
+  window.locJumpToReviews = function(evt) {
+    if (evt && evt.preventDefault) evt.preventDefault();
+    var reviewsBtn = document.querySelector('.loc-tabs .tab-btn[onclick*="reviews"]');
+    if (reviewsBtn) window.locOpenTab('reviews', reviewsBtn);
+    var target = document.getElementById('loc-tab-reviews');
+    if (target && target.scrollIntoView) {
+      target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+  };
+
+  window.locShowMoreReviews = function(btn) {
+    var hidden = document.querySelectorAll('#loc-tab-reviews .review-card.is-hidden');
+    hidden.forEach(function(c) { c.classList.remove('is-hidden'); });
+    if (btn && btn.parentNode) btn.parentNode.style.display = 'none';
+  };
+
+  /* ═══════════════════════════════════════════════════════════
+     EXPOSE GLOBALS & INIT
+     ═══════════════════════════════════════════════════════════ */
+  window.locCalPrev = locCalPrev;
+  window.locCalNext = locCalNext;
+  window.locCalClear = locCalClear;
+  window.locCalConfirm = locCalConfirm;
+
+  locUpdateDurationHints();
+  locUpdateCaution();
+  locUpdatePrice();
+
+  /* ═══════════════════════════════════════════════════════════
+     SAVE CONFIG & NAVIGATE TO ELIGIBILITY
+     ═══════════════════════════════════════════════════════════ */
+  window.saveAndNavigate = function() {
+    if (!calStartDate || !calEndDate) {
+      alert('Veuillez sélectionner vos dates de location avant de continuer.');
+      document.getElementById('loc-cal-wrap').scrollIntoView({ behavior: 'smooth' });
+      return;
+    }
+
+    var md = MODELS[currentModel];
+    var dur = DURATIONS[currentDuration];
+    var rentalPrice = md.prices[currentDuration];
+    var batExtra = currentBat === 2 ? EXTRA_BATTERY_PRICE : 0;
+    var insExtra = currentInsurance ? md.serenite : 0;
+    var total = rentalPrice + batExtra + insExtra;
+
+    var config = {
+      model: currentModel,
+      modelName: md.name,
+      duration: currentDuration,
+      durationDays: dur.days,
+      durationLabel: dur.label,
+      startDate: calStartDate.toISOString(),
+      endDate: calEndDate.toISOString(),
+      batteries: currentBat,
+      insurance: currentInsurance,
+      rentalPrice: rentalPrice,
+      batteryExtra: batExtra,
+      serenitePrice: insExtra,
+      totalPrice: total,
+      cautionAmount: currentInsurance ? md.caution.reduced : md.caution.full
+    };
+
+    localStorage.setItem('exoboost_rental', JSON.stringify(config));
+
+    var params = new URLSearchParams();
+    params.set('model', md.name);
+    params.set('start', calStartDate.toISOString());
+    params.set('end', calEndDate.toISOString());
+    params.set('duration', dur.label);
+    window.location.href = '/pages/verification-deligibilite?' + params.toString();
+  };
+
+})();
+</script>
+
+
+{% schema %}
+{
+  "name": "Location Configurator",
+  "settings": [
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Page Heading",
+      "default": "Location Exosquelette"
+    },
+    {
+      "type": "header",
+      "content": "Dates indisponibles (réservées)"
+    },
+    {
+      "type": "paragraph",
+      "content": "Format: YYYY-MM-DD:YYYY-MM-DD séparés par virgules. Ex: 2026-05-01:2026-05-07, 2026-06-10:2026-06-14"
+    },
+    {
+      "type": "textarea",
+      "id": "blocked_go",
+      "label": "X Go — créneaux réservés"
+    },
+    {
+      "type": "textarea",
+      "id": "blocked_pro",
+      "label": "X Pro — créneaux réservés"
+    },
+    {
+      "type": "textarea",
+      "id": "blocked_carbon",
+      "label": "X Carbon — créneaux réservés"
+    },
+    {
+      "type": "textarea",
+      "id": "blocked_ultra",
+      "label": "X Ultra — créneaux réservés"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Location Configurator",
+      "category": "Custom"
+    }
+  ]
+}
+{% endschema %}

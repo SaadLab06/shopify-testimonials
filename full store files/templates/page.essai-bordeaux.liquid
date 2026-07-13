@@ -1,0 +1,617 @@
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  #essai-bordeaux{
+    --bx-blue:#307CF9;
+    --bx-blue-dark:#2569e0;
+    --bx-blue-soft:#eaf1fe;
+    --bx-blue-soft2:#f3f7fe;
+    --bx-ink:#14171c;
+    --bx-body:#555555;
+    --bx-muted:#8d8d8d;
+    --bx-line:#ebebeb;
+    --bx-bg:#ffffff;
+    --bx-dark:#10141b;
+    --bx-radius:18px;
+    --bx-radius-lg:24px;
+    --bx-font:"Instrument Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, system-ui, sans-serif;
+  }
+  #essai-bordeaux *{box-sizing:border-box;margin:0;padding:0}
+  #essai-bordeaux{
+    background:var(--bx-bg);color:var(--bx-ink);
+    font-family:var(--bx-font);font-size:18px;line-height:1.6;
+    -webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;
+    overflow-x:hidden;
+  }
+  #essai-bordeaux img{display:block;max-width:100%}
+  #essai-bordeaux a{color:inherit;text-decoration:none}
+  #essai-bordeaux button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+  #essai-bordeaux .bx-wrap{max-width:1180px;margin:0 auto;padding:0 20px}
+  #essai-bordeaux .bx-section{padding:56px 0}
+
+  /* ---------- Buttons ---------- */
+  #essai-bordeaux .bx-btn{
+    display:inline-flex;align-items:center;justify-content:center;gap:9px;
+    background:var(--bx-blue);color:#fff;
+    font-weight:600;font-size:17px;letter-spacing:-.005em;
+    padding:15px 30px;border-radius:11px;
+    transition:background .18s ease, transform .12s ease, box-shadow .18s ease;
+    box-shadow:0 6px 18px rgba(48,124,249,.22);
+  }
+  #essai-bordeaux .bx-btn:hover{background:var(--bx-blue-dark)}
+  #essai-bordeaux .bx-btn:active{transform:translateY(1px)}
+  #essai-bordeaux .bx-btn--block{display:flex;width:100%}
+
+  /* ---------- Hero ---------- */
+  #essai-bordeaux .bx-hero{
+    margin-top:24px;
+    background:var(--bx-dark);
+    border-radius:var(--bx-radius-lg);
+    overflow:hidden;
+    display:flex;flex-direction:column;
+  }
+  #essai-bordeaux .bx-hero__media{
+    width:100%;height:240px;position:relative;
+  }
+  #essai-bordeaux .bx-hero__media img{
+    width:100%;height:100%;object-fit:cover;object-position:center 35%;
+  }
+  #essai-bordeaux .bx-hero__body{padding:32px 26px 36px;color:#fff}
+  #essai-bordeaux .bx-hero__body h1{
+    font-weight:700;font-size:34px;line-height:1.1;letter-spacing:-.02em;
+    margin-bottom:18px;text-wrap:balance;
+  }
+  #essai-bordeaux .bx-hero__body p{
+    color:rgba(255,255,255,.82);font-size:17px;line-height:1.62;margin-bottom:16px;max-width:48ch;
+  }
+  #essai-bordeaux .bx-hero__body .bx-btn{margin-top:8px}
+
+  /* ---------- Features row ---------- */
+  #essai-bordeaux .bx-features{display:grid;grid-template-columns:1fr;gap:26px}
+  #essai-bordeaux .bx-feature{display:grid;grid-template-columns:auto 1fr;gap:16px;align-items:start}
+  #essai-bordeaux .bx-feature__ic{color:var(--bx-blue);flex:none;margin-top:2px}
+  #essai-bordeaux .bx-feature__ic svg{width:30px;height:30px;display:block}
+  #essai-bordeaux .bx-feature h3{font-size:19px;font-weight:600;letter-spacing:-.01em;margin-bottom:6px}
+  #essai-bordeaux .bx-feature p{color:var(--bx-body);font-size:16px;line-height:1.55}
+
+  /* ---------- Section heading ---------- */
+  #essai-bordeaux .bx-head{
+    text-align:center;font-weight:700;letter-spacing:.01em;
+    font-size:26px;text-transform:uppercase;margin-bottom:34px;color:var(--bx-ink);
+  }
+
+  /* ---------- Formules ---------- */
+  #essai-bordeaux .bx-formules{display:grid;grid-template-columns:1fr;gap:22px}
+  #essai-bordeaux .bx-formule{
+    border:1px solid var(--bx-line);border-radius:var(--bx-radius);
+    background:#fff;padding:28px 26px;
+    box-shadow:0 10px 30px rgba(20,23,28,.05);
+    display:flex;flex-direction:column;
+  }
+  #essai-bordeaux .bx-formule__top{display:flex;align-items:center;gap:9px;color:var(--bx-blue);margin-bottom:10px}
+  #essai-bordeaux .bx-formule__top svg{width:22px;height:22px}
+  #essai-bordeaux .bx-formule__top span{font-weight:700;font-size:15px;letter-spacing:.08em;text-transform:uppercase}
+  #essai-bordeaux .bx-formule__price{font-size:46px;font-weight:700;letter-spacing:-.02em;line-height:1;margin-bottom:22px}
+  #essai-bordeaux .bx-formule__list{list-style:none;display:flex;flex-direction:column;gap:14px;margin-bottom:26px}
+  #essai-bordeaux .bx-formule__list li{display:flex;align-items:flex-start;gap:11px;color:var(--bx-body);font-size:16.5px;line-height:1.45}
+  #essai-bordeaux .bx-check{
+    flex:none;width:22px;height:22px;border-radius:50%;background:var(--bx-blue);
+    display:grid;place-items:center;margin-top:1px;
+  }
+  #essai-bordeaux .bx-check svg{width:13px;height:13px;color:#fff}
+  #essai-bordeaux .bx-formule .bx-btn{margin-top:auto}
+
+  /* ---------- Steps ---------- */
+  #essai-bordeaux .bx-steps{display:grid;grid-template-columns:1fr;gap:30px;position:relative}
+  #essai-bordeaux .bx-step{display:grid;grid-template-columns:auto 1fr;gap:16px;align-items:start;text-align:left}
+  #essai-bordeaux .bx-step__num{
+    flex:none;width:38px;height:38px;border-radius:50%;background:var(--bx-blue);color:#fff;
+    display:grid;place-items:center;font-weight:700;font-size:16px;
+  }
+  #essai-bordeaux .bx-step__ic{color:var(--bx-blue);margin-bottom:8px;display:none}
+  #essai-bordeaux .bx-step__ic svg{width:30px;height:30px}
+  #essai-bordeaux .bx-step h3{font-size:18px;font-weight:600;letter-spacing:-.01em;margin-bottom:6px}
+  #essai-bordeaux .bx-step p{color:var(--bx-body);font-size:15.5px;line-height:1.55}
+
+  /* ---------- Info cards ---------- */
+  #essai-bordeaux .bx-info{display:grid;grid-template-columns:1fr;gap:18px}
+  #essai-bordeaux .bx-info-card{
+    background:var(--bx-blue-soft2);border:1px solid #e6eefc;border-radius:var(--bx-radius);
+    padding:26px 24px;
+  }
+  #essai-bordeaux .bx-info-card__ic{
+    width:46px;height:46px;border-radius:12px;background:#fff;border:1px solid #e0eafc;
+    display:grid;place-items:center;color:var(--bx-blue);margin-bottom:16px;
+  }
+  #essai-bordeaux .bx-info-card__ic svg{width:24px;height:24px}
+  #essai-bordeaux .bx-info-card h3{font-size:19px;font-weight:600;letter-spacing:-.01em;margin-bottom:10px}
+  #essai-bordeaux .bx-info-card p{color:var(--bx-body);font-size:16px;line-height:1.55;margin-bottom:10px}
+  #essai-bordeaux .bx-info-card .bx-phone{display:inline-block;color:var(--bx-blue);font-weight:700;font-size:18px;margin:4px 0 10px}
+  #essai-bordeaux .bx-info-card .bx-strong{color:var(--bx-ink);font-weight:600}
+
+  /* ---------- FAQ ---------- */
+  #essai-bordeaux .bx-faq{display:grid;grid-template-columns:1fr;gap:14px}
+  #essai-bordeaux .bx-faq details{
+    border:1px solid var(--bx-line);border-radius:12px;background:#fff;overflow:hidden;
+  }
+  #essai-bordeaux .bx-faq summary{
+    list-style:none;cursor:pointer;
+    display:flex;align-items:center;justify-content:space-between;gap:14px;
+    padding:18px 20px;font-weight:600;font-size:16.5px;color:var(--bx-ink);
+  }
+  #essai-bordeaux .bx-faq summary::-webkit-details-marker{display:none}
+  #essai-bordeaux .bx-faq summary .bx-faq__sign{
+    flex:none;width:24px;height:24px;color:var(--bx-blue);transition:transform .2s ease;
+    display:grid;place-items:center;font-size:24px;font-weight:400;line-height:1;
+  }
+  #essai-bordeaux .bx-faq details[open] summary .bx-faq__sign{transform:rotate(45deg)}
+  #essai-bordeaux .bx-faq details p{padding:0 20px 20px;color:var(--bx-body);font-size:16px;line-height:1.6}
+  #essai-bordeaux .bx-faq details p.bx-faq__lead{padding-bottom:8px}
+  #essai-bordeaux .bx-faq details .bx-faq__ul{margin:0;padding:0 20px 20px 38px;color:var(--bx-body);font-size:16px;line-height:1.6}
+  #essai-bordeaux .bx-faq details .bx-faq__ul li{margin-bottom:6px}
+  #essai-bordeaux .bx-faq details .bx-faq__ul li:last-child{margin-bottom:0}
+
+  /* ---------- Final CTA ---------- */
+  #essai-bordeaux .bx-final{
+    background:var(--bx-blue-soft);border-radius:var(--bx-radius-lg);
+    padding:46px 26px;text-align:center;
+  }
+  #essai-bordeaux .bx-final h2{font-size:30px;font-weight:700;letter-spacing:-.02em;margin-bottom:14px}
+  #essai-bordeaux .bx-final p{color:var(--bx-body);font-size:17px;line-height:1.6;max-width:46ch;margin:0 auto 26px}
+  #essai-bordeaux .bx-final .bx-btn{margin-bottom:20px}
+  #essai-bordeaux .bx-final__phone{
+    display:inline-flex;align-items:center;gap:9px;color:var(--bx-ink);font-size:16px;
+  }
+  #essai-bordeaux .bx-final__phone svg{width:18px;height:18px;color:var(--bx-blue)}
+  #essai-bordeaux .bx-final__phone a{color:var(--bx-blue);font-weight:600}
+
+  /* ---------- Trust ---------- */
+  #essai-bordeaux .bx-trust-head{
+    text-align:center;font-weight:700;font-size:22px;text-transform:uppercase;
+    letter-spacing:.02em;margin-bottom:30px;
+  }
+  #essai-bordeaux .bx-trust{display:grid;grid-template-columns:1fr;gap:26px}
+  #essai-bordeaux .bx-trust-item{display:grid;grid-template-columns:auto 1fr;gap:16px;align-items:start}
+  #essai-bordeaux .bx-trust-item__ic{
+    width:46px;height:46px;border-radius:12px;background:var(--bx-blue-soft2);
+    display:grid;place-items:center;color:var(--bx-blue);flex:none;
+  }
+  #essai-bordeaux .bx-trust-item__ic svg{width:24px;height:24px}
+  #essai-bordeaux .bx-trust-item h3{font-size:17px;font-weight:600;letter-spacing:-.01em;margin-bottom:5px}
+  #essai-bordeaux .bx-trust-item p{color:var(--bx-body);font-size:15.5px;line-height:1.5}
+
+  /* ---------- Reservation modal ---------- */
+  #essai-bordeaux .bx-modal{
+    position:fixed;inset:0;z-index:99999;display:none;
+    justify-content:center;padding:18px;
+    overflow-y:auto;-webkit-overflow-scrolling:touch;
+  }
+  #essai-bordeaux .bx-modal.is-open{display:flex}
+  #essai-bordeaux .bx-modal__backdrop{position:fixed;inset:0;background:rgba(16,20,27,.58);backdrop-filter:blur(2px)}
+  #essai-bordeaux .bx-modal__panel{
+    position:relative;background:#fff;border-radius:18px;
+    width:100%;max-width:480px;margin:auto;
+    padding:30px 26px 28px;box-shadow:0 30px 80px rgba(0,0,0,.35);
+  }
+  #essai-bordeaux .bx-modal__close{
+    position:absolute;top:14px;right:14px;width:34px;height:34px;border-radius:50%;
+    background:#f2f4f7;display:grid;place-items:center;color:#555;font-size:22px;line-height:1;
+  }
+  #essai-bordeaux .bx-modal__close:hover{background:#e7eaef}
+  #essai-bordeaux .bx-modal h3{font-size:23px;font-weight:700;letter-spacing:-.015em;margin-bottom:6px}
+  #essai-bordeaux .bx-modal__sub{color:var(--bx-body);font-size:15px;line-height:1.5;margin-bottom:18px}
+  #essai-bordeaux .bx-modal__chip{
+    display:inline-flex;align-items:center;gap:8px;background:var(--bx-blue-soft);color:var(--bx-blue);
+    font-weight:600;font-size:14px;padding:7px 14px;border-radius:20px;margin-bottom:18px;
+  }
+  #essai-bordeaux .bx-field{margin-bottom:14px}
+  #essai-bordeaux .bx-field label{display:block;font-size:14px;font-weight:600;color:var(--bx-ink);margin-bottom:6px}
+  #essai-bordeaux .bx-field input,
+  #essai-bordeaux .bx-field textarea{
+    width:100%;border:1px solid var(--bx-line);border-radius:10px;padding:12px 14px;
+    font:inherit;font-size:16px;color:var(--bx-ink);background:#fff;transition:border-color .15s,box-shadow .15s;
+  }
+  #essai-bordeaux .bx-field input:focus,
+  #essai-bordeaux .bx-field textarea:focus{outline:none;border-color:var(--bx-blue);box-shadow:0 0 0 3px rgba(48,124,249,.12)}
+  #essai-bordeaux .bx-field textarea{resize:vertical;min-height:82px}
+  #essai-bordeaux .bx-modal .bx-btn{margin-top:6px}
+  #essai-bordeaux .bx-success{background:#e9f7ee;border:1px solid #b9e3c6;color:#1a7a3a;padding:14px 16px;border-radius:10px;font-size:15px;line-height:1.5;margin-bottom:16px}
+  #essai-bordeaux .bx-error{background:#fdecec;border:1px solid #f5c2c2;color:#c0392b;padding:12px 14px;border-radius:10px;font-size:14px;line-height:1.5;margin-bottom:14px}
+
+  /* ============ Tablet / Desktop ============ */
+  @media (min-width:760px){
+    #essai-bordeaux .bx-section{padding:72px 0}
+    #essai-bordeaux .bx-hero{
+      flex-direction:row;align-items:stretch;margin-top:30px;
+    }
+    #essai-bordeaux .bx-hero__body{
+      flex:1;padding:54px 50px;display:flex;flex-direction:column;justify-content:center;
+    }
+    #essai-bordeaux .bx-hero__body h1{font-size:46px;margin-bottom:22px}
+    #essai-bordeaux .bx-hero__body p{font-size:18px}
+    #essai-bordeaux .bx-hero__media{width:46%;height:auto;min-height:460px;flex:none}
+    #essai-bordeaux .bx-hero__media img{position:absolute;inset:0}
+
+    #essai-bordeaux .bx-features{grid-template-columns:repeat(4,1fr);gap:30px}
+    #essai-bordeaux .bx-feature{grid-template-columns:1fr;gap:0}
+    #essai-bordeaux .bx-feature__ic{margin-bottom:14px}
+
+    #essai-bordeaux .bx-head{font-size:30px;margin-bottom:42px}
+
+    #essai-bordeaux .bx-formules{grid-template-columns:1fr 1fr;gap:28px;max-width:920px;margin:0 auto}
+
+    #essai-bordeaux .bx-steps{grid-template-columns:repeat(4,1fr);gap:24px}
+    #essai-bordeaux .bx-steps::before{
+      content:"";position:absolute;top:19px;left:12.5%;right:12.5%;height:0;
+      border-top:2px dotted #cfdcf6;z-index:0;
+    }
+    #essai-bordeaux .bx-step{grid-template-columns:1fr;gap:0;text-align:center;position:relative;z-index:1}
+    #essai-bordeaux .bx-step__num{margin:0 auto 16px}
+    #essai-bordeaux .bx-step__ic{display:block;margin:0 auto 8px}
+    #essai-bordeaux .bx-step p{max-width:26ch;margin:0 auto}
+
+    #essai-bordeaux .bx-info{grid-template-columns:repeat(3,1fr);gap:24px}
+
+    #essai-bordeaux .bx-faq{grid-template-columns:1fr 1fr;gap:16px;align-content:start}
+
+    #essai-bordeaux .bx-final{padding:64px 40px}
+    #essai-bordeaux .bx-final h2{font-size:38px}
+
+    #essai-bordeaux .bx-trust{grid-template-columns:repeat(4,1fr);gap:30px}
+    #essai-bordeaux .bx-trust-item{grid-template-columns:1fr;gap:0;text-align:center}
+    #essai-bordeaux .bx-trust-item__ic{margin:0 auto 14px}
+    #essai-bordeaux .bx-trust-head{font-size:26px;margin-bottom:42px}
+  }
+  @media (min-width:1100px){
+    #essai-bordeaux .bx-hero__body{padding:64px 64px}
+    #essai-bordeaux .bx-hero__body h1{font-size:52px}
+  }
+</style>
+
+<div id="essai-bordeaux">
+  <div class="bx-wrap">
+
+    <!-- ============ HERO ============ -->
+    <section class="bx-hero" aria-label="Essayer l'exosquelette Hypershell à Floirac">
+      <div class="bx-hero__body">
+        <h1>Et si marcher redevenait un plaisir&nbsp;?</h1>
+        <p>Venez essayer un exosquelette Hypershell&nbsp;: une assistance discrète au mouvement, pensée pour marcher plus longtemps, avec plus de confort et moins de fatigue.</p>
+        <p>Lors de votre séance, un conseiller dédié uniquement à vous vous accompagne de bout en bout&nbsp;: réglage de l'exosquelette à votre morphologie, prise en main, puis essai en conditions réelles pour ressentir la différence par vous-même.</p>
+        <a class="bx-btn" href="#bx-formules">Réserver mon essai</a>
+      </div>
+      <div class="bx-hero__media">
+        <img src="https://cdn.shopify.com/s/files/1/0743/8503/1331/files/signal-2026-06-01-142557.jpg?v=1780322641" alt="Un randonneur marche en montagne au coucher du soleil avec un exosquelette Hypershell" loading="eager">
+      </div>
+    </section>
+
+    <!-- ============ FEATURES ============ -->
+    <section class="bx-section">
+      <div class="bx-features">
+        <div class="bx-feature">
+          <div class="bx-feature__ic">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 16v-2.38C4 11.5 2.97 10.5 3 8c.03-2.72 1.49-6 4.5-6C9.37 2 10 3.8 10 5.5c0 3.11-2 5.66-2 8.68V16a2 2 0 1 1-4 0Z"/><path d="M20 20v-2.38c0-2.12 1.03-3.12 1-5.62-.03-2.72-1.49-6-4.5-6C14.63 6 14 7.8 14 9.5c0 3.11 2 5.66 2 8.68V20a2 2 0 1 0 4 0Z"/><path d="M16 17h4"/><path d="M4 13h4"/></svg>
+          </div>
+          <div>
+            <h3>Marcher plus longtemps</h3>
+            <p>Profitez davantage de vos promenades, randonnées et déplacements quotidiens.</p>
+          </div>
+        </div>
+        <div class="bx-feature">
+          <div class="bx-feature__ic">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.24 12.24a6 6 0 0 0-8.49-8.49L5 10.5V19h8.5z"/><line x1="16" y1="8" x2="2" y2="22"/><line x1="17.5" y1="15" x2="9" y2="15"/></svg>
+          </div>
+          <div>
+            <h3>Réduire la fatigue</h3>
+            <p>L'assistance accompagne vos mouvements et diminue l'effort ressenti lors de la marche.</p>
+          </div>
+        </div>
+        <div class="bx-feature">
+          <div class="bx-feature__ic">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18h6"/><path d="M10 22h4"/><path d="M15.09 14c.18-.79.65-1.52 1.41-2.31A6 6 0 1 0 6 7.5a6 6 0 0 0 2.5 6.19c.76.79 1.23 1.52 1.41 2.31"/></svg>
+          </div>
+          <div>
+            <h3>Technologie innovante</h3>
+            <p>Essayez une solution de mobilité nouvelle génération dans des conditions réelles.</p>
+          </div>
+        </div>
+        <div class="bx-feature">
+          <div class="bx-feature__ic">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M16 11l2 2 4-4"/></svg>
+          </div>
+          <div>
+            <h3>Accompagné de A à Z</h3>
+            <p>Aucun réglage complexe, aucun manuel à lire&nbsp;: nous nous occupons de tout.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ FORMULES ============ -->
+    <section class="bx-section" id="bx-formules">
+      <h2 class="bx-head">Nos deux formules d'essai à Floirac</h2>
+      <div class="bx-formules">
+        <div class="bx-formule">
+          <div class="bx-formule__top">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10z"/><path d="M2 21c0-3 1.85-5.36 5.08-6"/></svg>
+            <span>Découverte</span>
+          </div>
+          <div class="bx-formule__price">100€</div>
+          <ul class="bx-formule__list">
+            <li><span class="bx-check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span>1h d'essai accompagné</li>
+            <li><span class="bx-check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span>1 modèle d'exosquelette</li>
+            <li><span class="bx-check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span>Réglage et prise en main inclus</li>
+            <li><span class="bx-check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span>Conseiller dédié</li>
+          </ul>
+          <button type="button" class="bx-btn bx-btn--block" onclick="bxBuy({{ all_products['decouverte-100'].selected_or_first_available_variant.id | default: 47730413437091 }}, this)">Réserver cette formule</button>
+        </div>
+
+        <div class="bx-formule">
+          <div class="bx-formule__top">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+            <span>Comparatif</span>
+          </div>
+          <div class="bx-formule__price">150€</div>
+          <ul class="bx-formule__list">
+            <li><span class="bx-check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span>1h30 d'essai accompagné</li>
+            <li><span class="bx-check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span>2 modèles testés pour comparer</li>
+            <li><span class="bx-check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span>Réglage et prise en main inclus</li>
+            <li><span class="bx-check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span>Conseiller dédié</li>
+          </ul>
+          <button type="button" class="bx-btn bx-btn--block" onclick="bxBuy({{ all_products['comparatif-150'].selected_or_first_available_variant.id | default: 47730416779427 }}, this)">Réserver cette formule</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ STEPS ============ -->
+    <section class="bx-section">
+      <h2 class="bx-head">Comment ça se passe&nbsp;?</h2>
+      <div class="bx-steps">
+        <div class="bx-step">
+          <div class="bx-step__num">1</div>
+          <div>
+            <div class="bx-step__ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg></div>
+            <h3>Réservez votre formule</h3>
+            <p>Réglez directement votre séance en ligne.</p>
+          </div>
+        </div>
+        <div class="bx-step">
+          <div class="bx-step__num">2</div>
+          <div>
+            <div class="bx-step__ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg></div>
+            <h3>Nous vous contactons</h3>
+            <p>Un conseiller vous appelle afin de convenir ensemble du créneau qui vous convient. Aucune date à choisir lors de la commande.</p>
+          </div>
+        </div>
+        <div class="bx-step">
+          <div class="bx-step__num">3</div>
+          <div>
+            <div class="bx-step__ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6.5 6.5h11"/><path d="M6.5 17.5h11"/><path d="M6.5 6.5v11"/><path d="M17.5 6.5v11"/><circle cx="12" cy="12" r="2.5"/></svg></div>
+            <h3>Venez essayer l'Hypershell</h3>
+            <p>Nous réglons l'exosquelette à votre morphologie et vous accompagnons durant tout l'essai.</p>
+          </div>
+        </div>
+        <div class="bx-step">
+          <div class="bx-step__num">4</div>
+          <div>
+            <div class="bx-step__ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="13" cy="4" r="2"/><path d="M15 21l-2-5-3-2 1-5 3 2 3 1"/><path d="M7 21l2-6"/><path d="M14 9l-3 3"/></svg></div>
+            <h3>Ressentez la différence</h3>
+            <p>Marchez dans des conditions réelles et découvrez les bénéfices de l'assistance.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ INFO CARDS ============ -->
+    <section class="bx-section">
+      <div class="bx-info">
+        <div class="bx-info-card">
+          <div class="bx-info-card__ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg></div>
+          <h3>Essai à domicile possible</h3>
+          <p>Vous habitez dans la région bordelaise&nbsp;? Nous pouvons organiser une séance directement chez vous.</p>
+          <a class="bx-phone" href="tel:+33781677427">+33 7 81 67 74 27</a>
+          <p>Contactez-nous pour vérifier la disponibilité de notre service à domicile.</p>
+        </div>
+        <div class="bx-info-card">
+          <div class="bx-info-card__ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"/><line x1="7" y1="7" x2="7.01" y2="7"/></svg></div>
+          <h3>Envie d'aller plus loin&nbsp;?</h3>
+          <p>À l'issue de la séance, vous aurez la possibilité d'acheter un exosquelette de la marque Hypershell à un prix préférentiel.</p>
+          <p class="bx-strong">Une occasion idéale pour tester avant d'investir.</p>
+        </div>
+        <div class="bx-info-card">
+          <div class="bx-info-card__ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg></div>
+          <h3>Floirac (Bordeaux)</h3>
+          <p>À seulement 10 minutes du centre-ville de Bordeaux.</p>
+          <p class="bx-strong">Parking facile d'accès.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ FAQ ============ -->
+    <section class="bx-section">
+      <h2 class="bx-head">Questions fréquentes</h2>
+      <div class="bx-faq">
+        <details>
+          <summary>L'essai convient-il aux seniors&nbsp;?<span class="bx-faq__sign">+</span></summary>
+          <p>Oui, absolument. L'exosquelette Hypershell est pensé pour faciliter la marche de tous, et tout particulièrement des personnes qui fatiguent vite. Le conseiller adapte le rythme et l'intensité à votre condition physique.</p>
+        </details>
+        <details>
+          <summary>Dois-je être sportif&nbsp;?<span class="bx-faq__sign">+</span></summary>
+          <p>Pas du tout. Aucune condition physique particulière n'est requise. L'assistance s'ajuste à votre niveau, que vous soyez marcheur occasionnel ou simplement en quête de plus de confort au quotidien.</p>
+        </details>
+        <details>
+          <summary>Puis-je acheter un Hypershell après l'essai&nbsp;?<span class="bx-faq__sign">+</span></summary>
+          <p>Oui. À l'issue de votre séance, vous bénéficiez de la possibilité d'acquérir un exosquelette Hypershell à un tarif préférentiel, sans aucune obligation d'achat.</p>
+        </details>
+        <details>
+          <summary>Comment choisir entre les deux formules&nbsp;?<span class="bx-faq__sign">+</span></summary>
+          <p>La formule Découverte (1h, 1 modèle) est idéale pour une première prise en main. La formule Comparatif (1h30, 2 modèles) vous permet de tester et comparer plusieurs modèles pour trouver celui qui vous correspond le mieux.</p>
+        </details>
+        <details>
+          <summary>Quels sont les prérequis pour participer à un essai&nbsp;?<span class="bx-faq__sign">+</span></summary>
+          <p class="bx-faq__lead">Pour garantir votre sécurité et le bon fonctionnement de l'exosquelette, vous devez&nbsp;:</p>
+          <ul class="bx-faq__ul">
+            <li>Mesurer au minimum 1,55&nbsp;m.</li>
+            <li>Peser 118&nbsp;kg maximum.</li>
+            <li>Être capable de marcher sans risque de chute lié à une perte d'équilibre importante.</li>
+          </ul>
+          <p>Si vous avez un doute concernant votre situation, n'hésitez pas à nous contacter avant de réserver votre séance. Nous serons ravis de vous conseiller.</p>
+        </details>
+      </div>
+    </section>
+
+    <!-- ============ FINAL CTA ============ -->
+    <section class="bx-section">
+      <div class="bx-final">
+        <h2>Prêt à découvrir votre exosquelette de marche&nbsp;?</h2>
+        <p>Réservez votre séance d'essai à Bordeaux et ressentez la différence par vous-même.</p>
+        <a class="bx-btn" href="#bx-formules">Réserver mon essai maintenant</a>
+        <div class="bx-final__phone">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+          <span>Une question&nbsp;? Appelez-nous au <a href="tel:+33781677427">+33 7 81 67 74 27</a></span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ TRUST ============ -->
+    <section class="bx-section">
+      <h2 class="bx-trust-head">L'essai en toute confiance</h2>
+      <div class="bx-trust">
+        <div class="bx-trust-item">
+          <div class="bx-trust-item__ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><polyline points="9 12 11 14 15 10"/></svg></div>
+          <div>
+            <h3>Conseillers experts</h3>
+            <p>Un accompagnement personnalisé par des spécialistes de l'exosquelette.</p>
+          </div>
+        </div>
+        <div class="bx-trust-item">
+          <div class="bx-trust-item__ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg></div>
+          <div>
+            <h3>Paiement sécurisé</h3>
+            <p>Vos données sont protégées. Paiement 100% sécurisé.</p>
+          </div>
+        </div>
+        <div class="bx-trust-item">
+          <div class="bx-trust-item__ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="1" y="3" width="15" height="13"/><polygon points="16 8 20 8 23 11 23 16 16 16 16 8"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg></div>
+          <div>
+            <h3>Livraison rapide</h3>
+            <p>Expédition sous 24h après votre commande.</p>
+          </div>
+        </div>
+        <div class="bx-trust-item">
+          <div class="bx-trust-item__ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></div>
+          <div>
+            <h3>Garantie 2 ans</h3>
+            <p>SAV réactif en France.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </div>
+
+  <!-- ============ RESERVATION MODAL ============ -->
+  <div class="bx-modal" id="bx-modal" role="dialog" aria-modal="true" aria-labelledby="bx-modal-title">
+    <div class="bx-modal__backdrop" onclick="bxCloseReserve()"></div>
+    <div class="bx-modal__panel">
+      <button class="bx-modal__close" type="button" aria-label="Fermer" onclick="bxCloseReserve()">&times;</button>
+      <h3 id="bx-modal-title">Réserver mon essai</h3>
+      <p class="bx-modal__sub">Laissez-nous vos coordonnées&nbsp;: un conseiller vous rappelle pour fixer le créneau qui vous convient.</p>
+
+      {% form 'contact', id: 'BxReserveForm' %}
+        <span id="bx-form-state" data-posted="{{ form.posted_successfully? }}" data-errors="{% if form.errors %}1{% else %}0{% endif %}" style="display:none"></span>
+
+        {% if form.posted_successfully? %}
+          <div class="bx-success">Merci&nbsp;! Votre demande d'essai a bien été envoyée. Un conseiller vous recontacte très vite.</div>
+        {% elsif form.errors %}
+          <div class="bx-error">{{ form.errors | default_errors }}</div>
+        {% endif %}
+
+        <span class="bx-modal__chip" id="bx-chip" style="display:none"></span>
+        <input type="hidden" name="contact[Formule]" id="bx-formule-input" value="{{ form.Formule }}">
+
+        <div class="bx-field">
+          <label for="bx-nom">Nom complet *</label>
+          <input type="text" id="bx-nom" name="contact[Nom]" required value="{{ form.Nom }}">
+        </div>
+        <div class="bx-field">
+          <label for="bx-email">Email *</label>
+          <input type="email" id="bx-email" name="contact[email]" required value="{{ form.email }}">
+        </div>
+        <div class="bx-field">
+          <label for="bx-tel">Téléphone *</label>
+          <input type="tel" id="bx-tel" name="contact[Téléphone]" required value="{{ form.Téléphone }}">
+        </div>
+        <div class="bx-field">
+          <label for="bx-msg">Vos disponibilités / message (optionnel)</label>
+          <textarea id="bx-msg" name="contact[body]">{{ form.body }}</textarea>
+        </div>
+
+        <button type="submit" class="bx-btn bx-btn--block">Envoyer ma demande</button>
+      {% endform %}
+    </div>
+  </div>
+
+  <script>
+    (function(){
+      var modal = document.getElementById('bx-modal');
+      var chip  = document.getElementById('bx-chip');
+      var input = document.getElementById('bx-formule-input');
+
+      function syncChip(){
+        if (input && input.value) {
+          chip.textContent = 'Formule : ' + input.value;
+          chip.style.display = 'inline-flex';
+        } else {
+          chip.style.display = 'none';
+        }
+      }
+      window.bxOpenReserve = function(label){
+        if (typeof label === 'string' && label) { input.value = label; }
+        syncChip();
+        modal.classList.add('is-open');
+        document.body.style.overflow = 'hidden';
+        var first = document.getElementById('bx-nom');
+        if (first) { setTimeout(function(){ first.focus(); }, 50); }
+      };
+      window.bxCloseReserve = function(){
+        modal.classList.remove('is-open');
+        document.body.style.overflow = '';
+      };
+
+      // Réserver cette formule → add the formula to cart, then go straight to checkout.
+      // The products are non-physical (requires_shipping:false), so checkout skips delivery.
+      window.bxBuy = function(variantId, btn){
+        if (btn && btn.disabled) { return; }
+        if (btn) { btn.dataset.bxLabel = btn.textContent; btn.disabled = true; btn.textContent = 'Redirection vers le paiement…'; }
+        fetch('/cart/add.js', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+          body: JSON.stringify({ items: [{ id: variantId, quantity: 1 }] })
+        })
+        .then(function(res){ if (!res.ok) { throw new Error('cart/add ' + res.status); } return res.json(); })
+        .then(function(){ window.location.href = '/cart'; })
+        .catch(function(err){
+          console.warn('[bxBuy] failed:', err && err.message);
+          if (btn) { btn.disabled = false; btn.textContent = btn.dataset.bxLabel || 'Réserver cette formule'; }
+          alert("Une erreur est survenue lors de l'ajout au panier. Merci de réessayer.");
+        });
+      };
+
+      document.addEventListener('keydown', function(e){
+        if (e.key === 'Escape') { window.bxCloseReserve(); }
+      });
+
+      // Re-open the modal after a submit (success or validation error) so the
+      // visitor sees the confirmation / error without losing context.
+      var state = document.getElementById('bx-form-state');
+      var posted = state && state.getAttribute('data-posted') === 'true';
+      var hasErrors = state && state.getAttribute('data-errors') === '1';
+      if (posted || hasErrors || /contact_posted=true/.test(window.location.search)) {
+        syncChip();
+        modal.classList.add('is-open');
+        document.body.style.overflow = 'hidden';
+      }
+    })();
+  </script>
+</div>

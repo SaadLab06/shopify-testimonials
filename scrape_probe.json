@@ -1,0 +1,249 @@
+{
+  "reviewRequests": [
+    {
+      "method": "GET",
+      "url": "https://cdn.shopify.com/extensions/019daff9-e903-7e82-9881-494449efb8b1/judgeme-482/assets/loader.js"
+    },
+    {
+      "method": "GET",
+      "url": "https://hypershell.tech/cdn/shop/t/84/assets/media-reviews.min.css?v=112502247231547917991766993072"
+    },
+    {
+      "method": "GET",
+      "url": "https://hypershell.tech/cdn/shopifycloud/shop-js/modules/v2/chunk.MetricsProvider_BW2bhuFJ.esm.js"
+    },
+    {
+      "method": "GET",
+      "url": "https://hypershell.tech/cdn/shop/files/preview_images/4b692e49894d448d9d04495efba67d6c.thumbnail.0000000000_493x.jpg?v=1737379835"
+    },
+    {
+      "method": "GET",
+      "url": "https://hypershell.tech/cdn/shop/files/preview_images/9ccd9288c7ac4632a7c8b0f86dcedd06.thumbnail.0000000000_1200x.jpg?v=1737371100"
+    },
+    {
+      "method": "GET",
+      "url": "https://hypershell.tech/cdn/shop/t/84/assets/media-reviews.min.js?v=50021105739232386051766993054"
+    },
+    {
+      "method": "GET",
+      "url": "https://cdn.shopify.com/extensions/019daff9-e903-7e82-9881-494449efb8b1/judgeme-482/assets/widget_v3_base.css"
+    },
+    {
+      "method": "GET",
+      "url": "https://cdn.shopify.com/extensions/019daff9-e903-7e82-9881-494449efb8b1/judgeme-482/assets/widget_v3_main.css"
+    },
+    {
+      "method": "GET",
+      "url": "https://cdn.shopify.com/extensions/019daff9-e903-7e82-9881-494449efb8b1/judgeme-482/assets/widget_base.js"
+    },
+    {
+      "method": "GET",
+      "url": "https://cdn.shopify.com/extensions/019daff9-e903-7e82-9881-494449efb8b1/judgeme-482/assets/widget_common.js"
+    },
+    {
+      "method": "GET",
+      "url": "https://cdn.shopify.com/extensions/019daff9-e903-7e82-9881-494449efb8b1/judgeme-482/assets/widget_main.js"
+    },
+    {
+      "method": "GET",
+      "url": "https://cdn.shopify.com/extensions/019daff9-e903-7e82-9881-494449efb8b1/judgeme-482/assets/widget_write_review_modal.js"
+    },
+    {
+      "method": "GET",
+      "url": "https://cdn.shopify.com/extensions/019daff9-e903-7e82-9881-494449efb8b1/judgeme-482/assets/widget_media.js"
+    },
+    {
+      "method": "GET",
+      "url": "https://cdn.shopify.com/extensions/019daff9-e903-7e82-9881-494449efb8b1/judgeme-482/assets/widget_form.js"
+    },
+    {
+      "method": "GET",
+      "url": "https://cdn.shopify.com/extensions/019daff9-e903-7e82-9881-494449efb8b1/judgeme-482/assets/widget_v3_form.css"
+    },
+    {
+      "method": "GET",
+      "url": "https://cdn.shopify.com/extensions/019daff9-e903-7e82-9881-494449efb8b1/judgeme-482/assets/widget_common.js"
+    },
+    {
+      "method": "GET",
+      "url": "https://static-tracking.klaviyo.com/onsite/js/build-preview/commit-019948276f5166670cb8f0c64d12207c8fab7513/fender_analytics.bcbed15c6b02c0d81b3a.js?cb=2"
+    },
+    {
+      "method": "GET",
+      "url": "https://static-tracking.klaviyo.com/onsite/js/build-preview/commit-019948276f5166670cb8f0c64d12207c8fab7513/static.d34531a9ee28a48e4d20.js?cb=2"
+    },
+    {
+      "method": "GET",
+      "url": "https://static-tracking.klaviyo.com/onsite/js/build-preview/commit-019948276f5166670cb8f0c64d12207c8fab7513/vendors~static~in_app_forms~signup_forms~post_identification_sync~web_personalization~client_identity~reviews~telemetry~customerHubRoot~favorites~faq~.9d51596d6a05c41a21db.js?cb=2"
+    },
+    {
+      "method": "GET",
+      "url": "https://static.klaviyo.com/onsite/js/build-preview/commit-019948276f5166670cb8f0c64d12207c8fab7513/runtime.7cda69e1caa6be8dc7c4.js?cb=2"
+    },
+    {
+      "method": "GET",
+      "url": "https://static.klaviyo.com/onsite/js/build-preview/commit-019948276f5166670cb8f0c64d12207c8fab7513/sharedUtils.b3dbd88419e7ff83722b.js?cb=2"
+    },
+    {
+      "method": "GET",
+      "url": "https://static-tracking.klaviyo.com/onsite/js/build-preview/commit-019948276f5166670cb8f0c64d12207c8fab7513/post_identification_sync.7ab744259835bf66561d.js?cb=2"
+    },
+    {
+      "method": "GET",
+      "url": "https://static.klaviyo.com/onsite/js/build-preview/commit-019948276f5166670cb8f0c64d12207c8fab7513/vendors~in_app_forms~signup_forms~reviews~atlas.0201e888d834a3782e3a.js?cb=2"
+    },
+    {
+      "method": "GET",
+      "url": "https://static.klaviyo.com/onsite/js/build-preview/commit-019948276f5166670cb8f0c64d12207c8fab7513/vendors~atlas.c2026054534d0e4da081.js?cb=2"
+    },
+    {
+      "method": "GET",
+      "url": "https://static.klaviyo.com/onsite/js/build-preview/commit-019948276f5166670cb8f0c64d12207c8fab7513/atlas.52aea473a36dd7e407a7.js?cb=2"
+    },
+    {
+      "method": "GET",
+      "url": "https://static.klaviyo.com/onsite/js/build-preview/commit-019948276f5166670cb8f0c64d12207c8fab7513/event_adapter.b8cd6e2a0811110b50f7.js?cb=2"
+    },
+    {
+      "method": "GET",
+      "url": "https://static-tracking.klaviyo.com/onsite/js/build-preview/commit-019948276f5166670cb8f0c64d12207c8fab7513/vendors~in_app_forms~signup_forms~client_identity~telemetry~onsite-triggering-v2~onsite-triggering~.00140035a0ee1bdef5e1.js?cb=2"
+    },
+    {
+      "method": "GET",
+      "url": "https://static-tracking.klaviyo.com/onsite/js/build-preview/commit-019948276f5166670cb8f0c64d12207c8fab7513/telemetry.4bf6b1cc9c98eefae571.js?cb=2"
+    },
+    {
+      "method": "GET",
+      "url": "https://cdn.shopify.com/extensions/019daff9-e903-7e82-9881-494449efb8b1/judgeme-482/assets/widget_main.js"
+    },
+    {
+      "method": "GET",
+      "url": "https://cdn.shopify.com/extensions/019daff9-e903-7e82-9881-494449efb8b1/judgeme-482/assets/widget_write_review_modal.js"
+    },
+    {
+      "method": "GET",
+      "url": "https://judgeme-public-images.imgix.net/judgeme/widget-assets/translate-icon.svg"
+    },
+    {
+      "method": "GET",
+      "url": "https://cdn.shopify.com/extensions/019daff9-e903-7e82-9881-494449efb8b1/judgeme-482/assets/widget_v3_media.css"
+    },
+    {
+      "method": "GET",
+      "url": "https://cdn.shopify.com/extensions/019daff9-e903-7e82-9881-494449efb8b1/judgeme-482/assets/widget_media.js"
+    },
+    {
+      "method": "GET",
+      "url": "https://static.klaviyo.com/onsite/js/vendors~static~in_app_forms~signup_forms~post_identification_sync~web_personalization~client_identity~reviews~telemetry~customerHubRoot~favorites~faq~.9d51596d6a05c41a21db.js"
+    },
+    {
+      "method": "GET",
+      "url": "https://static.klaviyo.com/onsite/js/build-preview/commit-019948276f5166670cb8f0c64d12207c8fab7513/1700.06a487b7498957cafa3a.css"
+    },
+    {
+      "method": "GET",
+      "url": "https://static.klaviyo.com/onsite/js/build-preview/commit-019948276f5166670cb8f0c64d12207c8fab7513/kServiceStyles.519d74dd045f420f2d27.js"
+    },
+    {
+      "method": "GET",
+      "url": "https://static.klaviyo.com/onsite/js/build-preview/commit-019948276f5166670cb8f0c64d12207c8fab7513/vendors~customerHubRoot~favorites~faq.325ead0b172259a7b8c4.js"
+    },
+    {
+      "method": "GET",
+      "url": "https://static.klaviyo.com/onsite/js/build-preview/commit-019948276f5166670cb8f0c64d12207c8fab7513/vendors~customerHubRoot~favorites.39c92b0fa14add3c6dcc.js"
+    },
+    {
+      "method": "GET",
+      "url": "https://static.klaviyo.com/onsite/js/build-preview/commit-019948276f5166670cb8f0c64d12207c8fab7513/vendors~customerHubRoot.1da5a2cc19d915ed2305.js"
+    },
+    {
+      "method": "GET",
+      "url": "https://static.klaviyo.com/onsite/js/build-preview/commit-019948276f5166670cb8f0c64d12207c8fab7513/default~customerHubRoot~~favorites~faq.d848f51d8f7456228883.js"
+    },
+    {
+      "method": "GET",
+      "url": "https://static.klaviyo.com/onsite/js/build-preview/commit-019948276f5166670cb8f0c64d12207c8fab7513/default~customerHubRoot~favorites~faq.a7bae67868514610cf9c.js"
+    },
+    {
+      "method": "GET",
+      "url": "https://static.klaviyo.com/onsite/js/build-preview/commit-019948276f5166670cb8f0c64d12207c8fab7513/default~customerHubRoot~favorites.5542eea14839747e2d05.js"
+    },
+    {
+      "method": "GET",
+      "url": "https://static.klaviyo.com/onsite/js/build-preview/commit-019948276f5166670cb8f0c64d12207c8fab7513/customerHubRoot.bfe5984fad0db11dc59b.js"
+    },
+    {
+      "method": "GET",
+      "url": "https://static.klaviyo.com/onsite/js/build-preview/commit-019948276f5166670cb8f0c64d12207c8fab7513/atlas-translations0.0c483e2ac68cf64dbba3.js"
+    },
+    {
+      "method": "GET",
+      "url": "https://static.klaviyo.com/onsite/js/build-preview/commit-019948276f5166670cb8f0c64d12207c8fab7513/favorites.9c09c41239ba6ef6fdc2.js"
+    },
+    {
+      "method": "GET",
+      "url": "https://static.klaviyo.com/onsite/js/build-preview/commit-019948276f5166670cb8f0c64d12207c8fab7513/faq.0903168e43849e0ce952.js"
+    },
+    {
+      "method": "POST",
+      "url": "https://tracking.aws.judge.me/widgets/track_bulk_events?_events_count=1"
+    },
+    {
+      "method": "GET",
+      "url": "https://hypershell.tech/cdn/shopifycloud/checkout-web/assets/c1/Captcha-MarketsProDisclaimer.W-Ztt6BB.js"
+    },
+    {
+      "method": "GET",
+      "url": "https://hypershell.tech/cdn/shopifycloud/checkout-web/assets/c1/MerchandisePreviewThumbnail-StackedMerchandisePreview.zsyTRqWm.js"
+    },
+    {
+      "method": "GET",
+      "url": "https://hypershell.tech/cdn/shopifycloud/checkout-web/assets/c1/assets/StackedMerchandisePreview.D6OuIVjc.css"
+    }
+  ],
+  "reviewInfo": [
+    "shopify-block",
+    "shopify-app-block",
+    "#shopify-block-ATXJEUUY5cEMxTWpyO__judge_me_reviews_preview_badge_YB7bf7",
+    "jdgm-widget",
+    "jdgm-preview-badge",
+    "jdgm-preview-badge--with-link",
+    "jdgm--done-setup",
+    "mt-2",
+    "operating-information",
+    "shipping-info-wrap",
+    "as-shipping-info-wrap",
+    "mobile-info-wrap",
+    "d-md-none",
+    "d-none",
+    "shopify-section",
+    "media-reviews",
+    "#shopify-section-template--20513333477612__media_reviews_TE46eL",
+    "section-properties",
+    "bg-white",
+    "pt-medium",
+    "pb-0",
+    "position-relative",
+    "df-bg",
+    "media-reviews-template--20513333477612__media_reviews_TE46eL",
+    "#testimony",
+    "as-media-reviews-script",
+    "as-media-reviews-container",
+    "container",
+    "text-body",
+    "reviews-grid-container",
+    "d-grid",
+    "gap-3",
+    "justify-content-center",
+    "#reviews",
+    "#shopify-block-AS21mZGdyb3FCblNFT__judge_me_reviews_review_widget_6ghCR7",
+    "jdgm-review-widget",
+    "jdgm--done-setup-widget",
+    "#judgeme_product_reviews",
+    "jdgm-rev-widg__reviews",
+    "jdgm-row-rating",
+    "jdgm-rev__rating",
+    "jdgm-review-widget-data"
+  ],
+  "htmlSnippet": "<div id=\"shopify-block-ATXJEUUY5cEMxTWpyO__judge_me_reviews_preview_badge_YB7bf7\" class=\"shopify-block shopify-app-block\">\n<div class=\"jdgm-widget jdgm-preview-badge jdgm-preview-badge--with-link jdgm--done-setup\" data-id=\"8772353196268\" data-template=\"manual-installation\" data-widget-name=\"preview_badge\" data-impressions-tracked=\"true\" data-views-tracked=\"true\">\n  <div style=\"display:none\" class=\"jdgm-prev-badge\" data-average-rating=\"4.73\" data-number-of-reviews=\"537\" data-number-of-questions=\"0\"> <span class=\"jdgm-prev-badge__stars\" data-score=\"4.73\" tabindex=\"0\" aria-label=\"4.73 stars\" role=\"button\"> <span class=\"jdgm-star jdgm--on\"></span><span class=\"jdgm-star jdgm--on\"></span><span class=\"jdgm-star jdgm--on\"></span><span class=\"jdgm-star jdgm--on\"></span><span class=\"jdgm-star jdgm--half\"></span> </span> <span class=\"jdgm-prev-badge__text\">537 reviews</span> </div>\n</div>\n\n\n\n\n</div>"
+}

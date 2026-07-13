@@ -1,0 +1,543 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "slideshow_6ebd7U": {
+      "type": "slideshow",
+      "blocks": {
+        "image_X8fkaU": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/Image_exosquelette_7.webp",
+            "color_image_overlay": "#000000",
+            "image_overlay_opacity": 40,
+            "text_color": "#ffffff",
+            "text_alignment": "left center",
+            "slide_title": "Votre spécialiste exosquelette",
+            "subheading": "Exosquelettes pour la mobilité, le sport et le travail",
+            "button_style": "primary",
+            "button_label": "Découvrir nos exosquelettes",
+            "button_link": "shopify://collections/hypershell",
+            "button_style_2": "primary",
+            "button_label_2": "",
+            "button_link_2": ""
+          }
+        },
+        "image_ih4a6M": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/WhatsApp_Image_2026-04-14_at_9.46.03_AM.jpg",
+            "mobile_image": "shopify://shop_images/centre.jpg",
+            "color_image_overlay": "#000000",
+            "image_overlay_opacity": 40,
+            "text_color": "#ffffff",
+            "text_alignment": "left center",
+            "slide_title": "Équipez-vous",
+            "subheading": "Achat, location et conseil expert pour les particuliers et les professionnels",
+            "button_style": "primary",
+            "button_label": "Découvrir nos exosquelettes",
+            "button_link": "shopify://collections/hypershell",
+            "button_style_2": "primary",
+            "button_label_2": "",
+            "button_link_2": ""
+          }
+        }
+      },
+      "block_order": [
+        "image_X8fkaU",
+        "image_ih4a6M"
+      ],
+      "custom_css": [],
+      "name": "t:sections.slideshow.presets.name",
+      "settings": {
+        "slideshow_width": "full",
+        "slideshow_height": "medium",
+        "slideshow_mobile_height": "large",
+        "text_size": "medium",
+        "show_buttons": true,
+        "show_dots": true,
+        "autorotate": true,
+        "autorotate_speed": 7,
+        "removeBottomMargin": false
+      }
+    },
+    "featured_products_Cx7fNU": {
+      "type": "featured-products",
+      "blocks": {
+        "collection_pnUhUz": {
+          "type": "collection",
+          "settings": {
+            "heading": "Sport & Loisirs",
+            "collection_handle": "sport-loisirs",
+            "max_products_count": 40
+          }
+        },
+        "collection_idhjmT": {
+          "type": "collection",
+          "settings": {
+            "heading": "Professionnel",
+            "collection_handle": "professionnel",
+            "max_products_count": 10
+          }
+        }
+      },
+      "block_order": [
+        "collection_pnUhUz",
+        "collection_idhjmT"
+      ],
+      "settings": {
+        "title": "",
+        "subtitle": "Trouvez l'exosquelette adapté à votre usage",
+        "navigation_style": "large",
+        "show_vendor": false,
+        "grid": 4,
+        "grid_mobile": "2",
+        "enable_carousel": true,
+        "show_dots": true,
+        "show_arrows": true,
+        "enable_autoplay": true,
+        "cycle_speed": 8
+      }
+    },
+    "1646587611bfeb92a5": {
+      "type": "featured-products",
+      "blocks": {
+        "collection_mhDGW6": {
+          "type": "collection",
+          "settings": {
+            "heading": "",
+            "collection_handle": "all",
+            "max_products_count": 10
+          }
+        }
+      },
+      "block_order": [
+        "collection_mhDGW6"
+      ],
+      "custom_css": [
+        ".section_with_bg {position: relative; background: linear-gradient(rgba(0, 0, 0, 0.45), rgba(0, 0, 0, 0.45)), url(\"https://cdn.shopify.com/s/files/1/0743/8503/1331/files/XCarbon_1200x1200_2x_51d83146-c627-48d2-9241-8fd560ef4ba8.webp?v=1772795573\") center 30% / cover no-repeat;}",
+        ".index-tabs-collections-wrapper {position: relative; z-index: 2;}",
+        ".section-header h2,.section-header .h5 {color: #fff !important; text-shadow: 0 2px 8px rgba(0, 0, 0, 0.5);}",
+        ".section_with_bg .h5:before {background: #fff !important;}"
+      ],
+      "settings": {
+        "title": "Achat d'exosquelette",
+        "subtitle": "Des produits connus et reconnus",
+        "navigation_style": "normal",
+        "show_vendor": false,
+        "grid": 4,
+        "grid_mobile": "1",
+        "enable_carousel": true,
+        "show_dots": true,
+        "show_arrows": true,
+        "enable_autoplay": false,
+        "cycle_speed": 5
+      }
+    },
+    "custom_liquid_4GDUgA": {
+      "type": "custom-liquid",
+      "disabled": true,
+      "name": "t:sections.custom-liquid.presets.name",
+      "settings": {
+        "section_width": "page-width",
+        "title": "",
+        "subtitle": "",
+        "custom_liquid": "{% assign collection = collections['hypershell'] %}\n\n<style>\n.achat-section {\n  margin: 0 !important;\n  padding: 0 !important;\n  max-width: 100% !important;\n}\n.achat-hero {\n  position: relative;\n  background: url('https://cdn.shopify.com/s/files/1/0743/8503/1331/files/XCarbon_1200x1200_2x_51d83146-c627-48d2-9241-8fd560ef4ba8.webp?v=1772795573') center/cover no-repeat;\n  padding: 80px 40px 80px;\n  color: #fff;\n  min-height: 450px;\n  display: flex;\n  flex-direction: column;\n  justify-content: center;\n  width: 100vw;\n  margin-left: calc(-50vw + 50%);\n}\n.achat-hero::before {\n  content: '';\n  position: absolute;\n  inset: 0;\n  background: rgba(0,0,0,0.35);\n}\n.achat-hero * { position: relative; z-index: 1; }\n.achat-hero .tag {\n  font-size: 12px;\n  text-transform: uppercase;\n  letter-spacing: 2px;\n  margin-bottom: 16px;\n  display: flex;\n  align-items: center;\n  gap: 12px;\n}\n.achat-hero .tag::before {\n  content: '';\n  display: block;\n  width: 30px;\n  height: 1.5px;\n  background: #fff;\n}\n.achat-hero h2 {\n  font-size: clamp(32px, 5vw, 56px);\n  font-weight: 700;\n  line-height: 1.1;\n  margin-bottom: 24px;\n  max-width: 600px;\n}\n.achat-hero .hero-btn {\n  display: inline-flex;\n  width: fit-content;\n  align-items: center;\n  gap: 10px;\n  background: #307CF9;\n  color: #fff;\n  padding: 16px 32px;\n  border-radius: 50px;\n  text-decoration: none;\n  font-size: 15px;\n  font-weight: 500;\n  transition: background 0.2s;\n}\n.achat-hero .hero-btn:hover { background: #1a5fd4; }\n\n.achat-products {\n  display: grid;\n  grid-template-columns: repeat(4, 1fr);\n  gap: 16px;\n  padding: 0 40px;\n  margin-top: -40px;\n  position: relative;\n  z-index: 2;\n  width: 100vw;\n  margin-left: calc(-50vw + 50%);\n}\n.achat-card {\n  background: #fff;\n  border-radius: 12px;\n  overflow: hidden;\n  text-decoration: none;\n  color: #1a1a1a;\n  box-shadow: 0 2px 12px rgba(0,0,0,0.08);\n  transition: transform 0.2s, box-shadow 0.2s;\n}\n.achat-card:hover {\n  transform: translateY(-4px);\n  box-shadow: 0 8px 24px rgba(0,0,0,0.12);\n}\n.achat-card img {\n  width: 100%;\n  aspect-ratio: 1;\n  object-fit: contain;\n  padding: 16px;\n  background: #fafafa;\n}\n.achat-card .card-title {\n  padding: 14px 16px;\n  font-size: 14px;\n  font-weight: 600;\n  text-align: center;\n}\n\n@media (max-width: 768px) {\n  .achat-hero { padding: 60px 20px 70px; min-height: 300px; }\n  .achat-products {\n    grid-template-columns: repeat(2, 1fr);\n    gap: 12px;\n    padding: 0 16px;\n    margin-top: -30px;\n  }\n}\n</style>\n\n<div class=\"achat-section\">\n  <div class=\"achat-hero\">\n    <div class=\"tag\">Notre d'exosquelette</div>\n    <h2>Achat d'exosquelette</h2>\n    <a href=\"https://www.exoboost.fr/collections/hypershell\" class=\"hero-btn\">\n      Voir la Collection\n      <svg width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"><path d=\"M5 12h14M12 5l7 7-7 7\"/></svg>\n    </a>\n  </div>\n\n  <div class=\"achat-products\">\n    {% for product in collection.products limit: 40 %}\n      <a href=\"{{ product.url }}\" class=\"achat-card\">\n        {% if product.featured_image %}\n          <img src=\"{{ product.featured_image | image_url: width: 600 }}\" alt=\"{{ product.title }}\" loading=\"lazy\">\n        {% endif %}\n        <div class=\"card-title\">{{ product.title }}</div>\n      </a>\n    {% endfor %}\n  </div>\n</div>"
+      }
+    },
+    "164659082958ede578": {
+      "type": "collection-list",
+      "blocks": {
+        "16465908295d5b5dae-0": {
+          "type": "featured_collection",
+          "settings": {
+            "collection": "hypershell-x-pro"
+          }
+        },
+        "featured_collection_9nHdwf": {
+          "type": "featured_collection",
+          "settings": {
+            "collection": "hypershell-x-carbon"
+          }
+        },
+        "featured_collection_rQ3QAP": {
+          "type": "featured_collection",
+          "settings": {
+            "collection": "hypershell-x-go"
+          }
+        },
+        "featured_collection_BQ9TtE": {
+          "type": "featured_collection",
+          "settings": {
+            "collection": "hypershell-x-ultra"
+          }
+        }
+      },
+      "block_order": [
+        "16465908295d5b5dae-0",
+        "featured_collection_9nHdwf",
+        "featured_collection_rQ3QAP",
+        "featured_collection_BQ9TtE"
+      ],
+      "disabled": true,
+      "settings": {
+        "section_style": "carousel",
+        "image": "shopify://shop_images/XCarbon_1200x1200_2x_51d83146-c627-48d2-9241-8fd560ef4ba8.webp",
+        "title": "Achat d'exosquelette",
+        "subtitle": "Achat d'exosquelette",
+        "header_color_text": "#ffffff",
+        "button_style": "primary",
+        "button_text": "Voir la Collection",
+        "link": "https://www.exoboost.fr/collections/hyper-shell",
+        "grid": 4,
+        "grid_mobile": "2",
+        "image_style": "circle",
+        "image_style_bg_overlay": "#000000",
+        "image_style_bg_overlay_opacity": 70,
+        "show_arrows": true,
+        "enable_autoplay": false,
+        "cycle_speed": 5,
+        "content_side": "left",
+        "color_image_overlay": "#307cf9",
+        "image_overlay_opacity": 70
+      }
+    },
+    "custom_liquid_G8ydDH": {
+      "type": "custom-liquid",
+      "custom_css": [],
+      "name": "location",
+      "settings": {
+        "section_width": "page-width",
+        "title": "",
+        "subtitle": "",
+        "custom_liquid": "{% assign preview_product = all_products['hypershell-pro-x'] %}\n\n<style>\n  .rental-card-flex {\n    background: #ffffff;\n    border: 1px solid #ebebeb;\n    border-radius: 16px;\n    padding: 50px 60px;\n    display: flex;\n    align-items: center;\n    gap: 40px;\n  }\n  .rental-card-flex .rental-text { flex: 1; }\n  .rental-card-flex .rental-img {\n    flex: 0 0 520px;\n  }\n  .rental-card-flex .rental-img img {\n    width: 100%;\n    height: auto;\n    border-radius: 12px;\n  }\n  .rental-card-flex h2 {\n    font-size: 36px;\n    font-weight: 800;\n    color: #1a1a1a;\n    margin: 0 0 14px;\n    line-height: 1.2;\n  }\n  .rental-btn {\n    display: inline-flex;\n    align-items: center;\n    gap: 8px;\n    padding: 14px 28px;\n    background-color: #307CF9;\n    color: #fff;\n    text-decoration: none;\n    border-radius: 8px;\n    font-weight: 700;\n    font-size: 18px;\n    transition: background .2s;\n  }\n  .rental-btn:hover { background-color: #2563d4; }\n\n  .rental-btns {\n    display: flex;\n    flex-wrap: wrap;\n    gap: 12px;\n    margin-bottom: 16px;\n  }\n  .rental-btn--secondary {\n    background-color: transparent;\n    border: 2px solid #307CF9;\n    color: #307CF9;\n    padding: 12px 26px;\n  }\n  .rental-btn--secondary:hover {\n    background-color: #307CF9;\n    color: #fff;\n  }\n  .rental-note {\n    font-size: 14px;\n    color: #888;\n    margin: 0;\n    line-height: 1.5;\n  }\n\n  @media (max-width: 768px) {\n    .rental-card-flex {\n      flex-direction: column;\n      padding: 30px 20px;\n      text-align: center;\n      gap: 24px;\n    }\n    .rental-card-flex .rental-img {\n      flex: unset;\n      width: 100%;\n      max-width: 360px;\n      margin: 0 auto;\n      order: -1;\n    }\n    .rental-card-flex h2 {\n      font-size: 30px;\n    }\n    .rental-card-flex p {\n      max-width: 100%;\n    }\n    .rental-btn {\n      width: 100%;\n      justify-content: center;\n    }\n    .rental-btns {\n      flex-direction: column;\n    }\n    .rental-btns .rental-btn {\n      width: 100%;\n    }\n  }\n</style>\n\n<div style=\"max-width:1200px;margin:0 auto;padding:60px 20px;\">\n  <div class=\"rental-card-flex\">\n    <div class=\"rental-text\">\n      <h2>Testez avant d'acheter</h2>\n      <p style=\"font-size:18px;color:#555;line-height:1.6;margin:0 0 24px;max-width:440px;\">Essayez un exosquelette Hypershell ou professionnel.<br>Location déductible en cas d'achat*</p>\n      <div style=\"font-size:18px;color:#555;margin-bottom:24px;\">À partir de <span style=\"font-size:32px;font-weight:800;color:#307CF9;\">32 € / jour</span></div>\n      <div class=\"rental-btns\">\n        <a href=\"/pages/location-exosquelette-hypershell\" class=\"rental-btn\">Louer un exosquelette Hypershell <span style=\"font-size:18px;\">→</span></a>\n        <a href=\"/pages/location-exosquelette-professionnel\" class=\"rental-btn rental-btn--secondary\">Louer un exosquelette professionnel <span style=\"font-size:18px;\">→</span></a>\n      </div>\n      <p class=\"rental-note\">* Bénéficiez d'un bon d'achat sur le modèle testé</p>\n    </div>\n    <div class=\"rental-img\">\n      {% if preview_product.featured_image %}\n        <img src=\"{{ preview_product.featured_image | image_url: width: 900 }}\" alt=\"Location exosquelette Hypershell\" loading=\"lazy\">\n      {% else %}\n        <div style=\"width:100%;height:280px;background:#f4f4f4;display:flex;align-items:center;justify-content:center;border-radius:12px;color:#888;font-size:14px;\">Photo exosquelette location</div>\n      {% endif %}\n    </div>\n  </div>\n</div>"
+      }
+    },
+    "custom_liquid_C69URk": {
+      "type": "custom-liquid",
+      "custom_css": [
+        "@media (max-width: 768px) {.engagements-grid {grid-template-columns: 1fr !important; gap: 32px !important; }}"
+      ],
+      "name": "nos engaements",
+      "settings": {
+        "section_width": "page-width",
+        "title": "",
+        "subtitle": "",
+        "custom_liquid": "<div style=\"max-width:1200px;margin:0 auto;padding:40px 20px;text-align:center;\">\n  <!-- Header -->\n  <span style=\"display:inline-block;font-size:15px;font-weight:700;letter-spacing:0.12em;text-transform:uppercase;color:#307CF9;margin-bottom:10px;\">Nos qualités</span>\n  <h2 style=\"font-size:44px;font-weight:800;color:#1a1a1a;margin:0 0 40px;line-height:1.2;\">Pourquoi choisir ExoBoost ?</h2>\n  <!-- Cards grid -->\n  <div style=\"display:grid;grid-template-columns:repeat(3,1fr);gap:40px;\" class=\"engagements-grid\">\n    <!-- Card 1 -->\n    <div class=\"engagement-card\" style=\"display:flex;align-items:flex-start;gap:18px;text-align:left;\">\n      <div class=\"engagement-icon\" style=\"width:64px;height:64px;min-width:64px;display:flex;align-items:center;justify-content:center;flex-shrink:0;\">\n        <img src=\"https://cdn.shopify.com/s/files/1/0743/8503/1331/files/france.png?v=1774269993\" alt=\"France\" style=\"width:44px;height:auto;\">\n      </div>\n      <div style=\"flex:1;\">\n        <h3 style=\"font-size:24px;font-weight:800;color:#1a1a1a;margin:0;line-height:1.3;\">Entreprise française</h3>\n        <div style=\"width:100%;height:1px;background:#ddd;margin:14px 0;\"></div>\n        <p style=\"font-size:18px;color:#555;line-height:1.7;margin:0;\">Équipe basée en France, support réactif et accompagnement personnalisé.</p>\n      </div>\n    </div>\n    <!-- Card 2 -->\n    <div class=\"engagement-card\" style=\"display:flex;align-items:flex-start;gap:18px;text-align:left;\">\n      <div class=\"engagement-icon\" style=\"width:64px;height:64px;min-width:64px;display:flex;align-items:center;justify-content:center;flex-shrink:0;\">\n        <i class=\"fa-solid fa-handshake\" style=\"color:#307cf9;font-size:48px;line-height:1;\"></i>\n      </div>\n      <div style=\"flex:1;\">\n        <h3 style=\"font-size:24px;font-weight:800;color:#1a1a1a;margin:0;line-height:1.3;\">Accompagnement</h3>\n        <div style=\"width:100%;height:1px;background:#ddd;margin:14px 0;\"></div>\n        <p style=\"font-size:18px;color:#555;line-height:1.7;margin:0;\">Une question ? Contactez-nous et choisissez l'exosquelette adapté à vos besoins.</p>\n      </div>\n    </div>\n    <!-- Card 3 -->\n    <div class=\"engagement-card\" style=\"display:flex;align-items:flex-start;gap:18px;text-align:left;\">\n      <div class=\"engagement-icon\" style=\"width:64px;height:64px;min-width:64px;display:flex;align-items:center;justify-content:center;flex-shrink:0;\">\n        <i class=\"fa-solid fa-face-smile\" style=\"color:#307cf9;font-size:48px;line-height:1;\"></i>\n      </div>\n      <div style=\"flex:1;\">\n        <h3 style=\"font-size:24px;font-weight:800;color:#1a1a1a;margin:0;line-height:1.3;\">Satisfaction</h3>\n        <div style=\"width:100%;height:1px;background:#ddd;margin:14px 0;\"></div>\n        <p style=\"font-size:18px;color:#555;line-height:1.7;margin:0;\">Conseil d'utilisation pour votre exosquelette au quotidien.</p>\n      </div>\n    </div>\n  </div>\n</div>"
+      }
+    },
+    "custom_liquid_WwFCbz": {
+      "type": "custom-liquid",
+      "disabled": true,
+      "custom_css": [],
+      "name": "Professional",
+      "settings": {
+        "section_width": "page-width",
+        "title": "",
+        "subtitle": "",
+        "custom_liquid": "<style>\n  .pro-card {\n    background: #F0F5FF;\n    border-radius: 16px;\n    padding: 50px 60px;\n    display: flex;\n    align-items: center;\n    gap: 50px;\n  }\n  .pro-card .pro-text { flex: 1; }\n  .pro-card .pro-img {\n    flex: 0 0 380px;\n  }\n  .pro-card .pro-img img {\n    width: 100%;\n    height: auto;\n    border-radius: 12px;\n    object-fit: cover;\n  }\n  .pro-card h2 {\n    font-size: 28px;\n    font-weight: 800;\n    color: #1a1a1a;\n    margin: 0 0 14px;\n    line-height: 1.25;\n  }\n  .pro-card .pro-btns {\n    display: flex;\n    align-items: center;\n    gap: 14px;\n    flex-wrap: wrap;\n  }\n  .pro-btn-primary {\n    display: inline-block;\n    padding: 13px 28px;\n    background-color: #307CF9;\n    color: #fff;\n    text-decoration: none;\n    border-radius: 8px;\n    font-weight: 700;\n    font-size: 15px;\n    transition: background .2s;\n  }\n  .pro-btn-primary:hover { background-color: #2563d4; }\n  .pro-btn-outline {\n    display: inline-block;\n    padding: 13px 28px;\n    background: transparent;\n    color: #307CF9;\n    text-decoration: none;\n    border-radius: 8px;\n    font-weight: 600;\n    font-size: 15px;\n    border: 1.5px solid #307CF9;\n    transition: background .2s;\n  }\n  .pro-btn-outline:hover { background: #e0eaff; }\n\n  @media (max-width: 768px) {\n    .pro-card {\n      flex-direction: column;\n      padding: 30px 20px;\n      text-align: center;\n      gap: 24px;\n    }\n    .pro-card .pro-img {\n      flex: unset;\n      width: 100%;\n      max-width: 300px;\n      margin: 0 auto;\n      order: -1;\n    }\n    .pro-card h2 {\n      font-size: 24px;\n    }\n    .pro-card .pro-features {\n      align-items: center;\n    }\n    .pro-card .pro-btns {\n      flex-direction: column;\n      width: 100%;\n    }\n    .pro-btn-primary,\n    .pro-btn-outline {\n      width: 100%;\n      text-align: center;\n    }\n  }\n</style>\n\n<div style=\"max-width:1200px;margin:0 auto;padding:60px 20px;\">\n  <div class=\"pro-card\">\n    <!-- LEFT: Text -->\n    <div class=\"pro-text\">\n      <span style=\"display:inline-block;border:1.5px solid #307CF9;color:#307CF9;font-size:13px;font-weight:600;padding:5px 14px;border-radius:20px;margin-bottom:20px;\">Espace professionnel</span>\n      <h2>Vous êtes un professionnel ?</h2>\n      <p style=\"font-size:15px;color:#666;line-height:1.6;margin:0 0 28px;max-width:440px;\">ExoBoost vous accompagne dans le choix et l'intégration d'exosquelettes adaptés à vos besoins et votre métier.</p>\n      <div class=\"pro-features\" style=\"display:flex;flex-direction:column;gap:14px;margin-bottom:32px;\">\n        <div style=\"display:flex;align-items:center;gap:12px;\">\n          <div style=\"width:36px;height:36px;background:#E8F0FE;border-radius:10px;display:flex;align-items:center;justify-content:center;flex-shrink:0;font-size:16px;\">📋</div>\n          <span style=\"font-size:15px;color:#333;font-weight:500;\">Devis personnalisé sous 24h</span>\n        </div>\n        <div style=\"display:flex;align-items:center;gap:12px;\">\n          <div style=\"width:36px;height:36px;background:#E8F0FE;border-radius:10px;display:flex;align-items:center;justify-content:center;flex-shrink:0;font-size:16px;\">🤝</div>\n          <span style=\"font-size:15px;color:#333;font-weight:500;\">Accompagnement sélection & intégration</span>\n        </div>\n        <div style=\"display:flex;align-items:center;gap:12px;\">\n          <div style=\"width:36px;height:36px;background:#E8F0FE;border-radius:10px;display:flex;align-items:center;justify-content:center;flex-shrink:0;font-size:16px;\">💬</div>\n          <span style=\"font-size:15px;color:#333;font-weight:500;\">Conseil et assistance personnalisés</span>\n        </div>\n      </div>\n      <div class=\"pro-btns\">\n        <a href=\"/pages/contact\" class=\"pro-btn-primary\">Demander un devis</a>\n        <a href=\"/pages/contact\" class=\"pro-btn-outline\">Nous contacter</a>\n      </div>\n    </div>\n    <!-- RIGHT: Image -->\n    <div class=\"pro-img\">\n      <img src=\"https://cdn.shopify.com/s/files/1/0743/8503/1331/files/XUltra1_1200x1200_2x_b4288542-6a27-40c9-b825-643b4690692c.webp?v=1772794745\" alt=\"Exosquelette professionnel en situation\" loading=\"lazy\">\n    </div>\n  </div>\n</div>"
+      }
+    },
+    "section_professional_hero_E9pCp7": {
+      "type": "section-professional-hero",
+      "blocks": {
+        "feature_fe8t9E": {
+          "type": "feature",
+          "disabled": true,
+          "settings": {
+            "icon": "🦿",
+            "text": "Location : testez avant d’acheter"
+          }
+        },
+        "feature_HDDywz": {
+          "type": "feature",
+          "disabled": true,
+          "settings": {
+            "icon": "🤝",
+            "text": "Accompagnement sélection & intégration"
+          }
+        },
+        "feature_QzCimk": {
+          "type": "feature",
+          "disabled": true,
+          "settings": {
+            "icon": "💬",
+            "text": "Conseil et assistance personnalisés"
+          }
+        }
+      },
+      "block_order": [
+        "feature_fe8t9E",
+        "feature_HDDywz",
+        "feature_QzCimk"
+      ],
+      "name": "Pro Hero Banner",
+      "settings": {
+        "bg_image": "https://cdn.shopify.com/s/files/1/0743/8503/1331/files/eoxuit_1.png?v=1777027563",
+        "bg_position": "center top",
+        "overlay_opacity": 55,
+        "min_height": 550,
+        "title": "Professionnel ?",
+        "subtitle": "Nous vous accompagnons dans le choix et l'intégration d'exosquelettes adaptés à vos besoins et votre métier.",
+        "button_text": "Contactez nous",
+        "button_link": "",
+        "show_product_image": false,
+        "product_image": "",
+        "product_image_alt": "Exosquelette Hypershell",
+        "accent_color": "#307cf9",
+        "text_color": "#ffffff"
+      }
+    },
+    "164661018562c16be4": {
+      "type": "slideshow",
+      "blocks": {
+        "1646610185c5be0670-0": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/image_exosquellete_8.jpg",
+            "color_image_overlay": "#000000",
+            "image_overlay_opacity": 20,
+            "text_color": "#ffffff",
+            "text_alignment": "right center",
+            "slide_title": "Repoussez les limites dumouvement",
+            "subheading": "Des exosquelettes conçuspour améliorer votre mobilité et soutenir vos performances au quotidien",
+            "button_style": "primary",
+            "button_label": "Découvrir la Gamme",
+            "button_link": "",
+            "button_style_2": "primary",
+            "button_label_2": "",
+            "button_link_2": ""
+          }
+        }
+      },
+      "block_order": [
+        "1646610185c5be0670-0"
+      ],
+      "disabled": true,
+      "settings": {
+        "slideshow_width": "full",
+        "slideshow_height": "adapt",
+        "slideshow_mobile_height": "medium",
+        "text_size": "large",
+        "show_buttons": false,
+        "show_dots": false,
+        "autorotate": false,
+        "autorotate_speed": 5,
+        "removeBottomMargin": false
+      }
+    },
+    "slideshow_Bnnpky": {
+      "type": "slideshow",
+      "blocks": {
+        "image_JUTDtN": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/image_exosquellete_8.jpg",
+            "color_image_overlay": "#000000",
+            "image_overlay_opacity": 53,
+            "text_color": "#ffffff",
+            "text_alignment": "left bottom",
+            "slide_title": "Vous êtes un professionnel ?",
+            "subheading": "ExoBoost vous accompagne dans le choix et l'intégration d'exosquelettes adaptés à vos besoins et votre métier.",
+            "button_style": "primary",
+            "button_label": "Demander un devis",
+            "button_link": "shopify://pages/contact",
+            "button_style_2": "primary",
+            "button_label_2": "",
+            "button_link_2": ""
+          }
+        }
+      },
+      "block_order": [
+        "image_JUTDtN"
+      ],
+      "disabled": true,
+      "settings": {
+        "slideshow_width": "full",
+        "slideshow_height": "adapt",
+        "slideshow_mobile_height": "medium",
+        "text_size": "large",
+        "show_buttons": false,
+        "show_dots": false,
+        "autorotate": false,
+        "autorotate_speed": 5,
+        "removeBottomMargin": false
+      }
+    },
+    "1646610385f82b7b02": {
+      "type": "quotes",
+      "blocks": {
+        "16466103853215fcfc-0": {
+          "type": "quote",
+          "settings": {
+            "title": "Indispensable sur le chantier",
+            "quote": "<p>\"On l'a adopté sur tout le chantier. La fatigue en fin de journée n'a plus rien à voir avec avant.\"</p>",
+            "author": "Laurent D.",
+            "image": "shopify://shop_images/avi2_2.jpg"
+          }
+        },
+        "quote_qyDwmM": {
+          "type": "quote",
+          "settings": {
+            "title": "Une aide à la marche immédiate !",
+            "quote": "<p><em>\"Depuis que j’utilise l’exosquelette hypershell, je marche deux fois plus longtemps et avec beaucoup plus de confort.\"</em></p>",
+            "author": "Sebastien M.",
+            "image": "shopify://shop_images/square.jpg"
+          }
+        },
+        "16466103853215fcfc-1": {
+          "type": "quote",
+          "settings": {
+            "title": "Une sensation de légèreté unique",
+            "quote": "<p><em>\"On sent vraiment l’assistance à chaque foulée. Ça réduit l’effort et rend les longues sorties beaucoup plus accessibles.\"</em></p>",
+            "author": "Sophie B.",
+            "image": "shopify://shop_images/Img-Avis-Femme-en-exosquelette-descend-les-escaliers_1.webp"
+          }
+        }
+      },
+      "block_order": [
+        "16466103853215fcfc-0",
+        "quote_qyDwmM",
+        "16466103853215fcfc-1"
+      ],
+      "custom_css": [
+        "@media screen and (max-width: 749px) {.section_bg {display: none !important; }}"
+      ],
+      "settings": {
+        "image": "shopify://shop_images/Img_Avis_large_-_Femme_a_ege_ue_en_exosquelette_descendant_les_escaliers.webp",
+        "image_style": "right",
+        "title": "Ils nous ont fait confiance",
+        "subtitle": "TÉMOIGNAGES",
+        "title_color": "#232323",
+        "show_dots": true,
+        "show_arrows": true,
+        "enable_autoplay": false,
+        "cycle_speed": 8
+      }
+    },
+    "custom_liquid_tzWCmj": {
+      "type": "custom-liquid",
+      "disabled": true,
+      "custom_css": [],
+      "name": "faq",
+      "settings": {
+        "section_width": "page-width",
+        "title": "",
+        "subtitle": "",
+        "custom_liquid": "<style>\n  .faq-layout {\n    display: flex;\n    align-items: flex-start;\n    gap: 60px;\n  }\n  .faq-sidebar {\n    flex: 0 0 320px;\n    position: sticky;\n    top: 100px;\n  }\n  .faq-sidebar h2 {\n    font-size: 30px;\n    font-weight: 800;\n    color: #1a1a1a;\n    margin: 0 0 14px;\n    line-height: 1.2;\n  }\n  .faq-list {\n    flex: 1;\n  }\n  .faq-contact-btn {\n    display: inline-flex;\n    align-items: center;\n    gap: 8px;\n    padding: 12px 24px;\n    background-color: #307CF9;\n    color: #fff;\n    text-decoration: none;\n    border-radius: 8px;\n    font-weight: 700;\n    font-size: 14px;\n    transition: background .2s;\n  }\n  .faq-contact-btn:hover { background-color: #2563d4; }\n\n  @media (max-width: 768px) {\n    .faq-layout {\n      flex-direction: column;\n      gap: 30px;\n    }\n    .faq-sidebar {\n      flex: unset;\n      width: 100%;\n      position: static;\n      text-align: center;\n    }\n    .faq-sidebar h2 {\n      font-size: 24px;\n    }\n    .faq-list {\n      width: 100%;\n    }\n    .faq-contact-btn {\n      width: 100%;\n      justify-content: center;\n    }\n  }\n</style>\n\n<div style=\"max-width:1200px;margin:0 auto;padding:70px 20px;\">\n  <div class=\"faq-layout\">\n    <div class=\"faq-sidebar\">\n      <span style=\"display:inline-block;font-size:13px;font-weight:700;letter-spacing:0.12em;text-transform:uppercase;color:#307CF9;margin-bottom:10px;\">FAQ</span>\n      <h2>Questions fréquentes</h2>\n      <p style=\"font-size:15px;color:#666;line-height:1.6;margin:0 0 28px;\">Tout ce que vous devez savoir avant d'acheter ou de louer un exosquelette.</p>\n      <a href=\"/pages/contact\" class=\"faq-contact-btn\">Contactez-nous <span>→</span></a>\n    </div>\n    <div class=\"faq-list\" id=\"exo-faq\">\n      <div class=\"exo-faq-item\" style=\"border-bottom:1px solid #e5e5e5;\">\n        <button onclick=\"toggleFaq(this)\" style=\"width:100%;display:flex;justify-content:space-between;align-items:center;padding:20px 0;background:none;border:none;cursor:pointer;font-family:inherit;\">\n          <span style=\"font-size:15px;font-weight:600;color:#1a1a1a;text-align:left;\">Qu'est-ce qu'un exosquelette ?</span>\n          <span class=\"exo-faq-icon\" style=\"font-size:20px;color:#307CF9;transition:transform .2s;flex-shrink:0;margin-left:16px;\">+</span>\n        </button>\n        <div class=\"exo-faq-answer\" style=\"max-height:0;overflow:hidden;transition:max-height .3s ease;\">\n          <p style=\"padding:0 0 20px;margin:0;font-size:14px;color:#666;line-height:1.7;\">Un exosquelette est un dispositif mécanique portable qui se fixe sur le corps pour assister vos mouvements. Il réduit la fatigue, soulage les articulations et améliore vos performances physiques.</p>\n        </div>\n      </div>\n      <div class=\"exo-faq-item\" style=\"border-bottom:1px solid #e5e5e5;\">\n        <button onclick=\"toggleFaq(this)\" style=\"width:100%;display:flex;justify-content:space-between;align-items:center;padding:20px 0;background:none;border:none;cursor:pointer;font-family:inherit;\">\n          <span style=\"font-size:15px;font-weight:600;color:#1a1a1a;text-align:left;\">Quelle différence entre exosquelette actif et passif ?</span>\n          <span class=\"exo-faq-icon\" style=\"font-size:20px;color:#307CF9;transition:transform .2s;flex-shrink:0;margin-left:16px;\">+</span>\n        </button>\n        <div class=\"exo-faq-answer\" style=\"max-height:0;overflow:hidden;transition:max-height .3s ease;\">\n          <p style=\"padding:0 0 20px;margin:0;font-size:14px;color:#666;line-height:1.7;\">Un exosquelette actif utilise des moteurs pour fournir une assistance motorisée. Un exosquelette passif repose sur des ressorts et mécanismes élastiques pour redistribuer les efforts sans source d'énergie.</p>\n        </div>\n      </div>\n      <div class=\"exo-faq-item\" style=\"border-bottom:1px solid #e5e5e5;\">\n        <button onclick=\"toggleFaq(this)\" style=\"width:100%;display:flex;justify-content:space-between;align-items:center;padding:20px 0;background:none;border:none;cursor:pointer;font-family:inherit;\">\n          <span style=\"font-size:15px;font-weight:600;color:#1a1a1a;text-align:left;\">Combien coûte un exosquelette ?</span>\n          <span class=\"exo-faq-icon\" style=\"font-size:20px;color:#307CF9;transition:transform .2s;flex-shrink:0;margin-left:16px;\">+</span>\n        </button>\n        <div class=\"exo-faq-answer\" style=\"max-height:0;overflow:hidden;transition:max-height .3s ease;\">\n          <p style=\"padding:0 0 20px;margin:0;font-size:14px;color:#666;line-height:1.7;\">Les prix varient selon le modèle et la technologie. Nos exosquelettes sont disponibles à l'achat à partir de 399 € et en location dès 32 €/jour. Contactez-nous pour un devis personnalisé.</p>\n        </div>\n      </div>\n      <div class=\"exo-faq-item\" style=\"border-bottom:1px solid #e5e5e5;\">\n        <button onclick=\"toggleFaq(this)\" style=\"width:100%;display:flex;justify-content:space-between;align-items:center;padding:20px 0;background:none;border:none;cursor:pointer;font-family:inherit;\">\n          <span style=\"font-size:15px;font-weight:600;color:#1a1a1a;text-align:left;\">Existe-t-il des aides financières pour les entreprises ?</span>\n          <span class=\"exo-faq-icon\" style=\"font-size:20px;color:#307CF9;transition:transform .2s;flex-shrink:0;margin-left:16px;\">+</span>\n        </button>\n        <div class=\"exo-faq-answer\" style=\"max-height:0;overflow:hidden;transition:max-height .3s ease;\">\n          <p style=\"padding:0 0 20px;margin:0;font-size:14px;color:#666;line-height:1.7;\">Oui, plusieurs dispositifs existent : AGEFIPH, Carsat, TMS Action, et d'autres aides régionales. Nous vous accompagnons dans le montage de vos dossiers de financement.</p>\n        </div>\n      </div>\n      <div class=\"exo-faq-item\" style=\"border-bottom:1px solid #e5e5e5;\">\n        <button onclick=\"toggleFaq(this)\" style=\"width:100%;display:flex;justify-content:space-between;align-items:center;padding:20px 0;background:none;border:none;cursor:pointer;font-family:inherit;\">\n          <span style=\"font-size:15px;font-weight:600;color:#1a1a1a;text-align:left;\">Puis-je louer avant d'acheter ?</span>\n          <span class=\"exo-faq-icon\" style=\"font-size:20px;color:#307CF9;transition:transform .2s;flex-shrink:0;margin-left:16px;\">+</span>\n        </button>\n        <div class=\"exo-faq-answer\" style=\"max-height:0;overflow:hidden;transition:max-height .3s ease;\">\n          <p style=\"padding:0 0 20px;margin:0;font-size:14px;color:#666;line-height:1.7;\">Absolument ! Notre service de location vous permet de tester un exosquelette sur une courte durée. Le montant de la location est déductible en cas d'achat.</p>\n        </div>\n      </div>\n      <div class=\"exo-faq-item\" style=\"border-bottom:1px solid #e5e5e5;\">\n        <button onclick=\"toggleFaq(this)\" style=\"width:100%;display:flex;justify-content:space-between;align-items:center;padding:20px 0;background:none;border:none;cursor:pointer;font-family:inherit;\">\n          <span style=\"font-size:15px;font-weight:600;color:#1a1a1a;text-align:left;\">Comment choisir le bon modèle ?</span>\n          <span class=\"exo-faq-icon\" style=\"font-size:20px;color:#307CF9;transition:transform .2s;flex-shrink:0;margin-left:16px;\">+</span>\n        </button>\n        <div class=\"exo-faq-answer\" style=\"max-height:0;overflow:hidden;transition:max-height .3s ease;\">\n          <p style=\"padding:0 0 20px;margin:0;font-size:14px;color:#666;line-height:1.7;\">Cela dépend de votre activité, de vos besoins et de votre budget. Notre équipe est disponible pour vous guider vers le modèle le plus adapté à votre profil.</p>\n        </div>\n      </div>\n    </div>\n  </div>\n</div>\n\n<script>\nfunction toggleFaq(btn){var item=btn.parentElement;var answer=item.querySelector('.exo-faq-answer');var icon=btn.querySelector('.exo-faq-icon');var isOpen=answer.style.maxHeight&&answer.style.maxHeight!=='0px';document.querySelectorAll('#exo-faq .exo-faq-answer').forEach(function(a){a.style.maxHeight='0px'});document.querySelectorAll('#exo-faq .exo-faq-icon').forEach(function(i){i.textContent='+';i.style.transform='rotate(0deg)'});if(!isOpen){answer.style.maxHeight=answer.scrollHeight+'px';icon.textContent='×';icon.style.transform='rotate(0deg)';}}\n</script>"
+      }
+    },
+    "index_accordion_cayCPA": {
+      "type": "index-accordion",
+      "blocks": {
+        "block_Yp7LCN": {
+          "type": "block",
+          "settings": {
+            "question": "Qu'est-ce qu'un exosquelette ?",
+            "answer": "<p><br/>Un exosquelette est un dispositif mécanique portable qui se fixe sur le corps pour assister vos mouvements. Il réduit la fatigue, soulage les articulations et améliore vos performances physiques.<br/><br/></p>"
+          }
+        },
+        "block_EGrJh7": {
+          "type": "block",
+          "settings": {
+            "question": "Quelle différence entre exosquelette actif et passif ?",
+            "answer": "<p><br/>Un exosquelette actif utilise des moteurs pour fournir une assistance motorisée. Un exosquelette passif repose sur des ressorts et mécanismes élastiques pour redistribuer les efforts sans source d'énergie.</p>"
+          }
+        },
+        "block_RPGahX": {
+          "type": "block",
+          "settings": {
+            "question": "Combien coûte un exosquelette ?",
+            "answer": "<p><br/>Les prix varient selon le modèle et la technologie. Nos exosquelettes sont disponibles à l'achat à partir de 399 € et en location dès 32 €/jour. Contactez-nous pour un devis personnalisé.</p>"
+          }
+        },
+        "block_KKaBQB": {
+          "type": "block",
+          "settings": {
+            "question": "Un exosquelette peut-il m’aider à marcher?",
+            "answer": "<p>Oui, certains exosquelettes sont conçus pour <strong>accompagner la marche et réduire l’effort ressenti</strong> lors des déplacements. Ils apportent une assistance mécanique qui peut faciliter les mouvements, notamment sur de longues distances ou en terrain<br/>exigeant.</p>"
+          }
+        },
+        "block_XdEPx7": {
+          "type": "block",
+          "settings": {
+            "question": "Puis-je louer avant d'acheter ?",
+            "answer": "<p><br/>Absolument ! Notre service de location vous permet de tester un exosquelette sur une courte durée. Le montant de la location est déductible en cas d'achat.</p>"
+          }
+        },
+        "block_G7ynLR": {
+          "type": "block",
+          "settings": {
+            "question": "Comment choisir le bon modèle ?",
+            "answer": "<p>Cela dépend de votre activité, de vos besoins et de votre budget. Notre équipe est disponible pour vous guider vers le modèle le plus adapté à votre profil.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "block_Yp7LCN",
+        "block_EGrJh7",
+        "block_RPGahX",
+        "block_KKaBQB",
+        "block_XdEPx7",
+        "block_G7ynLR"
+      ],
+      "custom_css": [
+        ".bg_image_with_custom_content {min-height: 520px;}",
+        ".section_bg_image {object-position: center right !important;}",
+        ".section-header h2 {white-space: nowrap; line-height: 1.15;}",
+        ".homepage_accordion .question {color: #1a1a1a !important;}",
+        ".homepage_accordion .answer_content, .homepage_accordion .answer_content * {color: #4a4a4a !important;}",
+        "@media (max-width: 749px) {.bg_image_with_custom_content {min-height: 420px;} .section_bg_image {object-position: center !important;} .section-header h2 {white-space: normal; font-size: 26px;}}"
+      ],
+      "name": "t:sections.index-accordion.presets.name",
+      "settings": {
+        "image": "shopify://shop_images/WhatsApp_Image_2026-04-14_at_10.06.49_AM_ad6409b6-a540-434a-9d37-286ff623e57c.jpg",
+        "mobile_image": "shopify://shop_images/phone.jpg",
+        "content_side": "left",
+        "title": "Questions fréquentes",
+        "subtitle": "",
+        "text_color": "#1a1a1a",
+        "color_image_overlay": "#ffffff",
+        "image_overlay_opacity": 100
+      }
+    },
+    "16497629489aba03de": {
+      "type": "newsletter",
+      "settings": {
+        "section_bg_color": "#000000",
+        "section_color": "#ffffff",
+        "bg_image_opacity": 70,
+        "section_title": "Restez Informé",
+        "subtitle": "",
+        "subheading": "<p>Nouveautés, guides d'achat et conseils d'experts. Directement dans votre boîte mail.</p>",
+        "button_style": "secondary",
+        "showFormLabels": false,
+        "removeBottomMargin": true
+      }
+    }
+  },
+  "order": [
+    "slideshow_6ebd7U",
+    "featured_products_Cx7fNU",
+    "1646587611bfeb92a5",
+    "custom_liquid_4GDUgA",
+    "164659082958ede578",
+    "custom_liquid_G8ydDH",
+    "custom_liquid_C69URk",
+    "custom_liquid_WwFCbz",
+    "section_professional_hero_E9pCp7",
+    "164661018562c16be4",
+    "slideshow_Bnnpky",
+    "1646610385f82b7b02",
+    "custom_liquid_tzWCmj",
+    "index_accordion_cayCPA",
+    "16497629489aba03de"
+  ]
+}

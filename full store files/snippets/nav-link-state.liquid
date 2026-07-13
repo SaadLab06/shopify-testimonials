@@ -1,0 +1,16 @@
+{%- comment -%}
+  Returns "current", "active", or "none" for a navigation link.
+  Normalizes absolute URLs (https://host/path) to path-only before comparing
+  with request.path, so menu entries saved as full URLs still get highlighted.
+
+  Usage:
+    {%- capture link_state -%}{%- render 'nav-link-state', nav_link: link -%}{%- endcapture -%}
+{%- endcomment -%}
+{%- assign _nav_link_path = nav_link.url -%}
+{%- if nav_link.url contains '://' -%}
+  {%- assign _nav_after_scheme = nav_link.url | split: '://' | last -%}
+  {%- assign _nav_host = _nav_after_scheme | split: '/' | first -%}
+  {%- assign _nav_link_path = _nav_after_scheme | remove_first: _nav_host -%}
+{%- endif -%}
+{%- if _nav_link_path == blank -%}{%- assign _nav_link_path = '/' -%}{%- endif -%}
+{%- if nav_link.current or _nav_link_path == request.path -%}current{%- elsif nav_link.active -%}active{%- else -%}none{%- endif -%}

@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Option B — Lignes empilées</title>
+<style>
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    background: #f3f4f6;
+    color: #0F1A35;
+    -webkit-font-smoothing: antialiased;
+  }
+  .vt { padding: 96px 0; }
+  .vt__inner {
+    max-width: 1440px;
+    margin: 0 auto;
+    padding: 0 32px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 64px;
+    align-items: stretch;
+  }
+  .vt__left { display: flex; flex-direction: column; }
+  .vt__eyebrow {
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: #0F1A35;
+    margin: 0 0 20px;
+  }
+  .vt__eyebrow span { color: #1E50C8; margin-right: 6px; }
+  .vt__heading {
+    font-size: clamp(36px, 4.4vw, 56px);
+    font-weight: 800;
+    line-height: 1.05;
+    letter-spacing: -0.01em;
+    margin: 0 0 28px;
+    color: #0F1A35;
+  }
+  .vt__cta {
+    display: inline-flex;
+    flex-direction: column;
+    align-self: flex-start;
+    background: #1E50C8;
+    color: #fff;
+    text-decoration: none;
+    border-radius: 999px;
+    padding: 14px 26px;
+    margin-bottom: 36px;
+  }
+  .vt__cta-text { font-weight: 700; font-size: 15px; line-height: 1.2; }
+  .vt__cta-sub { font-weight: 400; font-size: 13px; opacity: 0.9; margin-top: 2px; }
+
+  .vt__list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+  .vt__row {
+    background: #fff;
+    border-radius: 18px;
+    box-shadow: 0 6px 22px rgba(15,26,53,0.06);
+    overflow: hidden;
+    display: grid;
+    grid-template-columns: 200px 1fr;
+    gap: 0;
+    transition: box-shadow 0.25s ease, transform 0.25s ease;
+  }
+  .vt__row:hover { box-shadow: 0 14px 34px rgba(15,26,53,0.12); transform: translateY(-2px); }
+  .vt__play {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    padding: 0;
+    border: 0;
+    background: #0F1A35;
+    cursor: pointer;
+    overflow: hidden;
+    display: block;
+  }
+  .vt__poster {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: transform 0.4s ease;
+  }
+  .vt__play:hover .vt__poster { transform: scale(1.05); }
+  .vt__play-icon {
+    position: absolute;
+    inset: 0;
+    margin: auto;
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.94);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 4px 14px rgba(0,0,0,0.28);
+  }
+  .vt__play:focus-visible { outline: 3px solid #1E50C8; outline-offset: 3px; }
+
+  .vt__row-content {
+    padding: 16px 20px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+  .vt__name { margin: 0 0 2px; font-weight: 700; font-size: 16px; color: #0F1A35; }
+  .vt__role { margin: 0 0 8px; font-size: 13px; color: #555; }
+  .vt__quote { margin: 0; font-style: italic; font-size: 13.5px; line-height: 1.5; color: #555; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+
+  .vt__hero {
+    position: relative;
+    border-radius: 24px;
+    overflow: hidden;
+    min-height: 720px;
+  }
+  .vt__hero img { width: 100%; height: 100%; object-fit: cover; display: block; position: absolute; inset: 0; }
+
+  @media (max-width: 768px) {
+    .vt { padding: 56px 0; }
+    .vt__inner { grid-template-columns: 1fr; gap: 32px; padding: 0 20px; }
+    .vt__hero { order: 2; min-height: 380px; }
+    .vt__left { order: 1; }
+    .vt__row { grid-template-columns: 140px 1fr; }
+  }
+
+  /* Modal */
+  .vt-modal {
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .vt-modal[aria-hidden="true"] { display: none; }
+  .vt-modal__backdrop { position: absolute; inset: 0; background: rgba(8,12,28,0.88); }
+  .vt-modal__panel {
+    position: relative;
+    width: min(960px, 92vw);
+    aspect-ratio: 16 / 9;
+    background: #000;
+    border-radius: 14px;
+    overflow: hidden;
+    box-shadow: 0 24px 60px rgba(0,0,0,0.5);
+  }
+  .vt-modal__close {
+    position: absolute;
+    top: -44px;
+    right: 0;
+    width: 36px;
+    height: 36px;
+    background: transparent;
+    border: 0;
+    cursor: pointer;
+    padding: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .vt-modal__media { width: 100%; height: 100%; }
+  .vt-modal__media iframe, .vt-modal__media video { width: 100%; height: 100%; border: 0; display: block; background: #000; }
+
+  .mock-label {
+    position: fixed;
+    top: 16px;
+    left: 16px;
+    background: #0F1A35;
+    color: #fff;
+    padding: 8px 14px;
+    border-radius: 999px;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    z-index: 50;
+  }
+</style>
+</head>
+<body>
+
+<div class="mock-label">OPTION B — LIGNES EMPILÉES</div>
+
+<section class="vt" data-vt-section aria-labelledby="vt-heading-b">
+  <div class="vt__inner">
+    <div class="vt__left">
+      <p class="vt__eyebrow"><span aria-hidden="true">—</span> TÉMOIGNAGES</p>
+      <h2 id="vt-heading-b" class="vt__heading">Ils nous ont fait confiance</h2>
+
+      <a class="vt__cta" href="#">
+        <span class="vt__cta-text">Découvrez le témoignage de Bernard</span>
+        <span class="vt__cta-sub">Retraité, 65 ans</span>
+      </a>
+
+      <ul class="vt__list" role="list">
+        <li class="vt__row">
+          <button type="button" class="vt__play" data-vt-play data-video-url="https://www.youtube.com/watch?v=ScMzIvxBSi4" aria-label="Lire le témoignage vidéo de Bernard">
+            <img class="vt__poster" src="https://picsum.photos/seed/bernard-stairs/600/338" alt="Bernard, retraité" loading="lazy">
+            <span class="vt__play-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="20" height="20"><path d="M8 5v14l11-7z" fill="#0F1A35"/></svg>
+            </span>
+          </button>
+          <div class="vt__row-content">
+            <p class="vt__name">Bernard</p>
+            <p class="vt__role">Retraité, 65 ans</p>
+            <p class="vt__quote">&ldquo;Cet exosquelette m'a redonné de la liberté pour mes balades quotidiennes.&rdquo;</p>
+          </div>
+        </li>
+
+        <li class="vt__row">
+          <button type="button" class="vt__play" data-vt-play data-video-url="https://www.youtube.com/watch?v=ScMzIvxBSi4" aria-label="Lire le témoignage vidéo de Marc">
+            <img class="vt__poster" src="https://picsum.photos/seed/marc-work/600/338" alt="Marc, ouvrier" loading="lazy">
+            <span class="vt__play-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="20" height="20"><path d="M8 5v14l11-7z" fill="#0F1A35"/></svg>
+            </span>
+          </button>
+          <div class="vt__row-content">
+            <p class="vt__name">Marc</p>
+            <p class="vt__role">Ouvrier, 42 ans</p>
+            <p class="vt__quote">&ldquo;Plus léger et maniable que ce que j'ai testé ailleurs. Du bon matériel pour réduire la pénibilité.&rdquo;</p>
+          </div>
+        </li>
+
+        <li class="vt__row">
+          <button type="button" class="vt__play" data-vt-play data-video-url="https://www.youtube.com/watch?v=ScMzIvxBSi4" aria-label="Lire le témoignage vidéo de Sophie">
+            <img class="vt__poster" src="https://picsum.photos/seed/sophie-walk/600/338" alt="Sophie, kinésithérapeute" loading="lazy">
+            <span class="vt__play-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="20" height="20"><path d="M8 5v14l11-7z" fill="#0F1A35"/></svg>
+            </span>
+          </button>
+          <div class="vt__row-content">
+            <p class="vt__name">Sophie</p>
+            <p class="vt__role">Kinésithérapeute, 38 ans</p>
+            <p class="vt__quote">&ldquo;Très agréable, confortable et léger. Ça soulage vraiment les douleurs aux genoux.&rdquo;</p>
+          </div>
+        </li>
+
+        <li class="vt__row">
+          <button type="button" class="vt__play" data-vt-play data-video-url="https://www.youtube.com/watch?v=ScMzIvxBSi4" aria-label="Lire le témoignage vidéo d'Eric">
+            <img class="vt__poster" src="https://picsum.photos/seed/eric-hike/600/338" alt="Eric, randonneur" loading="lazy">
+            <span class="vt__play-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="20" height="20"><path d="M8 5v14l11-7z" fill="#0F1A35"/></svg>
+            </span>
+          </button>
+          <div class="vt__row-content">
+            <p class="vt__name">Eric</p>
+            <p class="vt__role">Randonneur, 58 ans</p>
+            <p class="vt__quote">&ldquo;On sent une aide vraiment agréable, surtout dans les montées. Les jambes sont bien soutenues.&rdquo;</p>
+          </div>
+        </li>
+
+        <li class="vt__row">
+          <button type="button" class="vt__play" data-vt-play data-video-url="https://www.youtube.com/watch?v=ScMzIvxBSi4" aria-label="Lire le témoignage vidéo de Claire">
+            <img class="vt__poster" src="https://picsum.photos/seed/claire-garden/600/338" alt="Claire, jardinière" loading="lazy">
+            <span class="vt__play-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="20" height="20"><path d="M8 5v14l11-7z" fill="#0F1A35"/></svg>
+            </span>
+          </button>
+          <div class="vt__row-content">
+            <p class="vt__name">Claire</p>
+            <p class="vt__role">Jardinière, 61 ans</p>
+            <p class="vt__quote">&ldquo;Au jardin, je peux travailler plus longtemps sans douleur. Une vraie différence au quotidien.&rdquo;</p>
+          </div>
+        </li>
+      </ul>
+    </div>
+
+    <aside class="vt__hero" aria-label="Image d'illustration">
+      <img src="https://picsum.photos/seed/exo-stairs/1200/1800" alt="Utilisateur portant l'exosquelette dans des escaliers" loading="lazy">
+    </aside>
+  </div>
+
+  <div class="vt-modal" data-vt-modal role="dialog" aria-modal="true" aria-labelledby="vt-heading-b" aria-hidden="true">
+    <div class="vt-modal__backdrop" data-vt-close tabindex="-1"></div>
+    <div class="vt-modal__panel" role="document">
+      <button type="button" class="vt-modal__close" data-vt-close aria-label="Fermer la vidéo">
+        <svg viewBox="0 0 24 24" width="22" height="22"><path d="M18 6 6 18M6 6l12 12" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/></svg>
+      </button>
+      <div class="vt-modal__media" data-vt-media></div>
+    </div>
+  </div>
+</section>
+
+<script>
+(function () {
+  var section = document.querySelector('[data-vt-section]');
+  if (!section) return;
+  var modal = section.querySelector('[data-vt-modal]');
+  var media = section.querySelector('[data-vt-media]');
+  var triggers = section.querySelectorAll('[data-vt-play]');
+  var closers = section.querySelectorAll('[data-vt-close]');
+  var lastTrigger = null, keyHandler = null;
+
+  function parse(url) {
+    var m = url.match(/(?:youtube\.com\/watch\?v=|youtu\.be\/)([\w-]+)/);
+    if (m) return { type: 'yt', id: m[1] };
+    m = url.match(/vimeo\.com\/(\d+)/);
+    if (m) return { type: 'vm', id: m[1] };
+    return { type: 'file', src: url };
+  }
+  function embed(p) {
+    if (p.type === 'yt') return '<iframe src="https://www.youtube.com/embed/' + p.id + '?autoplay=1&rel=0" allow="autoplay; encrypted-media; fullscreen" allowfullscreen></iframe>';
+    if (p.type === 'vm') return '<iframe src="https://player.vimeo.com/video/' + p.id + '?autoplay=1" allow="autoplay; fullscreen" allowfullscreen></iframe>';
+    return '<video controls autoplay playsinline src="' + p.src.replace(/"/g,'&quot;') + '"></video>';
+  }
+  function open(t) {
+    lastTrigger = t;
+    media.innerHTML = embed(parse(t.getAttribute('data-video-url')));
+    modal.setAttribute('aria-hidden', 'false');
+    document.documentElement.style.overflow = 'hidden';
+    var close = modal.querySelector('.vt-modal__close'); if (close) close.focus();
+    keyHandler = function(e){ if(e.key==='Escape') closeModal(); };
+    document.addEventListener('keydown', keyHandler);
+  }
+  function closeModal() {
+    modal.setAttribute('aria-hidden', 'true');
+    media.innerHTML = '';
+    document.documentElement.style.overflow = '';
+    if (keyHandler) { document.removeEventListener('keydown', keyHandler); keyHandler = null; }
+    if (lastTrigger) { lastTrigger.focus(); lastTrigger = null; }
+  }
+  triggers.forEach(function(b){ b.addEventListener('click', function(){ open(b); }); });
+  closers.forEach(function(c){ c.addEventListener('click', function(e){ e.preventDefault(); closeModal(); }); });
+})();
+</script>
+</body>
+</html>

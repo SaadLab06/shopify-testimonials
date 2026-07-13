@@ -1,0 +1,151 @@
+{%- comment -%}
+  Image lightbox - shared snippet
+  Usage:  {% render 'image-lightbox' %}
+  API:    window.ImgLightbox.open(items, startIndex)
+            items: Array<string | { type:'video', src, poster }>
+{%- endcomment -%}
+
+<div id="img-lightbox" class="imglb" hidden aria-hidden="true" role="dialog">
+  <button type="button" class="imglb-close" aria-label="Close">&times;</button>
+  <button type="button" class="imglb-nav imglb-prev" aria-label="Previous">&#10094;</button>
+  <button type="button" class="imglb-nav imglb-next" aria-label="Next">&#10095;</button>
+  <div class="imglb-counter"><span class="imglb-cur">1</span> / <span class="imglb-total">1</span></div>
+  <div class="imglb-stage"></div>
+</div>
+
+<style>
+  .imglb { position: fixed; inset: 0; background: rgba(0,0,0,.55); -webkit-backdrop-filter: blur(2px); backdrop-filter: blur(2px); z-index: 99999; display: flex; align-items: center; justify-content: center; opacity: 0; transition: opacity .25s ease; }
+  .imglb[hidden] { display: none; }
+  .imglb.is-open { opacity: 1; }
+  body.imglb-lock { overflow: hidden; }
+  .imglb-stage { position: relative; width: 100%; height: 100%; display: flex; align-items: center; justify-content: center; touch-action: pinch-zoom; overflow: hidden; }
+  .imglb-stage img, .imglb-stage video { max-width: 95vw; max-height: 92vh; object-fit: contain; user-select: none; -webkit-user-drag: none; transition: transform .3s ease; }
+  .imglb-stage img { cursor: zoom-in; }
+  .imglb-stage img.is-zoomed { cursor: zoom-out; transform: scale(2); }
+  .imglb-close, .imglb-nav { position: absolute; background: rgba(255,255,255,.14); color: #fff; border: 0; cursor: pointer; -webkit-backdrop-filter: blur(4px); backdrop-filter: blur(4px); display: flex; align-items: center; justify-content: center; transition: background .2s ease; z-index: 2; }
+  .imglb-close:hover, .imglb-nav:hover { background: rgba(255,255,255,.28); }
+  .imglb-close { top: 18px; right: 18px; width: 44px; height: 44px; border-radius: 50%; font-size: 28px; line-height: 1; }
+  .imglb-nav { top: 50%; transform: translateY(-50%); width: 52px; height: 52px; border-radius: 50%; font-size: 22px; }
+  .imglb-prev { left: 18px; }
+  .imglb-next { right: 18px; }
+  .imglb-counter { position: absolute; top: 22px; left: 50%; transform: translateX(-50%); color: #fff; font: 500 14px/1 system-ui, -apple-system, sans-serif; background: rgba(0,0,0,.45); padding: 8px 14px; border-radius: 999px; letter-spacing: .5px; z-index: 2; }
+  @media (max-width: 749px) {
+    .imglb-close { width: 40px; height: 40px; top: 12px; right: 12px; }
+    .imglb-nav { width: 44px; height: 44px; }
+    .imglb-prev { left: 8px; }
+    .imglb-next { right: 8px; }
+    .imglb-stage img, .imglb-stage video { max-width: 100vw; max-height: 88vh; }
+  }
+</style>
+
+<script>
+(function(){
+  if (window.ImgLightbox) return;
+  var box = document.getElementById('img-lightbox');
+  if (!box) return;
+  var stage   = box.querySelector('.imglb-stage');
+  var btnClose= box.querySelector('.imglb-close');
+  var btnPrev = box.querySelector('.imglb-prev');
+  var btnNext = box.querySelector('.imglb-next');
+  var elCur   = box.querySelector('.imglb-cur');
+  var elTotal = box.querySelector('.imglb-total');
+
+  var items = [];
+  var idx = 0;
+
+  function normalize(arr){
+    return (arr || []).map(function(it){
+      if (!it) return null;
+      if (typeof it === 'string') return { type:'image', src: it };
+      if (it.type === 'video' && it.src) return { type:'video', src: it.src, poster: it.poster || '' };
+      if (it.src) return { type: it.type || 'image', src: it.src, poster: it.poster };
+      return null;
+    }).filter(Boolean);
+  }
+
+  function render(){
+    if (!items.length) return;
+    if (idx < 0) idx = items.length - 1;
+    if (idx >= items.length) idx = 0;
+    var it = items[idx];
+    stage.innerHTML = '';
+    var node;
+    if (it.type === 'video') {
+      node = document.createElement('video');
+      node.src = it.src;
+      node.controls = true;
+      node.autoplay = true;
+      node.playsInline = true;
+      node.setAttribute('playsinline', '');
+      if (it.poster) node.poster = it.poster;
+    } else {
+      node = document.createElement('img');
+      node.src = it.src;
+      node.alt = '';
+      node.addEventListener('click', function(e){
+        e.stopPropagation();
+        node.classList.toggle('is-zoomed');
+      });
+    }
+    stage.appendChild(node);
+    elCur.textContent = (idx + 1);
+    elTotal.textContent = items.length;
+    btnPrev.style.display = btnNext.style.display = items.length > 1 ? '' : 'none';
+  }
+
+  function open(arr, start){
+    items = normalize(arr);
+    if (!items.length) return;
+    idx = Math.max(0, Math.min(start | 0, items.length - 1));
+    box.hidden = false;
+    box.setAttribute('aria-hidden', 'false');
+    document.body.classList.add('imglb-lock');
+    requestAnimationFrame(function(){ box.classList.add('is-open'); });
+    render();
+  }
+
+  function close(){
+    box.classList.remove('is-open');
+    box.setAttribute('aria-hidden', 'true');
+    document.body.classList.remove('imglb-lock');
+    setTimeout(function(){
+      box.hidden = true;
+      stage.innerHTML = '';
+    }, 250);
+  }
+
+  function next(){ idx++; render(); }
+  function prev(){ idx--; render(); }
+
+  btnClose.addEventListener('click', close);
+  btnNext .addEventListener('click', function(e){ e.stopPropagation(); next(); });
+  btnPrev .addEventListener('click', function(e){ e.stopPropagation(); prev(); });
+  box.addEventListener('click', function(e){
+    if (e.target === box || e.target === stage) close();
+  });
+  document.addEventListener('keydown', function(e){
+    if (box.hidden) return;
+    if (e.key === 'Escape') close();
+    else if (e.key === 'ArrowRight') next();
+    else if (e.key === 'ArrowLeft')  prev();
+  });
+
+  // Touch swipe (one-finger only; pinch-zoom remains native)
+  var tx = 0, ty = 0, td = 0;
+  stage.addEventListener('touchstart', function(e){
+    if (e.touches.length !== 1) { td = 0; return; }
+    tx = e.touches[0].clientX; ty = e.touches[0].clientY; td = 1;
+  }, { passive: true });
+  stage.addEventListener('touchend', function(e){
+    if (td !== 1) return;
+    var t = e.changedTouches[0];
+    var dx = t.clientX - tx, dy = t.clientY - ty;
+    if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy) * 1.4) {
+      if (dx < 0) next(); else prev();
+    }
+    td = 0;
+  });
+
+  window.ImgLightbox = { open: open, close: close };
+})();
+</script>

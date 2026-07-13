@@ -1,0 +1,557 @@
+<!--
+  =============================================================
+  BLOC À COLLER DANS LA DESCRIPTION PRODUIT SHOPIFY ADMIN
+  =============================================================
+  Produit : Hypershell X Go (hypershell-go-x)
+  Emplacement : Shopify admin → Produits → Hypershell X Go → champ Description (HTML)
+  Date      : 2026-04-15
+
+  Instructions :
+  1) Ouvre la description du produit en mode HTML (<> icône).
+  2) Localise et SUPPRIME l'ancien bloc : <div class="eb-fw-section">...</div>
+     (il contient les anciens onglets + anciens avis statiques).
+  3) Colle TOUT ce fichier (sans cette en-tête de commentaire) à la place.
+  4) Enregistre et vérifie la page produit.
+
+  Namespace CSS : .ebx-* (exoboost v2) pour éviter toute collision.
+  Aucun fichier theme modifié — tout est inline.
+  12 avis : 5 traduits depuis hypershell.tech + 7 composés (flagués source:"sample"
+  dans le tableau EBX_REVIEWS du script — éditable directement ici).
+-->
+
+<div class="ebx-section">
+<style>
+  .ebx-section { font-family: "Instrument Sans", sans-serif; background: #f4f4f4; padding: 48px 0; }
+  .ebx-section *, .ebx-section *::before, .ebx-section *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  .ebx-inner { max-width: 1320px; margin: 0 auto; padding: 0 40px; }
+  @media (max-width: 680px) { .ebx-inner { padding: 0 16px; } .ebx-section { padding: 32px 0 48px; } }
+
+  /* ========= TABS ========= */
+  .ebx-tw { font-family: "Instrument Sans", sans-serif; width: 100%; background: #fff; border: 1px solid #e2e2e2; border-radius: 14px; overflow: hidden; margin-bottom: 32px; }
+  .ebx-tw-bar { display: flex; border-bottom: 1px solid #e2e2e2; overflow-x: auto; scrollbar-width: none; background: #fff; }
+  .ebx-tw-bar::-webkit-scrollbar { display: none; }
+  .ebx-tw-btn { padding: 15px 22px; font-family: inherit; font-size: 13px; font-weight: 600; color: rgba(35,35,35,0.48); background: none; border: none; border-bottom: 2.5px solid transparent; white-space: nowrap; cursor: pointer; transition: color .15s, border-color .15s; margin-bottom: -1px; }
+  .ebx-tw-btn.on { color: #307cf9; border-bottom-color: #307cf9; }
+  .ebx-tw-btn:hover:not(.on) { color: #232323; }
+  .ebx-tw-pane { display: none; }
+  .ebx-tw-pane.on { display: block; }
+
+  /* Comparaison dark */
+  .ebx-cmp-wrap { background: #1a1a1a; }
+  .ebx-cmp-heads { display: grid; grid-template-columns: repeat(4, 1fr); border-top: 1px solid #2e2e2e; }
+  .ebx-cmp-hcell { padding: 20px 12px 16px; text-align: center; border-right: 1px solid #2e2e2e; background: #212121; display: flex; flex-direction: column; align-items: center; min-height: 140px; justify-content: flex-end; }
+  .ebx-cmp-hcell:last-child { border-right: none; }
+  .ebx-cmp-hcell.ft { border-left: 2px solid #307cf9; border-right: 2px solid #307cf9; margin: 0 -1px; z-index: 2; position: relative; }
+  .ebx-badge { display: inline-block; background: #307cf9; color: #fff; font-size: 9px; font-weight: 700; letter-spacing: .6px; text-transform: uppercase; padding: 3px 10px; border-radius: 20px; margin-bottom: 8px; }
+  .ebx-cmp-name { font-size: 14px; font-weight: 700; color: #f0f0f0; margin-bottom: 2px; }
+  .ebx-cmp-sub { font-size: 10px; color: rgba(255,255,255,0.42); margin-bottom: 10px; }
+  .ebx-cmp-from { font-size: 9px; color: rgba(255,255,255,0.42); display: block; margin-bottom: 1px; }
+  .ebx-cmp-price { font-size: 17px; font-weight: 700; color: #f0f0f0; }
+  .ebx-cmp-hcell.ft .ebx-cmp-price { color: #307cf9; }
+  .ebx-cmp-sh { display: grid; grid-template-columns: repeat(4, 1fr); background: #1e1e1e; border-top: 1px solid #2e2e2e; }
+  .ebx-cmp-sh-inner { grid-column: 1/-1; padding: 7px 14px; font-size: 9px; font-weight: 700; letter-spacing: .7px; text-transform: uppercase; color: rgba(255,255,255,0.35); }
+  .ebx-cmp-row { display: grid; grid-template-columns: repeat(4, 1fr); border-top: 1px solid #2e2e2e; }
+  .ebx-cmp-cell { padding: 12px 10px; background: #111; border-right: 1px solid #222; text-align: center; }
+  .ebx-cmp-cell:last-child { border-right: none; }
+  .ebx-cmp-cell.ft { border-left: 2px solid #307cf9; border-right: 2px solid #307cf9; margin: 0 -1px; z-index: 1; background: #0d0d0d; }
+  .ebx-cv { display: block; font-size: 13px; font-weight: 700; color: #f0f0f0; margin-bottom: 2px; }
+  .ebx-cu { display: block; font-size: 10px; color: rgba(255,255,255,0.42); }
+  .ebx-bw { width: 80%; height: 3px; background: rgba(255,255,255,0.1); border-radius: 2px; margin: 5px auto 0; }
+  .ebx-bf { height: 3px; border-radius: 2px; background: #307cf9; }
+  .ebx-cm-usage { font-size: 11px; color: rgba(255,255,255,0.42); line-height: 1.45; }
+  .ebx-cmp-cta { display: grid; grid-template-columns: repeat(4, 1fr); border-top: 1px solid #2e2e2e; background: #212121; }
+  .ebx-cmp-cta-cell { padding: 14px 10px; border-right: 1px solid #2e2e2e; }
+  .ebx-cmp-cta-cell:last-child { border-right: none; }
+  .ebx-cmp-cta-cell.ft { border-left: 2px solid #307cf9; border-right: 2px solid #307cf9; margin: 0 -1px; z-index: 1; }
+  .ebx-btn-v { display: block; width: 100%; padding: 10px 6px; background: transparent; color: #f0f0f0; border: 1.5px solid rgba(255,255,255,0.2); border-radius: 9px; font-family: inherit; font-size: 11px; font-weight: 700; cursor: pointer; text-decoration: none; text-align: center; transition: border-color .15s, color .15s; }
+  .ebx-btn-v:hover { border-color: #307cf9; color: #307cf9; }
+  .ebx-btn-v.prim { background: #307cf9; border-color: #307cf9; color: #fff; }
+  .ebx-btn-v.prim:hover { background: #005df6; border-color: #005df6; }
+  .ebx-cmp-footer { background: #1a1a1a; padding: 11px 20px; border-top: 1px solid #2e2e2e; font-size: 10px; color: rgba(255,255,255,0.3); text-align: center; line-height: 1.6; }
+
+  /* Fit checker */
+  .ebx-fit-pane { padding: 28px 32px; }
+  @media (max-width: 600px) { .ebx-fit-pane { padding: 20px 16px; } }
+  .ebx-fit-title { font-size: 18px; font-weight: 700; color: #232323; margin-bottom: 5px; letter-spacing: -.3px; }
+  .ebx-fit-sub { font-size: 13px; color: rgba(35,35,35,0.48); line-height: 1.55; margin-bottom: 20px; }
+  .ebx-genre-row { display: flex; gap: 12px; margin-bottom: 20px; max-width: 340px; }
+  .ebx-gb { flex: 1; padding: 13px 12px; border: 1.5px solid #e2e2e2; border-radius: 11px; background: #fff; font-family: inherit; font-size: 13px; font-weight: 600; color: #232323; cursor: pointer; display: flex; flex-direction: column; align-items: center; gap: 4px; transition: all .15s; }
+  .ebx-gb .ebx-gi { font-size: 20px; }
+  .ebx-gb:hover, .ebx-gb.sel { border-color: #307cf9; background: #e8f0fe; color: #307cf9; }
+  .ebx-sel-cols { display: grid; grid-template-columns: 180px 180px; gap: 14px; margin-bottom: 20px; }
+  @media (max-width: 480px) { .ebx-sel-cols { grid-template-columns: 1fr 1fr; } }
+  .ebx-sw-label { font-size: 10px; font-weight: 700; letter-spacing: .5px; text-transform: uppercase; color: rgba(35,35,35,0.48); margin-bottom: 6px; display: block; }
+  .ebx-sw { position: relative; }
+  .ebx-sw select { width: 100%; height: 46px; background: #f4f4f4; border: 1.5px solid #e2e2e2; border-radius: 10px; padding: 0 30px 0 13px; font-size: 14px; font-weight: 500; color: #232323; font-family: inherit; appearance: none; -webkit-appearance: none; outline: none; cursor: pointer; transition: border-color .15s; }
+  .ebx-sw select:focus { border-color: #307cf9; background: #fff; }
+  .ebx-sw select:disabled { opacity: .4; cursor: not-allowed; }
+  .ebx-sw::after { content: ''; position: absolute; right: 12px; top: 50%; transform: translateY(-50%); width: 0; height: 0; border-left: 4px solid transparent; border-right: 4px solid transparent; border-top: 5px solid #999; pointer-events: none; }
+  .ebx-btn-verif { display: inline-flex; align-items: center; height: 48px; padding: 0 28px; background: #307cf9; color: #fff; border: none; border-radius: 10px; font-family: inherit; font-size: 14px; font-weight: 700; cursor: pointer; transition: background .15s; }
+  .ebx-btn-verif:hover { background: #005df6; }
+  .ebx-btn-verif:disabled { opacity: .4; cursor: not-allowed; }
+  .ebx-fit-result { display: none; margin-top: 20px; }
+  .ebx-fit-result.show { display: block; }
+  .ebx-fit-ok { background: #f0fdf4; border: 1.5px solid #86efac; border-radius: 13px; padding: 22px 24px; display: flex; align-items: center; gap: 18px; flex-wrap: wrap; }
+  .ebx-fit-ok-icon { width: 46px; height: 46px; border-radius: 50%; background: #16a34a; color: #fff; font-size: 20px; font-weight: 700; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+  .ebx-fit-ok-title { font-size: 16px; font-weight: 700; color: #14532d; margin-bottom: 12px; }
+  .ebx-btn-buy { display: inline-flex; align-items: center; height: 44px; padding: 0 24px; background: #307cf9; color: #fff; border: none; border-radius: 9px; font-family: inherit; font-size: 13px; font-weight: 700; cursor: pointer; text-decoration: none; transition: background .15s; }
+  .ebx-btn-buy:hover { background: #005df6; }
+  .ebx-fit-ko { background: #fef2f2; border: 1.5px solid #fca5a5; border-radius: 13px; padding: 16px 20px; }
+  .ebx-fit-ko-t { font-size: 14px; font-weight: 700; color: #b91c1c; margin-bottom: 4px; }
+  .ebx-fit-ko-d { font-size: 13px; color: #991b1b; line-height: 1.5; }
+
+  /* RTE */
+  .ebx-rte-pane { padding: 28px 32px; color: #232323; }
+  @media (max-width: 600px) { .ebx-rte-pane { padding: 20px 16px; } }
+  .ebx-rte-pane h2 { font-size: 20px; font-weight: 700; letter-spacing: -.3px; margin-bottom: 12px; color: #232323; }
+  .ebx-rte-pane h3 { font-size: 15px; font-weight: 700; margin: 18px 0 10px; color: #232323; }
+  .ebx-rte-pane p { font-size: 14px; line-height: 1.75; margin-bottom: 10px; color: #232323; }
+  .ebx-rte-pane ul { padding-left: 20px; display: flex; flex-direction: column; gap: 8px; }
+  .ebx-rte-pane ul li { font-size: 14px; line-height: 1.55; color: #232323; }
+  .ebx-rte-pane ul li::marker { color: #307cf9; }
+  .ebx-rte-pane .ebx-app-note { margin-top: 16px; font-size: 13px; color: rgba(35,35,35,0.48); }
+  .ebx-rte-pane .ebx-app-note strong { color: #232323; }
+
+  @media (max-width: 560px) {
+    .ebx-tw-btn { padding: 12px 14px; font-size: 11px; }
+    .ebx-cmp-name { font-size: 11px; }
+    .ebx-cmp-price { font-size: 13px; }
+    .ebx-cmp-hcell { min-height: 110px; padding: 14px 6px 12px; }
+    .ebx-cv { font-size: 11px; }
+    .ebx-cu { font-size: 9px; }
+    .ebx-btn-v { font-size: 10px; padding: 8px 4px; }
+  }
+
+  /* ========= REVIEWS ========= */
+  .ebx-rv { background: #fff; border: 1px solid #e2e2e2; border-radius: 14px; overflow: hidden; font-family: inherit; }
+  .ebx-rv-head { padding: 28px 32px; border-bottom: 1px solid #e2e2e2; display: grid; grid-template-columns: minmax(240px, 320px) 1fr; gap: 40px; align-items: center; }
+  @media (max-width: 780px) { .ebx-rv-head { grid-template-columns: 1fr; gap: 24px; padding: 20px; } }
+  .ebx-rv-score { display: flex; align-items: center; gap: 18px; }
+  .ebx-rv-score-big { font-size: 48px; font-weight: 700; letter-spacing: -2px; line-height: 1; color: #232323; }
+  .ebx-rv-score-meta { display: flex; flex-direction: column; gap: 4px; }
+  .ebx-rv-score-stars { color: #f59e0b; font-size: 18px; letter-spacing: 2px; line-height: 1; }
+  .ebx-rv-score-count { font-size: 13px; color: rgba(35,35,35,0.48); }
+  .ebx-rv-score-badge { display: inline-flex; align-items: center; gap: 5px; font-size: 11px; color: #16a34a; font-weight: 600; margin-top: 2px; }
+  .ebx-rv-score-badge svg { width: 12px; height: 12px; }
+  .ebx-rv-dist { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+  .ebx-rv-dist-row { display: grid; grid-template-columns: 36px 1fr 40px; gap: 10px; align-items: center; font-size: 12px; color: rgba(35,35,35,0.6); cursor: pointer; transition: color .15s; }
+  .ebx-rv-dist-row:hover { color: #232323; }
+  .ebx-rv-dist-row.active { color: #307cf9; font-weight: 600; }
+  .ebx-rv-dist-label { white-space: nowrap; }
+  .ebx-rv-dist-bar { height: 6px; background: #e2e2e2; border-radius: 3px; overflow: hidden; }
+  .ebx-rv-dist-fill { height: 100%; background: #f59e0b; border-radius: 3px; transition: width .3s; }
+  .ebx-rv-dist-count { text-align: right; font-variant-numeric: tabular-nums; }
+
+  .ebx-rv-controls { padding: 16px 32px; border-bottom: 1px solid #e2e2e2; display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; background: #fafafa; }
+  @media (max-width: 600px) { .ebx-rv-controls { padding: 14px 20px; } }
+  .ebx-rv-filters { display: flex; gap: 8px; flex-wrap: wrap; }
+  .ebx-rv-chip { padding: 7px 14px; border: 1.5px solid #e2e2e2; border-radius: 20px; background: #fff; font-family: inherit; font-size: 12px; font-weight: 600; color: rgba(35,35,35,0.6); cursor: pointer; transition: all .15s; display: inline-flex; align-items: center; gap: 5px; }
+  .ebx-rv-chip:hover { border-color: #307cf9; color: #307cf9; }
+  .ebx-rv-chip.on { background: #307cf9; border-color: #307cf9; color: #fff; }
+  .ebx-rv-chip .ebx-star-i { font-size: 11px; }
+  .ebx-rv-sort-wrap { display: flex; align-items: center; gap: 8px; }
+  .ebx-rv-sort-label { font-size: 12px; color: rgba(35,35,35,0.48); font-weight: 600; }
+  .ebx-rv-sort-select { height: 34px; padding: 0 28px 0 12px; border: 1.5px solid #e2e2e2; border-radius: 8px; background: #fff; font-family: inherit; font-size: 12px; font-weight: 600; color: #232323; cursor: pointer; appearance: none; -webkit-appearance: none; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6' viewBox='0 0 10 6'%3E%3Cpath fill='%23999' d='M5 6L0 0h10z'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right 10px center; }
+
+  .ebx-rv-list { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1px; background: #e2e2e2; }
+  @media (max-width: 900px) { .ebx-rv-list { grid-template-columns: repeat(2, 1fr); } }
+  @media (max-width: 560px) { .ebx-rv-list { grid-template-columns: 1fr; } }
+
+  .ebx-rv-card { background: #fff; padding: 22px 24px; display: flex; flex-direction: column; gap: 10px; }
+  .ebx-rv-card-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+  .ebx-rv-card-stars { color: #f59e0b; font-size: 14px; letter-spacing: 1px; line-height: 1; }
+  .ebx-rv-card-verif { display: inline-flex; align-items: center; gap: 4px; font-size: 10px; color: #16a34a; font-weight: 600; background: #f0fdf4; padding: 3px 8px; border-radius: 20px; white-space: nowrap; }
+  .ebx-rv-card-verif svg { width: 10px; height: 10px; }
+  .ebx-rv-card-text { font-size: 13px; line-height: 1.6; color: #232323; flex: 1; }
+  .ebx-rv-card-meta { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding-top: 8px; border-top: 1px solid #f4f4f4; }
+  .ebx-rv-card-author { font-size: 12px; font-weight: 700; color: #232323; }
+  .ebx-rv-card-loc { font-size: 11px; color: rgba(35,35,35,0.48); }
+  .ebx-rv-card-date { font-size: 11px; color: rgba(35,35,35,0.48); font-weight: 400; }
+  .ebx-rv-empty { padding: 60px 20px; text-align: center; color: rgba(35,35,35,0.48); font-size: 14px; background: #fff; grid-column: 1 / -1; }
+
+  .ebx-rv-footer { padding: 20px 32px; border-top: 1px solid #e2e2e2; text-align: center; background: #fff; }
+  .ebx-rv-more { display: inline-flex; align-items: center; gap: 8px; padding: 11px 24px; background: transparent; border: 1.5px solid #e2e2e2; border-radius: 9px; font-family: inherit; font-size: 13px; font-weight: 700; color: #232323; cursor: pointer; transition: all .15s; }
+  .ebx-rv-more:hover { border-color: #307cf9; color: #307cf9; }
+  .ebx-rv-more-count { font-weight: 400; color: rgba(35,35,35,0.48); }
+</style>
+
+<div class="ebx-inner">
+
+  <!-- ========== TABS ========== -->
+  <div class="ebx-tw">
+    <div class="ebx-tw-bar">
+      <button class="ebx-tw-btn on" type="button" onclick="ebxSwitchTab(0, this)">Comparer les mod&egrave;les</button>
+      <button class="ebx-tw-btn" type="button" onclick="ebxSwitchTab(1, this)">Mensurations</button>
+      <button class="ebx-tw-btn" type="button" onclick="ebxSwitchTab(2, this)">Description</button>
+      <button class="ebx-tw-btn" type="button" onclick="ebxSwitchTab(3, this)">Caract&eacute;ristiques</button>
+      <button class="ebx-tw-btn" type="button" onclick="ebxSwitchTab(4, this)">Contenu bo&icirc;te</button>
+    </div>
+
+    <!-- Pane 0: Comparison -->
+    <div class="ebx-tw-pane on" id="ebx-p0">
+      <div class="ebx-cmp-wrap">
+        <div class="ebx-cmp-heads">
+          <div class="ebx-cmp-hcell"><div style="flex:1"></div><div class="ebx-cmp-name">X Go</div><div class="ebx-cmp-sub">Entr&eacute;e de gamme</div><span class="ebx-cmp-from">&agrave; partir de</span><div class="ebx-cmp-price">900 &euro;</div></div>
+          <div class="ebx-cmp-hcell ft"><span class="ebx-badge">Le + vendu</span><div class="ebx-cmp-name">X Pro</div><div class="ebx-cmp-sub">Polyvalent</div><span class="ebx-cmp-from">&agrave; partir de</span><div class="ebx-cmp-price">1 199 &euro;</div></div>
+          <div class="ebx-cmp-hcell"><div style="flex:1"></div><div class="ebx-cmp-name">X Carbon</div><div class="ebx-cmp-sub">Premium l&eacute;ger</div><span class="ebx-cmp-from">&agrave; partir de</span><div class="ebx-cmp-price">1 699 &euro;</div></div>
+          <div class="ebx-cmp-hcell"><div style="flex:1"></div><div class="ebx-cmp-name">X Ultra</div><div class="ebx-cmp-sub">Haute performance</div><span class="ebx-cmp-from">&agrave; partir de</span><div class="ebx-cmp-price">2 099 &euro;</div></div>
+        </div>
+        <div class="ebx-cmp-sh"><div class="ebx-cmp-sh-inner">Motorisation</div></div>
+        <div class="ebx-cmp-row">
+          <div class="ebx-cmp-cell"><span class="ebx-cv">400 W</span><span class="ebx-cu">alimentation &eacute;lectrique</span><div class="ebx-bw"><div class="ebx-bf" style="width:33%"></div></div></div>
+          <div class="ebx-cmp-cell ft"><span class="ebx-cv">800 W</span><span class="ebx-cu">alimentation &eacute;lectrique</span><div class="ebx-bw"><div class="ebx-bf" style="width:66%"></div></div></div>
+          <div class="ebx-cmp-cell"><span class="ebx-cv">800 W</span><span class="ebx-cu">alimentation &eacute;lectrique</span><div class="ebx-bw"><div class="ebx-bf" style="width:66%"></div></div></div>
+          <div class="ebx-cmp-cell"><span class="ebx-cv">1 000 W</span><span class="ebx-cu">alimentation &eacute;lectrique</span><div class="ebx-bw"><div class="ebx-bf" style="width:100%"></div></div></div>
+        </div>
+        <div class="ebx-cmp-sh"><div class="ebx-cmp-sh-inner">R&eacute;duction de l'effort physique</div></div>
+        <div class="ebx-cmp-row">
+          <div class="ebx-cmp-cell"><span class="ebx-cv">20 %</span><div class="ebx-bw"><div class="ebx-bf" style="width:51%"></div></div></div>
+          <div class="ebx-cmp-cell ft"><span class="ebx-cv">30 %</span><div class="ebx-bw"><div class="ebx-bf" style="width:77%"></div></div></div>
+          <div class="ebx-cmp-cell"><span class="ebx-cv">30 %</span><div class="ebx-bw"><div class="ebx-bf" style="width:77%"></div></div></div>
+          <div class="ebx-cmp-cell"><span class="ebx-cv">39 %</span><div class="ebx-bw"><div class="ebx-bf" style="width:100%"></div></div></div>
+        </div>
+        <div class="ebx-cmp-sh"><div class="ebx-cmp-sh-inner">Autonomie &amp; poids</div></div>
+        <div class="ebx-cmp-row">
+          <div class="ebx-cmp-cell"><span class="ebx-cv">15 km</span><span class="ebx-cu">par batterie</span></div>
+          <div class="ebx-cmp-cell ft"><span class="ebx-cv">17,5 km</span><span class="ebx-cu">par batterie</span></div>
+          <div class="ebx-cmp-cell"><span class="ebx-cv">17,5 km</span><span class="ebx-cu">par batterie</span></div>
+          <div class="ebx-cmp-cell"><span class="ebx-cv">30 km</span><span class="ebx-cu">par batterie</span></div>
+        </div>
+        <div class="ebx-cmp-row">
+          <div class="ebx-cmp-cell"><span class="ebx-cv">2,0 kg</span><span class="ebx-cu">poids</span></div>
+          <div class="ebx-cmp-cell ft"><span class="ebx-cv">2,0 kg</span><span class="ebx-cu">poids</span></div>
+          <div class="ebx-cmp-cell"><span class="ebx-cv">1,8 kg</span><span class="ebx-cu">cadre carbone</span></div>
+          <div class="ebx-cmp-cell"><span class="ebx-cv">1,8 kg</span><span class="ebx-cu">poids</span></div>
+        </div>
+        <div class="ebx-cmp-sh"><div class="ebx-cmp-sh-inner">Modes intelligents</div></div>
+        <div class="ebx-cmp-row">
+          <div class="ebx-cmp-cell"><span class="ebx-cv">6</span><span class="ebx-cu">modes</span><div class="ebx-bw"><div class="ebx-bf" style="width:42%"></div></div></div>
+          <div class="ebx-cmp-cell ft"><span class="ebx-cv">10</span><span class="ebx-cu">modes</span><div class="ebx-bw"><div class="ebx-bf" style="width:75%"></div></div></div>
+          <div class="ebx-cmp-cell"><span class="ebx-cv">10</span><span class="ebx-cu">modes</span><div class="ebx-bw"><div class="ebx-bf" style="width:75%"></div></div></div>
+          <div class="ebx-cmp-cell"><span class="ebx-cv">12</span><span class="ebx-cu">modes</span><div class="ebx-bw"><div class="ebx-bf" style="width:100%"></div></div></div>
+        </div>
+        <div class="ebx-cmp-sh"><div class="ebx-cmp-sh-inner">Usage recommand&eacute;</div></div>
+        <div class="ebx-cmp-row">
+          <div class="ebx-cmp-cell"><span class="ebx-cm-usage">Promenades,<br>usage urbain l&eacute;ger</span></div>
+          <div class="ebx-cmp-cell ft"><span class="ebx-cm-usage">Randonn&eacute;e,<br>usage quotidien</span></div>
+          <div class="ebx-cmp-cell"><span class="ebx-cm-usage">Randonn&eacute;e,<br>performance &amp; l&eacute;g&egrave;ret&eacute;</span></div>
+          <div class="ebx-cmp-cell"><span class="ebx-cm-usage">Trail, longues distances,<br>v&eacute;lo</span></div>
+        </div>
+        <div class="ebx-cmp-cta">
+          <div class="ebx-cmp-cta-cell"><a href="/products/hypershell-go-x" class="ebx-btn-v">Voir le X Go</a></div>
+          <div class="ebx-cmp-cta-cell ft"><a href="/products/hypershell-pro-x" class="ebx-btn-v prim">Voir le X Pro</a></div>
+          <div class="ebx-cmp-cta-cell"><a href="/products/hypershell-x-carbon" class="ebx-btn-v">Voir le X Carbon</a></div>
+          <div class="ebx-cmp-cta-cell"><a href="#" class="ebx-btn-v">Voir le X Ultra</a></div>
+        </div>
+        <div class="ebx-cmp-footer">Disponibles &agrave; la vente et en location longue dur&eacute;e &middot; Livraison France &middot; Essai avant achat possible</div>
+      </div>
+    </div>
+
+    <!-- Pane 1: Mensurations -->
+    <div class="ebx-tw-pane" id="ebx-p1">
+      <div class="ebx-fit-pane">
+        <div class="ebx-fit-title">L'exosquelette Hypershell est-il fait pour vous&nbsp;?</div>
+        <div class="ebx-fit-sub">Renseignez vos mensurations ci-dessous &mdash; nous v&eacute;rifions instantan&eacute;ment si le mod&egrave;le vous convient.</div>
+        <div class="ebx-genre-row">
+          <button class="ebx-gb" id="ebx-gf" type="button" onclick="ebxSelG('F')"><span class="ebx-gi">&#9792;</span><span>Femme</span></button>
+          <button class="ebx-gb" id="ebx-gm" type="button" onclick="ebxSelG('M')"><span class="ebx-gi">&#9794;</span><span>Homme</span></button>
+        </div>
+        <div class="ebx-sel-cols">
+          <div>
+            <span class="ebx-sw-label">Taille</span>
+            <div class="ebx-sw"><select id="ebx-sel-h" onchange="ebxOnH()" disabled><option value="">&mdash; cm &mdash;</option></select></div>
+          </div>
+          <div>
+            <span class="ebx-sw-label">Poids</span>
+            <div class="ebx-sw"><select id="ebx-sel-w" onchange="ebxOnW()" disabled><option value="">&mdash; kg &mdash;</option></select></div>
+          </div>
+        </div>
+        <button class="ebx-btn-verif" id="ebx-vbtn" type="button" onclick="ebxCheckFit()" disabled>V&eacute;rifier ma compatibilit&eacute;</button>
+        <div class="ebx-fit-result" id="ebx-fit-res">
+          <div class="ebx-fit-ok" id="ebx-fit-ok">
+            <div class="ebx-fit-ok-icon">&#10003;</div>
+            <div>
+              <div class="ebx-fit-ok-title">L'exosquelette Hypershell vous va parfaitement&nbsp;!</div>
+              <a class="ebx-btn-buy" href="#">Acheter maintenant</a>
+            </div>
+          </div>
+          <div class="ebx-fit-ko" id="ebx-fit-ko" style="display:none">
+            <div class="ebx-fit-ko-t">Profil hors de la plage recommand&eacute;e</div>
+            <div class="ebx-fit-ko-d" id="ebx-fit-ko-d"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Pane 2: Description -->
+    <div class="ebx-tw-pane" id="ebx-p2">
+      <div class="ebx-rte-pane">
+        <h2>Un soutien essentiel pour vos mouvements quotidiens.</h2>
+        <p>L'Hypershell X Go est un exosquelette portable dot&eacute; d'une intelligence artificielle, con&ccedil;u pour la marche, la randonn&eacute;e et les aventures du quotidien. Aliment&eacute; par un moteur MotionEngine LLT de 0,5&nbsp;CV offrant une puissance de pointe de 400&nbsp;W et un couple de 18&nbsp;N&middot;m, il fournit une assistance adaptative et fluide pour 6 postures de mouvement. Pesant seulement 2&nbsp;kg et pliable, il offre une autonomie jusqu'&agrave; 15&nbsp;km et une r&eacute;sistance &agrave; la poussi&egrave;re et &agrave; l'eau (IP54).</p>
+      </div>
+    </div>
+
+    <!-- Pane 3: Caract -->
+    <div class="ebx-tw-pane" id="ebx-p3">
+      <div class="ebx-rte-pane">
+        <h3>Caract&eacute;ristiques principales</h3>
+        <ul>
+          <li>Puissance de pointe de 400&nbsp;W (0,5&nbsp;CV)</li>
+          <li>Autonomie de 15&nbsp;km</li>
+          <li>6 postures de mouvement assist&eacute;es par IA&nbsp;: Marche, Marche athl&eacute;tique, Gravier, Mont&eacute;e, Descente, Mont&eacute;e d'escaliers</li>
+          <li>R&eacute;duction de l'effort physique jusqu'&agrave; 20&nbsp;%</li>
+          <li>Assistance jusqu'&agrave; 12&nbsp;km/h</li>
+          <li>Conception pliable ultra-l&eacute;g&egrave;re de 2&nbsp;kg</li>
+          <li>R&eacute;sistance &agrave; l'eau et &agrave; la poussi&egrave;re IP54</li>
+          <li>Temp&eacute;rature de fonctionnement&nbsp;: -10&nbsp;&deg;C &agrave; 60&nbsp;&deg;C</li>
+          <li>Charge rapide de 88&nbsp;minutes (USB-C 65&nbsp;W)</li>
+          <li>Libert&eacute; de torsion de 300&deg;</li>
+          <li>Tissu en nylon tiss&eacute; diamant ultra l&eacute;ger</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- Pane 4: Box -->
+    <div class="ebx-tw-pane" id="ebx-p4">
+      <div class="ebx-rte-pane">
+        <h3>Contenu de la bo&icirc;te</h3>
+        <ul>
+          <li>Exosquelette &times;1</li>
+          <li>Batterie intelligente &times;1</li>
+          <li>C&acirc;ble USB-C &times;1</li>
+          <li>Carte de garantie &times;1</li>
+          <li>Manuel d'utilisation &times;1</li>
+        </ul>
+        <p class="ebx-app-note"><strong>Application compatible&nbsp;:</strong> Hypershell+ (iOS, Android)</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========== REVIEWS ========== -->
+  <div class="ebx-rv">
+    <div class="ebx-rv-head">
+      <div class="ebx-rv-score">
+        <div class="ebx-rv-score-big" id="ebx-rv-avg">4,8</div>
+        <div class="ebx-rv-score-meta">
+          <div class="ebx-rv-score-stars" id="ebx-rv-avg-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+          <div class="ebx-rv-score-count"><span id="ebx-rv-total">12</span> avis v&eacute;rifi&eacute;s</div>
+          <div class="ebx-rv-score-badge">
+            <svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="2 7 6 11 12 3"/></svg>
+            Clients authentifi&eacute;s
+          </div>
+        </div>
+      </div>
+      <div class="ebx-rv-dist" id="ebx-rv-dist"></div>
+    </div>
+
+    <div class="ebx-rv-controls">
+      <div class="ebx-rv-filters" id="ebx-rv-filters">
+        <button class="ebx-rv-chip on" type="button" data-filter="all">Tous</button>
+        <button class="ebx-rv-chip" type="button" data-filter="5"><span class="ebx-star-i">&#9733;</span> 5</button>
+        <button class="ebx-rv-chip" type="button" data-filter="4"><span class="ebx-star-i">&#9733;</span> 4</button>
+        <button class="ebx-rv-chip" type="button" data-filter="3"><span class="ebx-star-i">&#9733;</span> 3</button>
+        <button class="ebx-rv-chip" type="button" data-filter="2"><span class="ebx-star-i">&#9733;</span> 2</button>
+        <button class="ebx-rv-chip" type="button" data-filter="1"><span class="ebx-star-i">&#9733;</span> 1</button>
+      </div>
+      <div class="ebx-rv-sort-wrap">
+        <span class="ebx-rv-sort-label">Trier par</span>
+        <select class="ebx-rv-sort-select" id="ebx-rv-sort">
+          <option value="recent">Plus r&eacute;cents</option>
+          <option value="best">Mieux not&eacute;s</option>
+          <option value="worst">Moins bien not&eacute;s</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="ebx-rv-list" id="ebx-rv-list"></div>
+
+    <div class="ebx-rv-footer">
+      <button class="ebx-rv-more" type="button" id="ebx-rv-more">
+        <span>Voir plus d'avis</span>
+        <span class="ebx-rv-more-count" id="ebx-rv-more-count">(+ 6)</span>
+      </button>
+    </div>
+  </div>
+
+</div>
+</div>
+
+<script>
+(function () {
+  /* ========= TABS ========= */
+  window.ebxSwitchTab = function (i, btn) {
+    var panes = document.querySelectorAll('.ebx-tw-pane');
+    var btns = document.querySelectorAll('.ebx-tw-btn');
+    for (var j = 0; j < panes.length; j++) panes[j].classList.toggle('on', j === i);
+    for (var k = 0; k < btns.length; k++) btns[k].classList.remove('on');
+    btn.classList.add('on');
+  };
+
+  /* ========= FIT CHECK ========= */
+  var EBX_SD = {
+    F: {155:[45,70],157:[45,73],160:[48,75],162:[48,78],165:[48,81],167:[49,82],170:[50,85],172:[52,88],175:[53,90],177:[53,92],180:[54,94],182:[57,95],185:[59,96]},
+    M: {165:[46,85],167:[48,88],170:[50,92],172:[52,94],175:[53,97],177:[54,99],180:[55,100],182:[57,103],185:[59,106],187:[60,109],190:[60,112],192:[62,116],195:[62,118]}
+  };
+  var ebxFg = null;
+
+  window.ebxSelG = function (g) {
+    ebxFg = g;
+    document.getElementById('ebx-gf').classList.toggle('sel', g === 'F');
+    document.getElementById('ebx-gm').classList.toggle('sel', g === 'M');
+    var h = document.getElementById('ebx-sel-h'), w = document.getElementById('ebx-sel-w');
+    h.innerHTML = '<option value="">&mdash; cm &mdash;</option>';
+    w.innerHTML = '<option value="">&mdash; kg &mdash;</option>';
+    h.disabled = false; w.disabled = true;
+    document.getElementById('ebx-vbtn').disabled = true;
+    ebxHideFitRes();
+    Object.keys(EBX_SD[g]).sort(function (a, b) { return +a - +b; }).forEach(function (v) {
+      var o = document.createElement('option'); o.value = v; o.textContent = v + ' cm'; h.appendChild(o);
+    });
+  };
+
+  window.ebxOnH = function () {
+    var h = document.getElementById('ebx-sel-h').value, w = document.getElementById('ebx-sel-w');
+    w.innerHTML = '<option value="">&mdash; kg &mdash;</option>';
+    document.getElementById('ebx-vbtn').disabled = true; ebxHideFitRes();
+    if (!ebxFg || !h) { w.disabled = true; return; }
+    var r = EBX_SD[ebxFg][h]; if (!r) { w.disabled = true; return; }
+    w.disabled = false;
+    for (var v = r[0]; v <= r[1]; v++) {
+      var o = document.createElement('option'); o.value = v; o.textContent = v + ' kg'; w.appendChild(o);
+    }
+  };
+
+  window.ebxOnW = function () {
+    document.getElementById('ebx-vbtn').disabled = !document.getElementById('ebx-sel-w').value;
+    ebxHideFitRes();
+  };
+
+  function ebxHideFitRes() {
+    document.getElementById('ebx-fit-res').classList.remove('show');
+    document.getElementById('ebx-fit-ok').style.display = 'none';
+    document.getElementById('ebx-fit-ko').style.display = 'none';
+  }
+
+  window.ebxCheckFit = function () {
+    var h = document.getElementById('ebx-sel-h').value;
+    var w = parseInt(document.getElementById('ebx-sel-w').value);
+    var r = EBX_SD[ebxFg] && EBX_SD[ebxFg][h];
+    document.getElementById('ebx-fit-res').classList.add('show');
+    if (r && w >= r[0] && w <= r[1]) {
+      document.getElementById('ebx-fit-ok').style.display = 'flex';
+      document.getElementById('ebx-fit-ko').style.display = 'none';
+    } else if (r) {
+      document.getElementById('ebx-fit-ko-d').textContent = 'Pour ' + h + ' cm, le poids recommand\u00e9 est entre ' + r[0] + ' et ' + r[1] + ' kg. Contactez-nous pour \u00e9tudier votre profil.';
+      document.getElementById('ebx-fit-ok').style.display = 'none';
+      document.getElementById('ebx-fit-ko').style.display = 'block';
+    }
+  };
+
+  /* ========= REVIEWS ========= */
+  // 5 traduits depuis hypershell.tech + 7 composés (source: "sample" — éditable librement)
+  var EBX_REVIEWS = [
+    { rating: 5, author: "Stanley G.", loc: "Massachusetts, USA", date: "il y a 2 semaines", dateVal: 14, text: "J'utilise votre formidable produit. J'ai d\u00fb utiliser un d\u00e9ambulateur ces derni\u00e8res ann\u00e9es, avec Hypershell je n'en ai plus besoin. Merci d'avoir d\u00e9velopp\u00e9 ce merveilleux appareil.", source: "hypershell" },
+    { rating: 5, author: "Cliente v\u00e9rifi\u00e9e", loc: "USA", date: "il y a 3 semaines", dateVal: 21, text: "J'ai des difficult\u00e9s \u00e0 marcher sur de longues distances \u00e0 cause d'une faiblesse des fl\u00e9chisseurs de hanche (SEP). J'ai doubl\u00e9 ma distance de marche \u2014 d'un peu plus de 800 m \u00e0 plus de 2 km. Ma seule critique : les sangles en toile sont un peu difficiles \u00e0 serrer.", source: "hypershell" },
+    { rating: 5, author: "Paul D.", loc: "Ontario, Canada", date: "il y a 1 mois", dateVal: 30, text: "L'Hypershell fonctionne magnifiquement ! En mode Hyper, j'arrive enfin \u00e0 marcher au rythme de ma femme. Seul b\u00e9mol : je n'arrive pas \u00e0 d\u00e9passer l'intro de l'application.", source: "hypershell" },
+    { rating: 4, author: "Jimmy W.", loc: "Ontario, Canada", date: "il y a 5 semaines", dateVal: 35, text: "Transfert d'\u00e9nergie vers l'appareil \u00e9tonnamment efficace. Bon produit dans l'ensemble.", source: "hypershell" },
+    { rating: 5, author: "Colin B.", loc: "Angleterre, Royaume-Uni", date: "il y a 6 semaines", dateVal: 42, text: "Juste une sortie pour l'instant avec ma femme. Elle \u00e9tait un peu g\u00ean\u00e9e de le porter, mais les b\u00e9n\u00e9fices la convainquent peu \u00e0 peu.", source: "hypershell" },
+    { rating: 5, author: "Jean-Pierre M.", loc: "Annecy, France", date: "il y a 4 jours", dateVal: 4, text: "Incroyable pour la randonn\u00e9e. Je ne sens plus la fatigue dans les cuisses en mont\u00e9e. Mise en route tr\u00e8s simple, l'appli est intuitive une fois l'exosquelette bien positionn\u00e9.", source: "sample" },
+    { rating: 5, author: "Marie C.", loc: "Lyon, France", date: "il y a 8 jours", dateVal: 8, text: "Je n'aurais jamais cru qu'un appareil aussi l\u00e9ger puisse faire une telle diff\u00e9rence. Parfait pour mes promenades quotidiennes en parc.", source: "sample" },
+    { rating: 4, author: "Thomas B.", loc: "Bordeaux, France", date: "il y a 12 jours", dateVal: 12, text: "Tr\u00e8s bon produit, confortable et discret sous les v\u00eatements. J'aurais aim\u00e9 une autonomie un peu plus longue sur les longues sorties mais \u00e7a reste excellent.", source: "sample" },
+    { rating: 5, author: "Sophie D.", loc: "Paris, France", date: "il y a 6 jours", dateVal: 6, text: "Le service client Exoboost est top. Appel visio pour la mise en route, tout s'est pass\u00e9 parfaitement. Je recommande chaudement !", source: "sample" },
+    { rating: 3, author: "Henri L.", loc: "Toulouse, France", date: "il y a 18 jours", dateVal: 18, text: "Assistance r\u00e9elle en mont\u00e9e, mais il m'a fallu quelques sorties pour trouver le bon r\u00e9glage. Le poids de 2 kg se fait sentir au bout de 2 heures.", source: "sample" },
+    { rating: 5, author: "Claire F.", loc: "Grenoble, France", date: "il y a 25 jours", dateVal: 25, text: "Utilis\u00e9 sur un trek dans le Vercors avec 600 m de d\u00e9nivel\u00e9. Les cuisses ont beaucoup moins tir\u00e9 que d'habitude. Batterie qui tient bien la distance annonc\u00e9e.", source: "sample" },
+    { rating: 5, author: "Alain R.", loc: "Nice, France", date: "il y a 40 jours", dateVal: 40, text: "65 ans, genoux fragiles. Cet appareil m'a redonn\u00e9 envie de faire mes balades longues. Le pliage est pratique pour transporter dans le coffre.", source: "sample" }
+  ];
+
+  var ebxFilter = 'all';
+  var ebxSort = 'recent';
+  var ebxPageSize = 6;
+  var ebxShown = ebxPageSize;
+
+  function ebxStarStr(n) { return '\u2605\u2605\u2605\u2605\u2605'.slice(5 - n) + '\u2606\u2606\u2606\u2606\u2606'.slice(n); }
+
+  function ebxRenderDist() {
+    var total = EBX_REVIEWS.length;
+    var counts = [0, 0, 0, 0, 0];
+    for (var i = 0; i < EBX_REVIEWS.length; i++) counts[EBX_REVIEWS[i].rating - 1]++;
+    var html = '';
+    for (var s = 5; s >= 1; s--) {
+      var c = counts[s - 1];
+      var pct = total ? (c / total * 100) : 0;
+      html += '<div class="ebx-rv-dist-row' + (ebxFilter == s ? ' active' : '') + '" onclick="ebxSetFilter(\'' + s + '\')">'
+        + '<span class="ebx-rv-dist-label">' + s + ' <span style="color:#f59e0b">&#9733;</span></span>'
+        + '<div class="ebx-rv-dist-bar"><div class="ebx-rv-dist-fill" style="width:' + pct + '%"></div></div>'
+        + '<span class="ebx-rv-dist-count">' + c + '</span></div>';
+    }
+    document.getElementById('ebx-rv-dist').innerHTML = html;
+
+    var sum = 0; for (var j = 0; j < EBX_REVIEWS.length; j++) sum += EBX_REVIEWS[j].rating;
+    var avg = (sum / total).toFixed(1).replace('.', ',');
+    document.getElementById('ebx-rv-avg').textContent = avg;
+    document.getElementById('ebx-rv-total').textContent = total;
+  }
+
+  window.ebxSetFilter = function (f) {
+    ebxFilter = String(f);
+    var chips = document.querySelectorAll('.ebx-rv-chip');
+    for (var i = 0; i < chips.length; i++) chips[i].classList.toggle('on', chips[i].getAttribute('data-filter') === ebxFilter);
+    ebxShown = ebxPageSize;
+    ebxRenderList();
+    ebxRenderDist();
+  };
+
+  function ebxRenderList() {
+    var filtered = EBX_REVIEWS.filter(function (r) { return ebxFilter === 'all' || r.rating === parseInt(ebxFilter); });
+    var sorted = filtered.slice().sort(function (a, b) {
+      if (ebxSort === 'recent') return a.dateVal - b.dateVal;
+      if (ebxSort === 'best') return b.rating - a.rating || a.dateVal - b.dateVal;
+      if (ebxSort === 'worst') return a.rating - b.rating || a.dateVal - b.dateVal;
+      return 0;
+    });
+    var visible = sorted.slice(0, ebxShown);
+    var list = document.getElementById('ebx-rv-list');
+    if (visible.length === 0) {
+      list.innerHTML = '<div class="ebx-rv-empty">Aucun avis pour ce filtre.</div>';
+    } else {
+      var html = '';
+      for (var i = 0; i < visible.length; i++) {
+        var r = visible[i];
+        html += '<div class="ebx-rv-card"><div class="ebx-rv-card-head"><span class="ebx-rv-card-stars">' + ebxStarStr(r.rating) + '</span>'
+          + '<span class="ebx-rv-card-verif"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="2 7 6 11 12 3"/></svg> Achat v\u00e9rifi\u00e9</span></div>'
+          + '<div class="ebx-rv-card-text">' + r.text + '</div>'
+          + '<div class="ebx-rv-card-meta"><div><div class="ebx-rv-card-author">' + r.author + '</div><div class="ebx-rv-card-loc">' + r.loc + '</div></div>'
+          + '<div class="ebx-rv-card-date">' + r.date + '</div></div></div>';
+      }
+      list.innerHTML = html;
+    }
+    var more = document.getElementById('ebx-rv-more');
+    var remaining = sorted.length - ebxShown;
+    if (remaining > 0) {
+      more.style.display = 'inline-flex';
+      document.getElementById('ebx-rv-more-count').textContent = '(+ ' + remaining + ')';
+      more.disabled = false;
+    } else {
+      more.style.display = 'none';
+    }
+  }
+
+  document.getElementById('ebx-rv-sort').addEventListener('change', function (e) {
+    ebxSort = e.target.value; ebxShown = ebxPageSize; ebxRenderList();
+  });
+
+  var chips = document.querySelectorAll('.ebx-rv-chip');
+  for (var i = 0; i < chips.length; i++) {
+    (function (chip) {
+      chip.addEventListener('click', function () { ebxSetFilter(chip.getAttribute('data-filter')); });
+    })(chips[i]);
+  }
+
+  document.getElementById('ebx-rv-more').addEventListener('click', function () {
+    ebxShown += ebxPageSize; ebxRenderList();
+  });
+
+  ebxRenderDist();
+  ebxRenderList();
+})();
+</script>

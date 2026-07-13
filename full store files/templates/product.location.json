@@ -1,0 +1,11 @@
+{
+  "sections": {
+    "main": {
+      "type": "location-configurator",
+      "settings": {
+        "heading": "Location Exosquelette"
+      }
+    }
+  },
+  "order": ["main"]
+}

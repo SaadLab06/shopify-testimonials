@@ -1,0 +1,277 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Compare Table — Redesign Preview (Variant B, full specs)</title>
+<style>
+  body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; background: #f4f5f7; margin: 0; padding: 40px 24px; color: #232323; }
+  .preview-page { max-width: 1180px; margin: 0 auto; }
+  .preview-intro { margin: 0 0 32px; padding: 20px 24px; background: #fff; border: 1px solid #e2e2e2; border-radius: 12px; }
+  .preview-intro h1 { margin: 0 0 6px; font-size: 22px; }
+  .preview-intro p { margin: 0; color: rgba(35,35,35,0.65); font-size: 14px; line-height: 1.55; }
+  .preview-shell { background: #fff; border: 1px solid #e2e2e2; border-radius: 12px; overflow: hidden; }
+
+  /* ---- compare table styles (will replace lines 36–67 + 132–144 of product-tabs-reviews.liquid) ---- */
+  .ebx-cmp-wrap { background: #fff; }
+  .ebx-cmp-heads,
+  .ebx-cmp-row,
+  .ebx-cmp-cta { display: grid; grid-template-columns: 1.4fr repeat(4, 1fr); }
+  .ebx-cmp-heads { border-top: 1px solid #e2e2e2; }
+
+  /* Leftmost label cell (header row) */
+  .ebx-cmp-lcell { padding: 28px 18px 22px; background: #fff; border-right: 1px solid #e2e2e2; display: flex; align-items: flex-end; font-size: 13px; font-weight: 700; letter-spacing: .7px; text-transform: uppercase; color: rgba(35,35,35,0.55); }
+
+  /* Model header cell */
+  .ebx-cmp-hcell { padding: 28px 14px 22px; text-align: center; border-right: 1px solid #e2e2e2; background: #fff; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; min-height: 180px; position: relative; }
+  .ebx-cmp-hcell:last-child { border-right: none; }
+  .ebx-cmp-hcell.ft { background: #e8f0fe; border-left: 2px solid #307cf9; border-right: 2px solid #307cf9; margin: 0 -1px; z-index: 2; }
+  .ebx-badge { display: inline-block; background: #307cf9; color: #fff; font-size: 12px; font-weight: 700; letter-spacing: .6px; text-transform: uppercase; padding: 5px 14px; border-radius: 20px; margin-bottom: 10px; }
+  .ebx-cmp-name { font-size: 21px; font-weight: 700; color: #232323; margin-bottom: 4px; }
+  .ebx-cmp-sub { font-size: 15px; color: rgba(35,35,35,0.6); margin-bottom: 12px; }
+  .ebx-cmp-from { font-size: 14px; color: rgba(35,35,35,0.6); display: block; margin-bottom: 2px; }
+  .ebx-cmp-price { font-size: 26px; font-weight: 700; color: #232323; }
+  .ebx-cmp-hcell.ft .ebx-cmp-price { color: #307cf9; }
+
+  /* Data row */
+  .ebx-cmp-row { border-top: 1px solid #e2e2e2; }
+  .ebx-cmp-wrap .ebx-cmp-row:nth-of-type(even) .ebx-cmp-cell,
+  .ebx-cmp-wrap .ebx-cmp-row:nth-of-type(even) .ebx-cmp-lcell-row { background: #f0f0f0; }
+  .ebx-cmp-lcell-row { padding: 16px 18px; background: #fff; border-right: 1px solid #e2e2e2; display: flex; flex-direction: column; justify-content: center; }
+  .ebx-cmp-lcell-row .ebx-cmp-label { font-size: 15px; font-weight: 600; color: #232323; }
+  .ebx-cmp-cell { padding: 16px 12px; background: #fff; border-right: 1px solid #e2e2e2; text-align: center; display: flex; flex-direction: column; justify-content: center; align-items: center; }
+  .ebx-cmp-cell:last-child { border-right: none; }
+  .ebx-cmp-cell.ft { border-left: 2px solid #307cf9; border-right: 2px solid #307cf9; margin: 0 -1px; background: #f5f9ff; }
+  .ebx-cv { display: block; font-size: 18px; font-weight: 700; color: #232323; }
+  .ebx-cu { display: block; font-size: 14px; color: rgba(35,35,35,0.6); margin-top: 2px; }
+  .ebx-cm-usage { font-size: 15px; color: rgba(35,35,35,0.75); line-height: 1.45; }
+
+  /* CTA row */
+  .ebx-cmp-cta { border-top: 1px solid #e2e2e2; background: #fff; }
+  .ebx-cmp-cta-spacer { background: #fff; border-right: 1px solid #e2e2e2; padding: 18px 12px; }
+  .ebx-cmp-cta-cell { padding: 18px 12px; border-right: 1px solid #e2e2e2; }
+  .ebx-cmp-cta-cell:last-child { border-right: none; }
+  .ebx-cmp-cta-cell.ft { border-left: 2px solid #307cf9; border-right: 2px solid #307cf9; margin: 0 -1px; background: #e8f0fe; }
+  .ebx-btn-v { display: block; width: 100%; padding: 14px 8px; background: #fff; color: #232323; border: 1.5px solid #e2e2e2; border-radius: 10px; font-family: inherit; font-size: 16px; font-weight: 700; cursor: pointer; text-decoration: none; text-align: center; transition: border-color .15s, color .15s, background .15s; box-sizing: border-box; }
+  .ebx-btn-v:hover { border-color: #307cf9; color: #307cf9; }
+  .ebx-btn-v.prim { background: #307cf9; border-color: #307cf9; color: #fff; }
+  .ebx-btn-v.prim:hover { background: #005df6; border-color: #005df6; color: #fff; }
+
+  .ebx-cmp-spacer { background: #fff; height: 32px; border-top: 1px solid #e2e2e2; }
+
+  @media (max-width: 760px) {
+    .ebx-cmp-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+    .ebx-cmp-heads, .ebx-cmp-row, .ebx-cmp-cta { min-width: 820px; }
+    .ebx-cmp-name { font-size: 17px; }
+    .ebx-cmp-sub { font-size: 13px; }
+    .ebx-cmp-from { font-size: 12px; }
+    .ebx-cmp-price { font-size: 20px; }
+    .ebx-cmp-hcell { min-height: 150px; padding: 20px 10px 16px; }
+    .ebx-cv { font-size: 16px; }
+    .ebx-cu { font-size: 12px; }
+    .ebx-cm-usage { font-size: 14px; }
+    .ebx-btn-v { font-size: 14px; padding: 12px 6px; }
+    .ebx-cmp-lcell-row .ebx-cmp-label { font-size: 13px; }
+    .ebx-cmp-lcell { font-size: 12px; }
+  }
+</style>
+</head>
+<body>
+<div class="preview-page">
+
+  <div class="preview-intro">
+    <h1>Compare Table — Variant B (full specs)</h1>
+    <p>Flat list layout (the version you picked), now with the complete 15-row spec sheet from the reference + <strong>Usage recommandé</strong> kept at the end. Same brand tokens: blue #307cf9, dark #232323, grey #e2e2e2, inherited font and size scale.</p>
+  </div>
+
+  <div class="preview-shell">
+    <div class="ebx-cmp-wrap">
+
+      <!-- HEADER ROW -->
+      <div class="ebx-cmp-heads">
+        <div class="ebx-cmp-lcell">Caractéristique</div>
+        <div class="ebx-cmp-hcell ft">
+          <span class="ebx-badge">Vous consultez</span>
+          <div class="ebx-cmp-name">X Go</div>
+          <span class="ebx-cmp-from">à partir de</span>
+          <div class="ebx-cmp-price">900 €</div>
+        </div>
+        <div class="ebx-cmp-hcell">
+          <span class="ebx-badge" style="background:#232323">Le + vendu</span>
+          <div class="ebx-cmp-name">X Pro</div>
+          <span class="ebx-cmp-from">à partir de</span>
+          <div class="ebx-cmp-price">1 199 €</div>
+        </div>
+        <div class="ebx-cmp-hcell">
+          <div style="flex:1"></div>
+          <div class="ebx-cmp-name">X Carbon</div>
+          <span class="ebx-cmp-from">à partir de</span>
+          <div class="ebx-cmp-price">1 699 €</div>
+        </div>
+        <div class="ebx-cmp-hcell">
+          <div style="flex:1"></div>
+          <div class="ebx-cmp-name">X Ultra</div>
+          <span class="ebx-cmp-from">à partir de</span>
+          <div class="ebx-cmp-price">2 099 €</div>
+        </div>
+      </div>
+
+      <!-- 1. Assistance maximale -->
+      <div class="ebx-cmp-row">
+        <div class="ebx-cmp-lcell-row"><span class="ebx-cmp-label">Assistance maximale</span></div>
+        <div class="ebx-cmp-cell ft"><span class="ebx-cv">+10 kg</span></div>
+        <div class="ebx-cmp-cell"><span class="ebx-cv">+20 kg</span></div>
+        <div class="ebx-cmp-cell"><span class="ebx-cv">+20 kg</span></div>
+        <div class="ebx-cmp-cell"><span class="ebx-cv">+30 kg</span></div>
+      </div>
+
+      <!-- 2. Réduction effort physique -->
+      <div class="ebx-cmp-row">
+        <div class="ebx-cmp-lcell-row"><span class="ebx-cmp-label">Réduction effort physique</span></div>
+        <div class="ebx-cmp-cell ft"><span class="ebx-cv">20 %</span></div>
+        <div class="ebx-cmp-cell"><span class="ebx-cv">30 %</span></div>
+        <div class="ebx-cmp-cell"><span class="ebx-cv">30 %</span></div>
+        <div class="ebx-cmp-cell"><span class="ebx-cv">39 %</span></div>
+      </div>
+
+      <!-- 3. Puissance moteur (pic) -->
+      <div class="ebx-cmp-row">
+        <div class="ebx-cmp-lcell-row"><span class="ebx-cmp-label">Puissance moteur (pic)</span></div>
+        <div class="ebx-cmp-cell ft"><span class="ebx-cv">400 W</span></div>
+        <div class="ebx-cmp-cell"><span class="ebx-cv">800 W</span></div>
+        <div class="ebx-cmp-cell"><span class="ebx-cv">800 W</span></div>
+        <div class="ebx-cmp-cell"><span class="ebx-cv">1 000 W</span></div>
+      </div>
+
+      <!-- 4. Vitesse max assistée -->
+      <div class="ebx-cmp-row">
+        <div class="ebx-cmp-lcell-row"><span class="ebx-cmp-label">Vitesse max assistée</span></div>
+        <div class="ebx-cmp-cell ft"><span class="ebx-cv">12 km/h</span></div>
+        <div class="ebx-cmp-cell"><span class="ebx-cv">20 km/h</span></div>
+        <div class="ebx-cmp-cell"><span class="ebx-cv">20 km/h</span></div>
+        <div class="ebx-cmp-cell"><span class="ebx-cv">25 km/h</span></div>
+      </div>
+
+      <!-- 5. Poids de l'appareil -->
+      <div class="ebx-cmp-row">
+        <div class="ebx-cmp-lcell-row"><span class="ebx-cmp-label">Poids de l'appareil</span></div>
+        <div class="ebx-cmp-cell ft"><span class="ebx-cv">2,0 kg</span></div>
+        <div class="ebx-cmp-cell"><span class="ebx-cv">2,0 kg</span></div>
+        <div class="ebx-cmp-cell"><span class="ebx-cv">1,8 kg</span></div>
+        <div class="ebx-cmp-cell"><span class="ebx-cv">1,8 kg</span></div>
+      </div>
+
+      <!-- 6. Autonomie (km / batterie) -->
+      <div class="ebx-cmp-row">
+        <div class="ebx-cmp-lcell-row"><span class="ebx-cmp-label">Autonomie (km / batterie)</span></div>
+        <div class="ebx-cmp-cell ft"><span class="ebx-cv">15 km</span></div>
+        <div class="ebx-cmp-cell"><span class="ebx-cv">17,5 km</span></div>
+        <div class="ebx-cmp-cell"><span class="ebx-cv">17,5 km</span></div>
+        <div class="ebx-cmp-cell"><span class="ebx-cv">30 km</span></div>
+      </div>
+
+      <!-- 7. Autonomie (usage type) -->
+      <div class="ebx-cmp-row">
+        <div class="ebx-cmp-lcell-row"><span class="ebx-cmp-label">Autonomie (usage type)</span></div>
+        <div class="ebx-cmp-cell ft"><span class="ebx-cv">5 à 7 h</span></div>
+        <div class="ebx-cmp-cell"><span class="ebx-cv">6 à 8 h</span></div>
+        <div class="ebx-cmp-cell"><span class="ebx-cv">7 à 9 h</span></div>
+        <div class="ebx-cmp-cell"><span class="ebx-cv">10 à 12 h</span></div>
+      </div>
+
+      <!-- 8. Postures IA -->
+      <div class="ebx-cmp-row">
+        <div class="ebx-cmp-lcell-row"><span class="ebx-cmp-label">Postures IA</span></div>
+        <div class="ebx-cmp-cell ft"><span class="ebx-cv">6</span></div>
+        <div class="ebx-cmp-cell"><span class="ebx-cv">10</span></div>
+        <div class="ebx-cmp-cell"><span class="ebx-cv">10</span></div>
+        <div class="ebx-cmp-cell"><span class="ebx-cv">12</span></div>
+      </div>
+
+      <!-- 9. Mode trail / course -->
+      <div class="ebx-cmp-row">
+        <div class="ebx-cmp-lcell-row"><span class="ebx-cmp-label">Mode trail / course</span></div>
+        <div class="ebx-cmp-cell ft"></div>
+        <div class="ebx-cmp-cell"><span class="ebx-cv">Oui</span></div>
+        <div class="ebx-cmp-cell"><span class="ebx-cv">Oui</span></div>
+        <div class="ebx-cmp-cell"><span class="ebx-cv">Oui</span></div>
+      </div>
+
+      <!-- 10. Cadre fibre de carbone -->
+      <div class="ebx-cmp-row">
+        <div class="ebx-cmp-lcell-row"><span class="ebx-cmp-label">Cadre fibre de carbone</span></div>
+        <div class="ebx-cmp-cell ft"></div>
+        <div class="ebx-cmp-cell"></div>
+        <div class="ebx-cmp-cell"><span class="ebx-cv">Oui</span></div>
+        <div class="ebx-cmp-cell"><span class="ebx-cv">Oui</span></div>
+      </div>
+
+      <!-- 11. Motorisation double -->
+      <div class="ebx-cmp-row">
+        <div class="ebx-cmp-lcell-row"><span class="ebx-cmp-label">Motorisation double</span></div>
+        <div class="ebx-cmp-cell ft"></div>
+        <div class="ebx-cmp-cell"></div>
+        <div class="ebx-cmp-cell"></div>
+        <div class="ebx-cmp-cell"><span class="ebx-cv">Oui</span></div>
+      </div>
+
+      <!-- 12. Indice de protection -->
+      <div class="ebx-cmp-row">
+        <div class="ebx-cmp-lcell-row"><span class="ebx-cmp-label">Indice de protection</span></div>
+        <div class="ebx-cmp-cell ft"><span class="ebx-cv">IP54</span></div>
+        <div class="ebx-cmp-cell"><span class="ebx-cv">IP54</span></div>
+        <div class="ebx-cmp-cell"><span class="ebx-cv">IP54</span></div>
+        <div class="ebx-cmp-cell"><span class="ebx-cv">IP54</span></div>
+      </div>
+
+      <!-- 13. Tailles disponibles -->
+      <div class="ebx-cmp-row">
+        <div class="ebx-cmp-lcell-row"><span class="ebx-cmp-label">Tailles disponibles</span></div>
+        <div class="ebx-cmp-cell ft"><span class="ebx-cv">S à XL</span></div>
+        <div class="ebx-cmp-cell"><span class="ebx-cv">S à XL</span></div>
+        <div class="ebx-cmp-cell"><span class="ebx-cv">S à XL</span></div>
+        <div class="ebx-cmp-cell"><span class="ebx-cv">S à XL</span></div>
+      </div>
+
+      <!-- 14. Bluetooth + application -->
+      <div class="ebx-cmp-row">
+        <div class="ebx-cmp-lcell-row"><span class="ebx-cmp-label">Bluetooth + application</span></div>
+        <div class="ebx-cmp-cell ft"><span class="ebx-cv">Oui</span></div>
+        <div class="ebx-cmp-cell"><span class="ebx-cv">Oui</span></div>
+        <div class="ebx-cmp-cell"><span class="ebx-cv">Oui</span></div>
+        <div class="ebx-cmp-cell"><span class="ebx-cv">Oui</span></div>
+      </div>
+
+      <!-- 15. Charge rapide (~88 min) -->
+      <div class="ebx-cmp-row">
+        <div class="ebx-cmp-lcell-row"><span class="ebx-cmp-label">Charge rapide (~88 min)</span></div>
+        <div class="ebx-cmp-cell ft"><span class="ebx-cv">Oui</span></div>
+        <div class="ebx-cmp-cell"><span class="ebx-cv">Oui</span></div>
+        <div class="ebx-cmp-cell"><span class="ebx-cv">Oui</span></div>
+        <div class="ebx-cmp-cell"><span class="ebx-cv">Oui</span></div>
+      </div>
+
+      <!-- 16. Usage recommandé (kept at end per boss) -->
+      <div class="ebx-cmp-row">
+        <div class="ebx-cmp-lcell-row"><span class="ebx-cmp-label">Usage recommandé</span></div>
+        <div class="ebx-cmp-cell ft"><span class="ebx-cm-usage">Promenades,<br>usage urbain léger</span></div>
+        <div class="ebx-cmp-cell"><span class="ebx-cm-usage">Randonnée,<br>usage quotidien</span></div>
+        <div class="ebx-cmp-cell"><span class="ebx-cm-usage">Randonnée,<br>performance &amp; légèreté</span></div>
+        <div class="ebx-cmp-cell"><span class="ebx-cm-usage">Trail, longues distances,<br>vélo</span></div>
+      </div>
+
+      <!-- CTA ROW -->
+      <div class="ebx-cmp-cta">
+        <div class="ebx-cmp-cta-spacer"></div>
+        <div class="ebx-cmp-cta-cell ft"><a href="/products/hypershell-go-x" class="ebx-btn-v prim">Voir le X Go</a></div>
+        <div class="ebx-cmp-cta-cell"><a href="/products/hypershell-pro-x" class="ebx-btn-v">Voir le X Pro</a></div>
+        <div class="ebx-cmp-cta-cell"><a href="/products/hypershell-x-carbon" class="ebx-btn-v">Voir le X Carbon</a></div>
+        <div class="ebx-cmp-cta-cell"><a href="/products/hypershell-x-ultra" class="ebx-btn-v">Voir le X Ultra</a></div>
+      </div>
+      <div class="ebx-cmp-spacer"></div>
+
+    </div>
+  </div>
+
+</div>
+</body>
+</html>

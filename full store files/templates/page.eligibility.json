@@ -1,0 +1,10 @@
+{
+  "layout": "eligibility",
+  "sections": {
+    "main": {
+      "type": "eligibility-check",
+      "settings": {}
+    }
+  },
+  "order": ["main"]
+}

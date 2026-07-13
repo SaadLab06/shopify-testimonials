@@ -1,0 +1,143 @@
+{% comment %}
+  ═══════════════════════════════════════════════════════════════
+  TESTIMONIALS INDEX — ExoBoost (hardcoded)
+  Add new testimonials by adding a new <article> block in the grid.
+  To change featured: update the <article class="tm-featured"> block.
+  ═══════════════════════════════════════════════════════════════
+{% endcomment %}
+
+{{ 'testimonials.css' | asset_url | stylesheet_tag }}
+
+{%- liquid
+  assign banner_img = section.settings.banner_image
+  assign total_count = section.settings.total_count | default: 1
+-%}
+
+<div class="tm-page">
+  <!-- BANNER -->
+  <section class="tm-banner"{% if banner_img %} style="background-image:url('{{ banner_img | image_url: width: 2400 }}')"{% endif %}>
+    <div class="tm-banner-inner">
+      <span class="tm-banner-label">Témoignages clients</span>
+      <h1 class="tm-banner-title">Des&nbsp;retraités, des&nbsp;pros,<br>des&nbsp;sportifs.<br><span class="tm-hl">Voici leurs histoires.</span></h1>
+    </div>
+  </section>
+
+  <!-- À LA UNE -->
+  <div class="tm-alaune">À la une</div>
+
+  <!-- ═══════════════════════════════════════════════════════════
+       FEATURED TESTIMONIAL — Bernard
+       To swap featured: replace this block with another testimonial
+       ═══════════════════════════════════════════════════════════ -->
+  <section class="tm-featured-wrap">
+    <a href="/pages/testimonial-bernard" class="tm-featured tm-reveal" aria-label="Lire le témoignage de Bernard">
+      <div class="tm-featured-media">
+        <img src="{{ 'bernard-1.webp' | file_url }}" alt="Bernard" loading="eager">
+        <span class="tm-featured-badge" style="background:rgba(33,33,33,.85)">Témoignage écrit</span>
+      </div>
+      <div class="tm-featured-body">
+        <div class="tm-featured-tag">Hypershell GO</div>
+        <h2 class="tm-featured-title">À 65 ans, j'ai couru un quart d'heure <span style="color:var(--blue)">presque sans y penser.</span></h2>
+        <p class="tm-featured-excerpt">Retraité, 65 ans, sceptique au départ. Après 3h de test avec l'Hypershell GO, il achète le sien dès la fin de la location.</p>
+        <div class="tm-featured-meta">
+          <div class="tm-featured-avatar">B</div>
+          <div>
+            <div class="tm-featured-name">Bernard — 65 ans, retraité</div>
+            <div class="tm-featured-ctx">Hypershell GO · 3h d'utilisation</div>
+          </div>
+          <span class="tm-featured-read">Lire le témoignage →</span>
+        </div>
+      </div>
+    </a>
+  </section>
+
+  <!-- ═══════════════════════════════════════════════════════════
+       GRID — all testimonials
+       Add a new testimonial by copying an <article> block.
+       ═══════════════════════════════════════════════════════════ -->
+  <section class="tm-grid-wrap" id="temoignages">
+    <div class="tm-grid-head">
+      <h2>Tous les témoignages</h2>
+      <span class="tm-count">{{ total_count }} {% if total_count == 1 %}témoignage{% else %}témoignages{% endif %}</span>
+    </div>
+
+    <div class="tm-grid">
+      <!-- ─── Bernard ─── -->
+      <a href="/pages/testimonial-bernard" class="tm-card tm-reveal" aria-label="Lire le témoignage de Bernard">
+        <div class="tm-card-media">
+          <span class="tm-card-badge tm-written">Écrit</span>
+          <img src="{{ 'bernard-1.webp' | file_url }}" alt="Bernard" loading="lazy">
+        </div>
+        <div class="tm-card-body">
+          <div class="tm-card-tag">Hypershell GO</div>
+          <h4 class="tm-card-title">À 65 ans, j'ai couru un quart d'heure presque sans y penser.</h4>
+          <p class="tm-card-excerpt">Retraité, 65 ans, sceptique au départ. Après 3h de test, il achète le sien.</p>
+          <div class="tm-card-meta">
+            <div class="tm-card-avatar">B</div>
+            <div>
+              <div class="tm-card-name">Bernard (65 ans)</div>
+              <div class="tm-card-ctx">Hypershell GO · retraité</div>
+            </div>
+            <div class="tm-card-rating" aria-label="Note: 5 sur 5">★★★★★</div>
+          </div>
+        </div>
+      </a>
+      <!-- ─── end Bernard ─── -->
+
+      {% comment %}
+        ADD NEW TESTIMONIAL: duplicate the Bernard <a class="tm-card">...</a> block above,
+        then update: href, images, title, excerpt, name, age, context, rating, variant (written/video).
+        If video: swap `tm-card-badge tm-written` for just `tm-card-badge` with video SVG + duration span.
+      {% endcomment %}
+    </div>
+  </section>
+
+  <!-- Disclaimer -->
+  <div class="tm-disclaimer-above">* Les ressentis exprimés dans ce témoignage sont subjectifs et propres à l'utilisateur. Ils ne constituent pas des allégations médicales. Les résultats peuvent varier selon les profils et les réglages de l'appareil.</div>
+
+  <!-- CTA -->
+  <div class="tm-cta tm-reveal">
+    <div class="tm-cta-title">{{ section.settings.cta_title | default: "Prêt à essayer avant d'acheter ?" }}</div>
+    <div class="tm-cta-actions">
+      {%- if section.settings.cta_primary_text != blank -%}
+        <a href="{{ section.settings.cta_primary_link | default: '/pages/location-exosquelette-hypershell' }}" class="tm-cta-btn">{{ section.settings.cta_primary_text }}</a>
+      {%- endif -%}
+      {%- if section.settings.cta_secondary_text != blank -%}
+        <a href="{{ section.settings.cta_secondary_link | default: '/collections/all' }}" class="tm-cta-btn-ghost">{{ section.settings.cta_secondary_text }}</a>
+      {%- endif -%}
+    </div>
+  </div>
+
+  {%- if section.settings.disclaimer != blank -%}
+    <div class="tm-disclaimer">{{ section.settings.disclaimer }}</div>
+  {%- endif -%}
+</div>
+
+<script src="{{ 'testimonials.js' | asset_url }}" defer></script>
+
+{% schema %}
+{
+  "name": "Testimonials Index",
+  "settings": [
+    { "type": "header", "content": "Banner" },
+    { "type": "image_picker", "id": "banner_image", "label": "Banner image" },
+    { "type": "checkbox", "id": "show_breadcrumb", "label": "Show breadcrumb", "default": true },
+
+    { "type": "header", "content": "Counter" },
+    { "type": "number", "id": "total_count", "label": "Total testimonials (manual counter)", "default": 1 },
+
+    { "type": "header", "content": "CTA section" },
+    { "type": "text", "id": "cta_title", "label": "Title", "default": "Prêt à essayer avant d'acheter ?" },
+    { "type": "text", "id": "cta_primary_text", "label": "Primary button text", "default": "Voir le produit" },
+    { "type": "url", "id": "cta_primary_link", "label": "Primary button link" },
+    { "type": "text", "id": "cta_secondary_text", "label": "Secondary button text", "default": "Louer un exosquelette" },
+    { "type": "url", "id": "cta_secondary_link", "label": "Secondary button link" },
+
+    { "type": "header", "content": "Footer" },
+    { "type": "textarea", "id": "disclaimer", "label": "Disclaimer", "default": "* Tous les témoignages affichés sont ceux de locataires ayant effectué une location ExoBoost. Les ressentis sont subjectifs et propres à chaque utilisateur." }
+  ],
+  "presets": [
+    { "name": "Testimonials Index", "category": "Custom" }
+  ]
+}
+{% endschema %}

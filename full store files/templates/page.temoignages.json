@@ -1,0 +1,24 @@
+{
+  "sections": {
+    "main": {
+      "type": "testimonials-index",
+      "settings": {
+        "banner_label": "Témoignages clients",
+        "banner_title": "Des retraités, des pros, des sportifs.",
+        "banner_highlight": "Voici leurs histoires.",
+        "banner_cta_text": "Voir tous les témoignages",
+        "banner_cta_link": "#temoignages",
+        "show_breadcrumb": true,
+        "alaune_label": "À la une",
+        "grid_heading": "Tous les témoignages",
+        "per_page": 12,
+        "cta_title": "Prêt à essayer avant d'acheter ?",
+        "cta_sub": "Location à partir de 36€/jour — caution 100% remboursable.",
+        "cta_primary_text": "Louer un exosquelette",
+        "cta_secondary_text": "Voir les modèles",
+        "disclaimer": "* Tous les témoignages affichés sont ceux de locataires ayant effectué une location ExoBoost. Les ressentis sont subjectifs et propres à chaque utilisateur."
+      }
+    }
+  },
+  "order": ["main"]
+}

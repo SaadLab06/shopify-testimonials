@@ -1,0 +1,450 @@
+{% comment %}
+  Body Zone Visual Filter — Precision Medical-Tech UI
+  Redesigned for ExoBoost exoskeleton store
+{% endcomment %}
+
+{%- style -%}
+  /* ── Catalog Title (rendered above zone cards) ── */
+  .collection-catalog-title {
+    font-size: 44px;
+    font-weight: 700;
+    color: #232323;
+    text-align: center;
+    margin: 16px 0 8px;
+    line-height: 1.2;
+  }
+  @media (max-width: 749px) {
+    .collection-catalog-title { font-size: 32px; margin: 12px 0 6px; }
+  }
+
+  /* ── Zone Filters Container ── */
+  .zone-filters {
+    padding: 8px 0 8px;
+    overflow: visible;
+  }
+  .zone-filters__heading {
+    text-align: center;
+    margin-bottom: 12px;
+    padding: 0 20px;
+  }
+  .zone-filters__title {
+    font-family: var(--font-heading-family, inherit);
+    font-size: var(--font-h4-desktop, 24px);
+    font-weight: 700;
+    text-transform: capitalize;
+    letter-spacing: normal;
+    color: #232323;
+    margin: 0 0 6px;
+    display: block;
+    text-align: center;
+  }
+  .zone-filters__subtitle {
+    font-size: 14px;
+    color: #888;
+    margin: 0;
+    font-weight: 400;
+  }
+  .zone-filters__scroll {
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+  }
+  .zone-filters__scroll::-webkit-scrollbar {
+    display: none;
+  }
+  .zone-filters__inner {
+    display: flex;
+    gap: 16px;
+    justify-content: center;
+    flex-wrap: nowrap;
+    padding: 4px 20px 8px;
+  }
+
+  /* ── Individual Zone Card ── */
+  .zone-card {
+    --card-bg: #ffffff;
+    --card-border: #ebebeb;
+    --card-glow: transparent;
+    flex: 0 0 auto;
+    width: 148px;
+    cursor: pointer;
+    text-decoration: none;
+    position: relative;
+    border-radius: 16px;
+    overflow: hidden;
+    background: var(--card-bg);
+    border: 1px solid var(--card-border);
+    text-align: center;
+    padding: 20px 10px 16px;
+    transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+                box-shadow 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+                border-color 0.3s ease;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.06), 0 0 0 0 var(--card-glow);
+    animation: zoneCardIn 0.5s cubic-bezier(0.22, 1, 0.36, 1) backwards;
+  }
+  .zone-card:nth-child(1) { animation-delay: 0.05s; }
+  .zone-card:nth-child(2) { animation-delay: 0.1s; }
+  .zone-card:nth-child(3) { animation-delay: 0.15s; }
+  .zone-card:nth-child(4) { animation-delay: 0.2s; }
+  .zone-card:nth-child(5) { animation-delay: 0.25s; }
+  .zone-card:nth-child(6) { animation-delay: 0.3s; }
+
+  @keyframes zoneCardIn {
+    from {
+      opacity: 0;
+      transform: translateY(16px) scale(0.96);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+    }
+  }
+
+  /* ── Scan-line hover effect ── */
+  .zone-card::before {
+    content: '';
+    position: absolute;
+    top: -100%;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(
+      180deg,
+      transparent 0%,
+      rgba(48, 124, 249, 0.04) 40%,
+      rgba(48, 124, 249, 0.08) 50%,
+      rgba(48, 124, 249, 0.04) 60%,
+      transparent 100%
+    );
+    transition: top 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+    pointer-events: none;
+    z-index: 1;
+  }
+  .zone-card:hover::before {
+    top: 100%;
+  }
+
+  /* ── Subtle corner accents ── */
+  .zone-card::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    border-radius: 16px;
+    pointer-events: none;
+    z-index: 2;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+    background:
+      linear-gradient(135deg, rgba(48,124,249,0.3) 0%, transparent 20%) no-repeat top left,
+      linear-gradient(315deg, rgba(48,124,249,0.3) 0%, transparent 20%) no-repeat bottom right;
+  }
+  .zone-card:hover::after {
+    opacity: 1;
+  }
+
+  .zone-card:hover {
+    --card-border: rgba(48, 124, 249, 0.45);
+    transform: translateY(-4px) scale(1.02);
+    box-shadow: 0 8px 24px rgba(0,0,0,0.08), 0 0 20px rgba(48,124,249,0.10);
+  }
+
+  /* ── Active (selected) state ── */
+  .zone-card.active {
+    --card-bg: #ffffff;
+    --card-border: #307CF9;
+    --card-glow: rgba(48, 124, 249, 0.15);
+    box-shadow: 0 4px 16px rgba(0,0,0,0.08), 0 0 24px rgba(48,124,249,0.18);
+  }
+  .zone-card.active::after {
+    opacity: 1;
+    background:
+      linear-gradient(135deg, rgba(48,124,249,0.4) 0%, transparent 25%) no-repeat top left,
+      linear-gradient(315deg, rgba(48,124,249,0.4) 0%, transparent 25%) no-repeat bottom right;
+  }
+
+  /* ── Active indicator dot ── */
+  .zone-card__status {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: #307CF9;
+    opacity: 0;
+    z-index: 3;
+    transition: opacity 0.3s ease;
+    box-shadow: 0 0 8px rgba(48,124,249,0.6);
+  }
+  .zone-card.active .zone-card__status {
+    opacity: 1;
+    animation: statusPulse 2s ease-in-out infinite;
+  }
+  @keyframes statusPulse {
+    0%, 100% { box-shadow: 0 0 8px rgba(48,124,249,0.6); }
+    50% { box-shadow: 0 0 14px rgba(48,124,249,0.9); }
+  }
+
+  /* ── Card image ── */
+  .zone-card__img-wrap {
+    position: relative;
+    width: 90px;
+    height: 105px;
+    margin: 0 auto 12px;
+    z-index: 2;
+  }
+  .zone-card__img-wrap img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    display: block;
+    filter: brightness(1.05) contrast(1.05);
+    transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+                filter 0.35s ease;
+  }
+  .zone-card:hover .zone-card__img-wrap img {
+    transform: scale(1.06);
+    filter: brightness(1.15) contrast(1.1);
+  }
+  .zone-card.active .zone-card__img-wrap img {
+    filter: brightness(1.15) contrast(1.1) drop-shadow(0 0 6px rgba(48,124,249,0.25));
+  }
+
+  /* ── Card label ── */
+  .zone-card__label {
+    position: relative;
+    z-index: 2;
+    color: #232323;
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    line-height: 1.35;
+    transition: color 0.3s ease;
+    min-height: 30px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .zone-card:hover .zone-card__label {
+    color: #307CF9;
+  }
+  .zone-card.active .zone-card__label {
+    color: #307CF9;
+  }
+
+  /* ── Bottom accent line ── */
+  .zone-card__accent {
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 0;
+    height: 2px;
+    background: linear-gradient(90deg, transparent, #307CF9, transparent);
+    border-radius: 2px;
+    transition: width 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+    z-index: 3;
+  }
+  .zone-card:hover .zone-card__accent {
+    width: 60%;
+  }
+  .zone-card.active .zone-card__accent {
+    width: 80%;
+    background: linear-gradient(90deg, transparent, #307CF9, transparent);
+  }
+
+  /* ── Mobile ── */
+  @media (max-width: 749px) {
+    .zone-filters {
+      padding: 6px 0 6px;
+    }
+    .zone-filters__inner {
+      justify-content: flex-start;
+      gap: 12px;
+      padding: 8px 16px 12px;
+    }
+    .zone-card {
+      width: 120px;
+      padding: 16px 8px 12px;
+      border-radius: 12px;
+    }
+    .zone-card__img-wrap {
+      width: 72px;
+      height: 85px;
+      margin-bottom: 8px;
+    }
+    .zone-card__label {
+      font-size: 10px;
+      letter-spacing: 0.5px;
+      min-height: 26px;
+    }
+    .zone-filters__heading {
+      margin-bottom: 8px;
+    }
+    .zone-filters__title {
+      font-size: 20px;
+    }
+    .zone-filters__subtitle {
+      font-size: 12px;
+    }
+  }
+{%- endstyle -%}
+
+<div class="page-width">
+  {% case collection.handle %}
+    {% when 'professionnel' %}
+      {% assign _catalog_h1 = "Notre catalogue d'exosquelettes professionnels" %}
+    {% when 'sport-loisirs' %}
+      {% assign _catalog_h1 = "Notre catalogue d'exosquelettes sport & loisirs" %}
+    {% when 'all' %}
+      {% assign _catalog_h1 = "Notre catalogue d'exosquelettes professionnels et particuliers" %}
+    {% when 'hypershell' %}
+      {% assign _catalog_h1 = "Notre catalogue d'exosquelettes Hypershell" %}
+    {% else %}
+      {% assign _catalog_h1 = "Notre catalogue d'exosquelettes" %}
+  {% endcase %}
+  <h1 class="collection-catalog-title">{{ _catalog_h1 }}</h1>
+</div>
+<div class="zone-filters">
+  <div class="zone-filters__heading page-width">
+    <p class="zone-filters__title">Filtrer par zone</p>
+  </div>
+  <div class="zone-filters__scroll">
+    <div class="zone-filters__inner page-width">
+      {%- for block in section.blocks -%}
+        {%- assign current_zone = block.settings.zone_value -%}
+        {%- assign is_active = false -%}
+        {%- for filter in collection.filters -%}
+          {%- if filter.param_name == 'filter.p.m.custom.body_zone' -%}
+            {%- for av in filter.active_values -%}
+              {%- if av.value == current_zone -%}
+                {%- assign is_active = true -%}
+              {%- endif -%}
+            {%- endfor -%}
+          {%- endif -%}
+        {%- endfor -%}
+
+        {%- if is_active -%}
+          {%- comment -%} Single-select: clicking the active zone deselects it (clears body_zone), keeping any other active filters. {%- endcomment -%}
+          {%- assign filter_url = request.path -%}
+          {%- assign _sep = '?' -%}
+          {%- for filter in collection.filters -%}
+            {%- unless filter.param_name == 'filter.p.m.custom.body_zone' -%}
+              {%- for av in filter.active_values -%}
+                {%- assign filter_url = filter_url | append: _sep | append: filter.param_name | append: '=' | append: av.value -%}
+                {%- assign _sep = '&' -%}
+              {%- endfor -%}
+            {%- endunless -%}
+          {%- endfor -%}
+          <a href="{{ filter_url }}" class="zone-card active" data-zone="{{ current_zone }}" {{ block.shopify_attributes }}>
+            <span class="zone-card__status"></span>
+            <div class="zone-card__img-wrap">
+              <img src="{{ block.settings.zone_image | image_url: width: 300 }}" alt="{{ block.settings.zone_label }}" loading="lazy" width="150" height="175">
+            </div>
+            <span class="zone-card__label">{{ block.settings.zone_label }}</span>
+            <span class="zone-card__accent"></span>
+          </a>
+        {%- else -%}
+          {%- comment -%} Single-select: clicking an inactive zone selects ONLY this zone (replaces any other body_zone), keeping any non-zone filters. {%- endcomment -%}
+          {%- assign filter_url = request.path | append: '?filter.p.m.custom.body_zone=' | append: current_zone -%}
+          {%- for filter in collection.filters -%}
+            {%- unless filter.param_name == 'filter.p.m.custom.body_zone' -%}
+              {%- for av in filter.active_values -%}
+                {%- assign filter_url = filter_url | append: '&' | append: filter.param_name | append: '=' | append: av.value -%}
+              {%- endfor -%}
+            {%- endunless -%}
+          {%- endfor -%}
+          <a href="{{ filter_url }}" class="zone-card" data-zone="{{ current_zone }}" {{ block.shopify_attributes }}>
+            <span class="zone-card__status"></span>
+            <div class="zone-card__img-wrap">
+              <img src="{{ block.settings.zone_image | image_url: width: 300 }}" alt="{{ block.settings.zone_label }}" loading="lazy" width="150" height="175">
+            </div>
+            <span class="zone-card__label">{{ block.settings.zone_label }}</span>
+            <span class="zone-card__accent"></span>
+          </a>
+        {%- endif -%}
+      {%- endfor -%}
+    </div>
+  </div>
+</div>
+
+<script>
+  /* Zone filter active-state fallback.
+     Liquid marks a zone "active" only when Shopify reports it in filter.active_values,
+     which does NOT happen when the selected zone yields 0 products. We read the selected
+     zone straight from the URL so the blue dot + active styling still show in that case. */
+  (function () {
+    var ZONE_PARAM = 'filter.p.m.custom.body_zone';
+    var selectedZone = new URLSearchParams(window.location.search).get(ZONE_PARAM);
+    if (!selectedZone) return;
+
+    var cards = document.querySelectorAll('.zone-body-filters .zone-card');
+    for (var i = 0; i < cards.length; i++) {
+      var card = cards[i];
+      if (card.getAttribute('data-zone') !== selectedZone) continue;
+      if (card.classList.contains('active')) continue; // Liquid already handled it
+
+      // Show the blue dot + active styling.
+      card.classList.add('active');
+
+      // Make clicking it deselect this zone (keep any other active filters).
+      var rest = new URLSearchParams(window.location.search);
+      rest.delete(ZONE_PARAM);
+      var qs = rest.toString();
+      card.setAttribute('href', window.location.pathname + (qs ? '?' + qs : ''));
+    }
+  })();
+</script>
+
+{% schema %}
+{
+  "name": "Zone Body Filters",
+  "tag": "section",
+  "class": "zone-body-filters",
+  "limit": 1,
+  "settings": [],
+  "blocks": [
+    {
+      "type": "zone",
+      "name": "Zone",
+      "settings": [
+        {
+          "type": "image_picker",
+          "id": "zone_image",
+          "label": "Zone image"
+        },
+        {
+          "type": "text",
+          "id": "zone_label",
+          "label": "Label (display name)",
+          "default": "Dos"
+        },
+        {
+          "type": "text",
+          "id": "zone_value",
+          "label": "Filter value (must match metafield exactly)",
+          "default": "Dos"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Zone Body Filters",
+      "blocks": [
+        { "type": "zone", "settings": { "zone_label": "Dos", "zone_value": "Dos" } },
+        { "type": "zone", "settings": { "zone_label": "Bras - Épaules", "zone_value": "Bras - Épaules" } },
+        { "type": "zone", "settings": { "zone_label": "Cou - Tête", "zone_value": "Cou - Tête" } },
+        { "type": "zone", "settings": { "zone_label": "Main - Poignet", "zone_value": "Main - Poignet" } },
+        { "type": "zone", "settings": { "zone_label": "Membres Inférieurs", "zone_value": "Membres Inférieurs" } },
+        { "type": "zone", "settings": { "zone_label": "Dos - Bras - Épaules", "zone_value": "Dos - Bras - Épaules" } }
+      ]
+    }
+  ]
+}
+{% endschema %}

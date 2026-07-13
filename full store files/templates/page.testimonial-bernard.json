@@ -1,0 +1,9 @@
+{
+  "sections": {
+    "main": {
+      "type": "testimonial-bernard",
+      "settings": {}
+    }
+  },
+  "order": ["main"]
+}

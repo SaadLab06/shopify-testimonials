@@ -1,0 +1,1016 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Vérification des conditions d'éligibilité</title>
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    background: #f5f5f3;
+    color: #1a1a1a;
+    min-height: 100vh;
+    display: flex;
+    align-items: flex-start;
+    justify-content: center;
+    padding: 40px 16px;
+  }
+
+  .container {
+    width: 100%;
+    max-width: 560px;
+  }
+
+  /* Header */
+  .header {
+    text-align: center;
+    margin-bottom: 24px;
+  }
+  .header-title {
+    font-size: 18px;
+    font-weight: 600;
+    letter-spacing: -0.3px;
+    color: #1a1a1a;
+  }
+
+  /* Order recap */
+  .recap {
+    background: #fff;
+    border: 0.5px solid #e0e0d8;
+    border-radius: 10px;
+    padding: 12px 16px;
+    margin-bottom: 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 13px;
+    color: #666;
+  }
+  .recap strong { color: #1a1a1a; font-weight: 500; }
+
+  /* Progress */
+  .progress {
+    display: flex;
+    align-items: center;
+    gap: 0;
+    margin-bottom: 20px;
+  }
+  .step-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+    flex: 1;
+  }
+  .step-dot {
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    border: 1.5px solid #d0d0c8;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 11px;
+    font-weight: 500;
+    color: #999;
+    background: #fff;
+    transition: all 0.2s;
+    position: relative;
+    z-index: 1;
+  }
+  .step-dot.active { border-color: #307CF9; background: #307CF9; color: #fff; }
+  .step-dot.done { border-color: #307CF9; background: #307CF9; color: #fff; }
+  .step-label {
+    font-size: 10px;
+    color: #999;
+    white-space: nowrap;
+  }
+  .step-label.active { color: #307CF9; font-weight: 500; }
+  .step-label.done { color: #307CF9; }
+  .step-line {
+    flex: 1;
+    height: 1px;
+    background: #d0d0c8;
+    margin-bottom: 18px;
+    transition: background 0.2s;
+  }
+  .step-line.done { background: #307CF9; }
+
+  /* Card */
+  .card {
+    background: #fff;
+    border: 0.5px solid #e0e0d8;
+    border-radius: 12px;
+    padding: 28px 28px 24px;
+  }
+
+  .screen { display: none; }
+  .screen.active { display: block; }
+
+  .card h2 {
+    font-size: 17px;
+    font-weight: 600;
+    color: #1a1a1a;
+    margin-bottom: 6px;
+    letter-spacing: -0.2px;
+  }
+  .card .subtitle {
+    font-size: 13px;
+    color: #666;
+    line-height: 1.55;
+    margin-bottom: 24px;
+  }
+
+  /* Fields */
+  .field { margin-bottom: 18px; }
+  .field label {
+    display: block;
+    font-size: 12px;
+    font-weight: 500;
+    color: #555;
+    margin-bottom: 6px;
+    letter-spacing: 0.2px;
+    text-transform: uppercase;
+  }
+  .field input[type="text"],
+  .field input[type="number"],
+  .field input[type="email"],
+  .field input[type="tel"],
+  .field select {
+    width: 100%;
+    height: 42px;
+    background: #fafaf8;
+    border: 0.5px solid #d0d0c8;
+    border-radius: 8px;
+    padding: 0 14px;
+    font-size: 14px;
+    color: #1a1a1a;
+    appearance: none;
+    -webkit-appearance: none;
+    outline: none;
+    transition: border-color 0.15s;
+    font-family: inherit;
+  }
+  .field input:focus,
+  .field select:focus { border-color: #307CF9; background: #fff; }
+  .field-row { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  .select-wrap { position: relative; }
+  .select-wrap::after {
+    content: "";
+    position: absolute;
+    right: 12px;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 0; height: 0;
+    border-left: 4px solid transparent;
+    border-right: 4px solid transparent;
+    border-top: 5px solid #999;
+    pointer-events: none;
+  }
+
+  /* Alert */
+  .alert {
+    border-radius: 8px;
+    padding: 11px 14px;
+    font-size: 13px;
+    line-height: 1.5;
+    margin-top: 14px;
+  }
+  .alert.error { background: #fef2f2; border: 0.5px solid #fca5a5; color: #b91c1c; }
+  .alert.success { background: #f0fdf4; border: 0.5px solid #86efac; color: #166534; }
+  .alert.info { background: #eff6ff; border: 0.5px solid #93c5fd; color: #1d4ed8; }
+
+  /* Checklist */
+  .check-list { display: flex; flex-direction: column; gap: 8px; }
+  .check-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    padding: 11px 13px;
+    border: 0.5px solid #e0e0d8;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: background 0.1s, border-color 0.1s;
+  }
+  .check-item:hover { background: #fafaf8; border-color: #c0c0b8; }
+  .check-item input[type="checkbox"] {
+    width: 16px;
+    height: 16px;
+    margin-top: 1px;
+    accent-color: #307CF9;
+    cursor: pointer;
+    flex-shrink: 0;
+  }
+  .check-item-text { font-size: 13px; color: #1a1a1a; line-height: 1.45; }
+  .check-item-text small { display: block; color: #888; font-size: 11px; margin-top: 2px; }
+  .check-divider {
+    height: 0.5px;
+    background: #e8e8e0;
+    margin: 6px 0;
+  }
+
+  /* Declaration box */
+  .decla-box {
+    background: #f8f8f6;
+    border-radius: 8px;
+    border: 0.5px solid #e0e0d8;
+    padding: 14px 16px;
+    font-size: 13px;
+    color: #444;
+    line-height: 1.6;
+    margin-bottom: 18px;
+    font-style: italic;
+  }
+  .decla-name { font-weight: 600; font-style: normal; color: #1a1a1a; }
+
+  /* Sign row */
+  .sign-row {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    padding: 13px 14px;
+    border: 1px solid #d0d0c8;
+    border-radius: 8px;
+    background: #fff;
+    margin-bottom: 12px;
+  }
+  .sign-row input[type="checkbox"] {
+    width: 16px; height: 16px;
+    margin-top: 2px;
+    accent-color: #307CF9;
+    cursor: pointer;
+    flex-shrink: 0;
+  }
+  .sign-row label { font-size: 13px; color: #1a1a1a; line-height: 1.5; cursor: pointer; }
+  .meta { font-size: 11px; color: #999; margin-top: 6px; }
+
+  /* Buttons */
+  .btn-row {
+    display: flex;
+    gap: 10px;
+    margin-top: 22px;
+  }
+  .btn {
+    flex: 1;
+    height: 42px;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: 500;
+    cursor: pointer;
+    border: 0.5px solid #d0d0c8;
+    background: #fff;
+    color: #1a1a1a;
+    transition: background 0.15s;
+    font-family: inherit;
+  }
+  .btn:hover { background: #f5f5f3; }
+  .btn.primary { background: #307CF9; border-color: #307CF9; color: #fff; }
+  .btn.primary:hover { background: #1a5fd4; }
+  .btn.back { flex: 0 0 80px; color: #888; font-weight: 400; }
+
+  /* Result screens */
+  .result-wrap { text-align: center; padding: 24px 0 8px; }
+  .result-icon {
+    width: 56px; height: 56px;
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    margin: 0 auto 16px;
+    font-size: 24px;
+    font-weight: 500;
+  }
+  .result-icon.ok { background: #eff6ff; color: #307CF9; }
+  .result-icon.ko { background: #fef2f2; color: #dc2626; }
+  .result-wrap h2 { margin-bottom: 8px; }
+  .result-wrap p { font-size: 13px; color: #666; line-height: 1.6; max-width: 380px; margin: 0 auto 20px; }
+
+  /* Contact link in refusal screens */
+  .contact-info {
+    font-size: 13px;
+    color: #555;
+    line-height: 1.6;
+    max-width: 380px;
+    margin: 0 auto;
+  }
+  .contact-info a {
+    color: #307CF9;
+    text-decoration: none;
+    font-weight: 500;
+  }
+  .contact-info a:hover { text-decoration: underline; }
+
+  /* Separator */
+  .sep-line { height: 0.5px; background: #e8e8e0; margin: 20px 0; }
+
+  /* Summary list */
+  .summary-row {
+    display: flex; justify-content: space-between;
+    font-size: 13px; padding: 5px 0;
+    border-bottom: 0.5px solid #f0f0ec;
+    color: #555;
+  }
+  .summary-row:last-child { border-bottom: none; }
+  .summary-row span:last-child { font-weight: 500; color: #1a1a1a; }
+
+  .phone-row {
+    display: grid;
+    grid-template-columns: minmax(120px, 140px) 1fr;
+    column-gap: 8px;
+  }
+  .phone-row input[type="text"],
+  .phone-row input[type="tel"] {
+    width: 100%;
+  }
+  .country-combo { position: relative; }
+  .country-combo input {
+    padding-right: 28px;
+  }
+  .country-combo::after {
+    content: "";
+    position: absolute;
+    right: 12px;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 0; height: 0;
+    border-left: 4px solid transparent;
+    border-right: 4px solid transparent;
+    border-top: 5px solid #999;
+    pointer-events: none;
+  }
+  .country-list {
+    position: absolute;
+    top: calc(100% + 2px);
+    left: 0;
+    right: 0;
+    max-height: 220px;
+    overflow-y: auto;
+    background: #fff;
+    border: 0.5px solid #d0d0c8;
+    border-radius: 8px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+    z-index: 20;
+    display: none;
+  }
+  .country-list.open { display: block; }
+  .country-opt {
+    padding: 9px 12px;
+    font-size: 13px;
+    color: #1a1a1a;
+    cursor: pointer;
+  }
+  .country-opt:hover,
+  .country-opt.active { background: #eff6ff; color: #307CF9; }
+  .country-opt.hidden { display: none; }
+</style>
+</head>
+<body>
+<div class="container">
+
+  <div class="header">
+    <div class="header-title">Vérification des conditions d'éligibilité</div>
+  </div>
+
+  <div class="recap">
+    <div>Location <strong id="recap-model">—</strong> — <strong id="recap-dates">—</strong></div>
+    <strong id="recap-duration">—</strong>
+  </div>
+
+  <!-- PROGRESS BAR -->
+  <div class="progress" id="progress">
+    <div class="step-item">
+      <div class="step-dot active" id="d1">1</div>
+      <div class="step-label active" id="l1">Identité</div>
+    </div>
+    <div class="step-line" id="line1"></div>
+    <div class="step-item">
+      <div class="step-dot" id="d2">2</div>
+      <div class="step-label" id="l2">Mensurations</div>
+    </div>
+    <div class="step-line" id="line2"></div>
+    <div class="step-item">
+      <div class="step-dot" id="d3">3</div>
+      <div class="step-label" id="l3">Santé</div>
+    </div>
+    <div class="step-line" id="line3"></div>
+    <div class="step-item">
+      <div class="step-dot" id="d4">4</div>
+      <div class="step-label" id="l4">Conditions</div>
+    </div>
+    <div class="step-line" id="line4"></div>
+    <div class="step-item">
+      <div class="step-dot" id="d5">5</div>
+      <div class="step-label" id="l5">Confirmation</div>
+    </div>
+  </div>
+
+  <div class="card">
+
+    <!-- SCREEN 1 — IDENTITE -->
+    <div class="screen active" id="s1">
+      <h2>Vos informations</h2>
+      <p class="subtitle">Ces informations sont nécessaires pour établir votre déclaration d'éligibilité et sécuriser votre location.</p>
+      <div class="field-row">
+        <div class="field">
+          <label>Prénom</label>
+          <input type="text" id="prenom" placeholder="Prénom">
+        </div>
+        <div class="field">
+          <label>Nom</label>
+          <input type="text" id="nom" placeholder="Nom de famille">
+        </div>
+      </div>
+      <div class="field">
+        <label>Âge</label>
+        <input type="number" id="age" placeholder="Votre âge" min="1" max="120">
+      </div>
+      <div class="field">
+        <label>Email</label>
+        <input type="email" id="email" placeholder="votre.email@exemple.com" autocomplete="email">
+      </div>
+      <div class="field">
+        <label for="phone">Téléphone</label>
+        <div class="phone-row">
+          <div class="country-combo">
+            <input type="text" id="phoneCountryLabel" autocomplete="off" role="combobox" aria-autocomplete="list" aria-controls="phoneCountryList" aria-expanded="false" aria-label="Indicatif pays" placeholder="Pays" value="+33 France" readonly>
+            <div class="country-list" id="phoneCountryList" role="listbox">
+              <div class="country-opt active" role="option" data-iso="FR" data-dial="33" data-min="9" data-max="9" data-search="france fr +33">+33 France</div>
+              <div class="country-opt" role="option" data-iso="BE" data-dial="32" data-min="8" data-max="9" data-search="belgique be belgium +32">+32 Belgique</div>
+              <div class="country-opt" role="option" data-iso="CH" data-dial="41" data-min="9" data-max="9" data-search="suisse ch switzerland +41">+41 Suisse</div>
+              <div class="country-opt" role="option" data-iso="LU" data-dial="352" data-min="8" data-max="9" data-search="luxembourg lu +352">+352 Luxembourg</div>
+              <div class="country-opt" role="option" data-iso="DE" data-dial="49" data-min="10" data-max="11" data-search="allemagne de germany deutschland +49">+49 Allemagne</div>
+              <div class="country-opt" role="option" data-iso="ES" data-dial="34" data-min="9" data-max="9" data-search="espagne es spain españa +34">+34 Espagne</div>
+              <div class="country-opt" role="option" data-iso="IT" data-dial="39" data-min="9" data-max="10" data-search="italie it italy italia +39">+39 Italie</div>
+              <div class="country-opt" role="option" data-iso="GB" data-dial="44" data-min="10" data-max="10" data-search="royaume-uni gb uk united kingdom britain +44">+44 Royaume-Uni</div>
+              <div class="country-opt" role="option" data-iso="US" data-dial="1" data-min="10" data-max="10" data-search="etats-unis états-unis us usa united states +1">+1 États-Unis</div>
+              <div class="country-opt" role="option" data-iso="CA" data-dial="1" data-min="10" data-max="10" data-search="canada ca +1">+1 Canada</div>
+            </div>
+          </div>
+          <input id="phone" type="tel" inputmode="tel" autocomplete="tel-national" placeholder="Votre numéro" aria-describedby="msg1">
+        </div>
+      </div>
+      <div id="msg1"></div>
+      <div class="btn-row">
+        <button class="btn primary" onclick="checkS1()">Continuer</button>
+      </div>
+    </div>
+
+    <!-- SCREEN 2 — MENSURATIONS -->
+    <div class="screen" id="s2">
+      <h2>Vérification des mensurations</h2>
+      <p class="subtitle">Les exosquelettes de la gamme Hypershell X sont conçus pour une plage spécifique de morphologies. Merci de renseigner vos mensurations pour confirmer la compatibilité et vous assurer que vous pouvez utiliser le modèle en toute sécurité.</p>
+      <div class="field">
+        <label>Sexe biologique</label>
+        <div class="select-wrap">
+          <select id="sex" onchange="populateHeight()">
+            <option value="">— Sélectionner —</option>
+            <option value="F">Femme</option>
+            <option value="M">Homme</option>
+          </select>
+        </div>
+      </div>
+      <div class="field-row">
+        <div class="field">
+          <label>Taille (cm)</label>
+          <div class="select-wrap">
+            <select id="height" onchange="populateWeight()">
+              <option value="">— cm —</option>
+            </select>
+          </div>
+        </div>
+        <div class="field">
+          <label>Poids (kg)</label>
+          <div class="select-wrap">
+            <select id="weight">
+              <option value="">— kg —</option>
+            </select>
+          </div>
+        </div>
+      </div>
+      <div id="msg2"></div>
+      <div class="btn-row">
+        <button class="btn back" onclick="goTo(1)">Retour</button>
+        <button class="btn primary" onclick="checkS2()">Vérifier</button>
+      </div>
+    </div>
+
+    <!-- SCREEN 2 REFUSED -->
+    <div class="screen" id="s2-ko">
+      <div class="result-wrap">
+        <div class="result-icon ko">✕</div>
+        <h2>Modèle non compatible</h2>
+        <p>Le modèle que vous avez sélectionné n'est pas adapté à vos mensurations. Contactez-nous — nous pouvons peut-être vous orienter vers une solution adaptée à votre profil.</p>
+        <p class="contact-info">N'hésitez pas à nous contacter pour obtenir de plus amples informations sur la location d'exosquelettes&nbsp;: <a href="mailto:Contact@exoboost.fr">Contact@exoboost.fr</a></p>
+      </div>
+    </div>
+
+    <!-- SCREEN 3 — CONTRE-INDICATIONS -->
+    <div class="screen" id="s3">
+      <h2>Contre-indications médicales</h2>
+      <p class="subtitle">Cochez toutes les situations qui vous concernent. Sans cette déclaration, votre réservation ne peut pas être finalisée.</p>
+      <div class="check-list">
+        <label class="check-item"><input type="checkbox" class="ci"> <span class="check-item-text">Porteur(se) d'un pacemaker ou dispositif électronique implantable</span></label>
+        <label class="check-item"><input type="checkbox" class="ci"> <span class="check-item-text">Grossesse en cours</span></label>
+        <label class="check-item"><input type="checkbox" class="ci"> <span class="check-item-text">Épilepsie ou troubles convulsifs</span></label>
+        <label class="check-item"><input type="checkbox" class="ci"> <span class="check-item-text">Troubles de l'équilibre, vertiges chroniques ou problèmes de mobilité</span></label>
+        <label class="check-item"><input type="checkbox" class="ci"> <span class="check-item-text">Pathologie cardiaque ou pulmonaire non stabilisée</span></label>
+        <label class="check-item"><input type="checkbox" class="ci"> <span class="check-item-text">Opération récente hanche, genou ou colonne vertébrale (moins de 12 mois)</span></label>
+        <label class="check-item"><input type="checkbox" class="ci"> <span class="check-item-text">Traitement médical contre-indiquant l'effort physique</span></label>
+        <label class="check-item"><input type="checkbox" class="ci"> <span class="check-item-text">Thrombose veineuse ou caillots sanguins (traités ou non)</span></label>
+        <label class="check-item"><input type="checkbox" class="ci"> <span class="check-item-text">Plaies ouvertes, lésions cutanées ou irritations aux hanches, cuisses ou genoux</span></label>
+        <div class="check-divider"></div>
+        <label class="check-item" style="border-color:#307CF9;"><input type="checkbox" id="ci-none"> <span class="check-item-text" style="font-weight:500;">Aucune de ces situations ne me concerne</span></label>
+      </div>
+      <div id="msg3"></div>
+      <div class="btn-row">
+        <button class="btn back" onclick="goTo(2)">Retour</button>
+        <button class="btn primary" onclick="checkS3()">Continuer</button>
+      </div>
+    </div>
+
+    <!-- SCREEN 3 REFUSED -->
+    <div class="screen" id="s3-ko">
+      <div class="result-wrap">
+        <div class="result-icon ko">✕</div>
+        <h2>Location non possible</h2>
+        <p>L'une des contre-indications que vous avez signalée est incompatible avec l'utilisation de l'exosquelette. Nous vous recommandons de consulter votre médecin avant toute utilisation.</p>
+        <p class="contact-info">N'hésitez pas à nous contacter pour obtenir de plus amples informations sur la location d'exosquelettes&nbsp;: <a href="mailto:Contact@exoboost.fr">Contact@exoboost.fr</a></p>
+      </div>
+    </div>
+
+    <!-- SCREEN 4 — CONDITIONS D'USAGE -->
+    <div class="screen" id="s4">
+      <h2>Conditions d'usage</h2>
+      <p class="subtitle">Veuillez confirmer les conditions d'utilisation de l'exosquelette loué.</p>
+      <div class="check-list">
+        <label class="check-item"><input type="checkbox" class="cond"> <span class="check-item-text">Je certifie être majeur(e) (18 ans ou plus)</span></label>
+        <label class="check-item"><input type="checkbox" class="cond"> <span class="check-item-text">Je certifie ne pas louer l'appareil pour le compte d'un tiers</span></label>
+        <label class="check-item"><input type="checkbox" class="cond"> <span class="check-item-text">Je certifie utiliser l'appareil exclusivement à des fins récréatives en extérieur, conformément à sa destination</span></label>
+      </div>
+      <div id="msg4"></div>
+      <div class="btn-row">
+        <button class="btn back" onclick="goTo(3)">Retour</button>
+        <button class="btn primary" onclick="checkS4()">Continuer</button>
+      </div>
+    </div>
+
+    <!-- SCREEN 5 — DECLARATION FINALE -->
+    <div class="screen" id="s5">
+      <h2>Déclaration et confirmation</h2>
+      <p class="subtitle">Relisez votre déclaration et signez-la pour finaliser le processus d'éligibilité.</p>
+
+      <div style="margin-bottom:16px;">
+        <div class="summary-row"><span>Locataire</span><span id="sum-name">—</span></div>
+        <div class="summary-row"><span>Téléphone</span><span id="sum-phone">—</span></div>
+        <div class="summary-row"><span>Âge déclaré</span><span id="sum-age">—</span></div>
+        <div class="summary-row"><span>Mensurations</span><span id="sum-mensures">—</span></div>
+        <div class="summary-row"><span>Contre-indications</span><span>Aucune déclarée</span></div>
+        <div class="summary-row"><span>Conditions d'usage</span><span>Acceptées</span></div>
+      </div>
+
+      <div class="decla-box">
+        Je soussigné(e) <span class="decla-name" id="decla-name">—</span>, certifie sur l'honneur l'exactitude de l'ensemble des informations déclarées dans ce formulaire. Je reconnais avoir été informé(e) qu'en cas de fausse déclaration, la responsabilité d'Exoboost ne pourra être engagée pour tout dommage survenu dans ce contexte, et que la responsabilité sera intégralement transférée à ma charge.
+      </div>
+
+      <div class="sign-row">
+        <input type="checkbox" id="sign">
+        <label for="sign">Je certifie l'exactitude de mes déclarations et j'accepte les conditions générales de location Exoboost.</label>
+      </div>
+      <p class="meta" id="timestamp"></p>
+
+      <div id="msg5"></div>
+      <div class="btn-row">
+        <button class="btn back" onclick="goTo(4)">Retour</button>
+        <button class="btn primary" id="s5-submit" onclick="checkS5()">Confirmez et commandez maintenant</button>
+      </div>
+    </div>
+
+    <!-- SCREEN OK -->
+    <div class="screen" id="s-ok">
+      <div class="result-wrap">
+        <div class="result-icon ok">✓</div>
+        <h2>Merci, votre demande est bien enregistrée !</h2>
+        <p>Nous vérifions la disponibilité de nos modèles et revenons vers vous très rapidement.</p>
+        <p>Un email de confirmation vous sera envoyé pour finaliser votre réservation et effectuer le paiement.</p>
+        <button class="btn primary" style="max-width:300px;margin:0 auto;padding:0 24px;" onclick="window.location.href='/'">Revenir sur Exoboost</button>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<script>
+/* ── Read rental config: URL params (primary) + localStorage (fallback) ── */
+var MONTHS_FR = ['janvier','février','mars','avril','mai','juin','juillet','août','septembre','octobre','novembre','décembre'];
+
+var rentalData = null;
+try { rentalData = JSON.parse(localStorage.getItem('exoboost_rental')); } catch(e) {}
+
+var urlParams = new URLSearchParams(window.location.search);
+var modelName = urlParams.get('model') || (rentalData && rentalData.modelName) || null;
+var durationLabel = urlParams.get('duration') || (rentalData && rentalData.durationLabel) || null;
+
+var dateStr = null;
+var urlStart = urlParams.get('start');
+var urlEnd = urlParams.get('end');
+if (urlStart && urlEnd) {
+  var start = new Date(urlStart);
+  var end = new Date(urlEnd);
+  dateStr = start.getDate() + ' au ' + end.getDate() + ' ' + MONTHS_FR[end.getMonth()] + ' ' + end.getFullYear();
+} else if (rentalData && rentalData.startDate && rentalData.endDate) {
+  var start = new Date(rentalData.startDate);
+  var end = new Date(rentalData.endDate);
+  dateStr = start.getDate() + ' au ' + end.getDate() + ' ' + MONTHS_FR[end.getMonth()] + ' ' + end.getFullYear();
+}
+
+if (modelName) {
+  document.getElementById('recap-model').textContent = modelName;
+  document.getElementById('recap-dates').textContent = dateStr || '—';
+  document.getElementById('recap-duration').textContent = durationLabel || '';
+} else {
+  document.getElementById('recap-model').textContent = 'Aucune configuration';
+  document.getElementById('recap-dates').textContent = '—';
+  document.getElementById('recap-duration').textContent = '';
+}
+
+const sizeData = {
+  F:{155:[45,70],157:[45,73],160:[48,75],162:[48,78],165:[48,81],167:[49,82],170:[50,85],172:[52,88],175:[53,90],177:[53,92],180:[54,94],182:[57,95],185:[59,96]},
+  M:{165:[46,85],167:[48,88],170:[50,92],172:[52,94],175:[53,97],177:[54,99],180:[55,100],182:[57,103],185:[59,106],187:[60,109],190:[60,112],192:[62,116],195:[62,118]}
+};
+
+let userData = { prenom:'', nom:'', age:'', email:'', phone:'', phoneCountry:'FR', sex:'', height:'', weight:'' };
+
+/* ── Country combobox (searchable) ── */
+(function(){
+  const input = document.getElementById('phoneCountryLabel');
+  const list  = document.getElementById('phoneCountryList');
+  if (!input || !list) return;
+  const opts = Array.from(list.querySelectorAll('.country-opt'));
+  let isSearching = false;
+
+  function setSelected(opt) {
+    opts.forEach(o => o.classList.remove('active'));
+    opt.classList.add('active');
+    input.value = opt.textContent;
+    input.dataset.iso  = opt.dataset.iso;
+    input.dataset.dial = opt.dataset.dial;
+    input.dataset.min  = opt.dataset.min;
+    input.dataset.max  = opt.dataset.max;
+  }
+  const initial = opts.find(o => o.classList.contains('active')) || opts[0];
+  if (initial) setSelected(initial);
+
+  function openList(search) {
+    list.classList.add('open');
+    input.setAttribute('aria-expanded', 'true');
+    if (search) {
+      isSearching = true;
+      input.removeAttribute('readonly');
+    }
+  }
+  function closeList() {
+    list.classList.remove('open');
+    input.setAttribute('aria-expanded', 'false');
+    input.setAttribute('readonly', '');
+    isSearching = false;
+    opts.forEach(o => o.classList.remove('hidden'));
+    const current = opts.find(o => o.dataset.iso === input.dataset.iso);
+    if (current) input.value = current.textContent;
+  }
+
+  input.addEventListener('mousedown', function(ev){
+    if (list.classList.contains('open')) { closeList(); }
+    else { ev.preventDefault(); openList(true); input.focus(); input.value = ''; opts.forEach(o => o.classList.remove('hidden')); }
+  });
+  input.addEventListener('focus', function(){ if (!list.classList.contains('open')) openList(true); input.value = ''; });
+  input.addEventListener('input', function(){
+    const q = input.value.trim().toLowerCase();
+    opts.forEach(o => {
+      const hay = (o.dataset.search || '') + ' ' + o.textContent.toLowerCase();
+      o.classList.toggle('hidden', q.length > 0 && hay.indexOf(q) === -1);
+    });
+  });
+  input.addEventListener('keydown', function(ev){
+    if (ev.key === 'Escape') { closeList(); input.blur(); }
+    else if (ev.key === 'Enter') {
+      ev.preventDefault();
+      const first = opts.find(o => !o.classList.contains('hidden'));
+      if (first) { setSelected(first); closeList(); input.blur(); }
+    }
+  });
+  opts.forEach(opt => {
+    opt.addEventListener('mousedown', function(ev){
+      ev.preventDefault();
+      setSelected(opt);
+      closeList();
+      input.blur();
+    });
+  });
+  document.addEventListener('mousedown', function(ev){
+    if (!list.contains(ev.target) && ev.target !== input) closeList();
+  });
+})();
+
+function updateProgress(active) {
+  for(let i=1;i<=5;i++){
+    const d = document.getElementById('d'+i);
+    const l = document.getElementById('l'+i);
+    d.className = 'step-dot' + (i < active ? ' done' : i === active ? ' active' : '');
+    d.textContent = i < active ? '✓' : i;
+    l.className = 'step-label' + (i < active ? ' done' : i === active ? ' active' : '');
+    if(i<=4){
+      const line = document.getElementById('line'+i);
+      line.className = 'step-line' + (i < active ? ' done' : '');
+    }
+  }
+}
+
+function goTo(n) {
+  document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+  const map = {1:'s1',2:'s2',3:'s3','2ko':'s2-ko','3ko':'s3-ko',4:'s4',5:'s5','ok':'s-ok'};
+  document.getElementById(map[n]).classList.add('active');
+  if(typeof n === 'number' && n >= 1 && n <= 5) updateProgress(n);
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+
+function showMsg(id, msg, type) {
+  const el = document.getElementById(id);
+  el.innerHTML = msg ? `<div class="alert ${type}">${msg}</div>` : '';
+}
+
+function checkS1() {
+  const p = document.getElementById('prenom').value.trim();
+  const n = document.getElementById('nom').value.trim();
+  const a = parseInt(document.getElementById('age').value);
+  const e = document.getElementById('email').value.trim();
+  if(!p || !n) { showMsg('msg1','Merci de renseigner votre prénom et votre nom.','error'); return; }
+  if(!a || a < 1 || a > 120) { showMsg('msg1','Merci d\'indiquer un âge valide.','error'); return; }
+  if(a < 18) { showMsg('msg1','Vous devez être majeur(e) (18 ans ou plus) pour louer un exosquelette Exoboost.','error'); return; }
+  if(!e || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(e)) { showMsg('msg1','Merci d\'indiquer une adresse email valide.','error'); return; }
+  const phoneLabel = document.getElementById('phoneCountryLabel');
+  const country = phoneLabel.dataset.iso;
+  const dial = phoneLabel.dataset.dial;
+  const minLen = parseInt(phoneLabel.dataset.min);
+  const maxLen = parseInt(phoneLabel.dataset.max);
+  const rawPhone = document.getElementById('phone').value.trim();
+  if(!rawPhone) { showMsg('msg1','Merci d\'indiquer votre numéro de téléphone.','error'); return; }
+  let cleaned = rawPhone.replace(/[\s\-().]/g, '');
+  if (cleaned.startsWith('+')) {
+    if (cleaned.startsWith('+' + dial)) {
+      cleaned = cleaned.slice(dial.length + 1);
+    } else {
+      showMsg('msg1','Le numéro saisi utilise un indicatif différent du pays sélectionné.','error'); return;
+    }
+  } else if (cleaned.startsWith('00' + dial)) {
+    cleaned = cleaned.slice(dial.length + 2);
+  }
+  const euTrunkZero = ['FR','BE','CH','LU','DE','ES','IT','GB'];
+  if (euTrunkZero.indexOf(country) !== -1 && cleaned.startsWith('0')) {
+    cleaned = cleaned.slice(1);
+  }
+  if (!/^\d+$/.test(cleaned)) { showMsg('msg1','Le numéro contient des caractères invalides.','error'); return; }
+  if (cleaned.length < minLen || cleaned.length > maxLen) { showMsg('msg1','Numéro de téléphone invalide pour le pays sélectionné.','error'); return; }
+  userData.prenom = p; userData.nom = n; userData.age = a; userData.email = e;
+  userData.phone = '+' + dial + cleaned;
+  userData.phoneCountry = country;
+  showMsg('msg1','','');
+  goTo(2);
+}
+
+// Reset a <select> to just its placeholder option (safe DOM, no innerHTML)
+function resetSelect(sel, placeholder) {
+  sel.replaceChildren();
+  const o = document.createElement('option');
+  o.value = ''; o.textContent = placeholder;
+  sel.appendChild(o);
+}
+
+// ponytail: interpolate min/max weight for heights that fall between the anchor points in sizeData
+function getRange(sex, h) {
+  const data = sizeData[sex];
+  if(!data) return null;
+  h = parseInt(h, 10);
+  if(data[h]) return data[h];
+  const keys = Object.keys(data).map(Number).sort((a,b) => a-b);
+  if(h <= keys[0]) return data[keys[0]];
+  if(h >= keys[keys.length-1]) return data[keys[keys.length-1]];
+  let lo = keys[0], hi = keys[keys.length-1];
+  for(let i = 0; i < keys.length-1; i++) {
+    if(keys[i] <= h && h <= keys[i+1]) { lo = keys[i]; hi = keys[i+1]; break; }
+  }
+  const t = (h - lo) / (hi - lo);
+  const r0 = data[lo], r1 = data[hi];
+  return [Math.round(r0[0] + t*(r1[0]-r0[0])), Math.round(r0[1] + t*(r1[1]-r0[1]))];
+}
+
+function populateHeight() {
+  const sex = document.getElementById('sex').value;
+  const hSel = document.getElementById('height');
+  const wSel = document.getElementById('weight');
+  resetSelect(hSel, '— cm —');
+  resetSelect(wSel, '— kg —');
+  if(!sex) return;
+  const keys = Object.keys(sizeData[sex]).map(Number).sort((a,b) => a-b);
+  for(let h = keys[0]; h <= keys[keys.length-1]; h++) {
+    const o = document.createElement('option');
+    o.value = h; o.textContent = h + ' cm'; hSel.appendChild(o);
+  }
+}
+
+function populateWeight() {
+  const sex = document.getElementById('sex').value;
+  const h = document.getElementById('height').value;
+  const wSel = document.getElementById('weight');
+  resetSelect(wSel, '— kg —');
+  if(!sex || !h) return;
+  const range = getRange(sex, h);
+  if(!range) return;
+  for(let w = range[0]; w <= range[1]; w++) {
+    const o = document.createElement('option');
+    o.value = w; o.textContent = w + ' kg'; wSel.appendChild(o);
+  }
+}
+
+function checkS2() {
+  const sex = document.getElementById('sex').value;
+  const h = document.getElementById('height').value;
+  const w = document.getElementById('weight').value;
+  if(!sex||!h||!w){ showMsg('msg2','Merci de renseigner tous les champs.','error'); return; }
+  const range = getRange(sex, h);
+  if(!range){ goTo('2ko'); return; }
+  const wn = parseInt(w);
+  if(wn < range[0] || wn > range[1]){ goTo('2ko'); return; }
+  userData.sex = sex; userData.height = h; userData.weight = w;
+  showMsg('msg2','','');
+  goTo(3);
+}
+
+function checkS3() {
+  const ciBoxes = document.querySelectorAll('.ci');
+  const noneBox = document.getElementById('ci-none');
+  const hasCI = Array.from(ciBoxes).some(c => c.checked);
+  if(!hasCI && !noneBox.checked){ showMsg('msg3','Merci de cocher au moins une case, y compris "Aucune de ces situations ne me concerne".','error'); return; }
+  if(hasCI){ goTo('3ko'); return; }
+  showMsg('msg3','','');
+  goTo(4);
+}
+
+function checkS4() {
+  const conds = document.querySelectorAll('.cond');
+  const allChecked = Array.from(conds).every(c => c.checked);
+  if(!allChecked){ showMsg('msg4','Merci de cocher toutes les cases pour continuer.','error'); return; }
+  showMsg('msg4','','');
+  document.getElementById('decla-name').textContent = userData.prenom + ' ' + userData.nom.toUpperCase();
+  document.getElementById('sum-name').textContent = userData.prenom + ' ' + userData.nom.toUpperCase();
+  document.getElementById('sum-phone').textContent = userData.phone || '—';
+  document.getElementById('sum-age').textContent = userData.age + ' ans';
+  const sexLabel = userData.sex === 'F' ? 'Femme' : 'Homme';
+  document.getElementById('sum-mensures').textContent = sexLabel + ' — ' + userData.height + ' cm — ' + userData.weight + ' kg';
+  const now = new Date();
+  document.getElementById('timestamp').textContent = 'Horodatage : ' + now.toLocaleDateString('fr-FR') + ' à ' + now.toLocaleTimeString('fr-FR');
+  goTo(5);
+}
+
+function checkS5() {
+  if(!document.getElementById('sign').checked){ showMsg('msg5','Merci de cocher la case de certification avant de valider.','error'); return; }
+  var btn = document.getElementById('s5-submit');
+  if (btn && btn.disabled) return;
+  showMsg('msg5','','');
+
+  // Stable submissionId across retries (for webhook dedupe)
+  var submissionId = localStorage.getItem('exoboost_pending_submission_id');
+  if (!submissionId) {
+    submissionId = (window.crypto && crypto.randomUUID)
+      ? crypto.randomUUID()
+      : 'sub-' + Date.now() + '-' + Math.random().toString(36).slice(2,10);
+    localStorage.setItem('exoboost_pending_submission_id', submissionId);
+  }
+  var nowIso = new Date().toISOString();
+  var clip = function(v){ return (typeof v === 'string') ? v.slice(0, 500) : v; };
+
+  var payload = {
+    submissionId: submissionId,
+    submittedAt: nowIso,
+    source: 'exoboost-eligibility-page',
+    pageUrl: clip(location.href),
+    userAgent: clip(navigator.userAgent),
+    prenom: clip(userData.prenom) || null,
+    nom: clip(userData.nom) || null,
+    email: clip(userData.email) || null,
+    age: userData.age || null,
+    phone: clip(userData.phone) || null,
+    phoneCountry: clip(userData.phoneCountry) || null,
+    sex: userData.sex || null,
+    height: userData.height || null,
+    weight: userData.weight || null,
+    modelName:      rentalData ? (clip(rentalData.modelName)     || null) : null,
+    durationLabel:  rentalData ? (clip(rentalData.durationLabel) || null) : null,
+    startDate:      rentalData ? (rentalData.startDate           || null) : null,
+    endDate:        rentalData ? (rentalData.endDate             || null) : null,
+    batteries:      rentalData ? (rentalData.batteries           || null) : null,
+    insurance:      rentalData ? (rentalData.insurance           || null) : null,
+    totalPrice:     rentalData ? (rentalData.totalPrice          || null) : null,
+    cautionAmount:  rentalData ? (rentalData.cautionAmount       || null) : null,
+    eligibilityDeclarationAccepted: true,
+    eligibilityTimestamp: nowIso
+  };
+  var body = JSON.stringify(payload);
+  if (body.length > 10240) {
+    showMsg('msg5','Donnees trop volumineuses, contactez-nous directement.','error');
+    console.warn('[eligibility] payload oversized:', body.length);
+    return;
+  }
+
+  var originalLabel = btn ? btn.textContent : null;
+  if (btn) { btn.disabled = true; btn.textContent = 'Envoi en cours...'; }
+  showMsg('msg5','Envoi de votre demande...','info');
+
+  // AbortController cancels the PROMISE only; the underlying request may still reach the webhook.
+  // Retry safety relies on submissionId dedupe (see ADR). Do not remove submissionId persistence.
+  var controller = new AbortController();
+  var timeoutId = setTimeout(function(){ controller.abort(); }, 10000);
+
+  // Content-Type: text/plain is CORS-safe — avoids OPTIONS preflight. n8n parses JSON body regardless.
+  fetch('https://n8n.srv1048592.hstgr.cloud/webhook/rent', {
+    method: 'POST',
+    headers: { 'Content-Type': 'text/plain;charset=UTF-8' },
+    body: body,
+    signal: controller.signal,
+    keepalive: true
+  })
+  .then(function(res){ clearTimeout(timeoutId); if (!res.ok) throw new Error('HTTP ' + res.status); return res; })
+  .then(function(){
+    // Write eligibility-verified state ONLY on 2xx success
+    if (rentalData) {
+      rentalData.eligibilityVerified = true;
+      rentalData.eligibilityTimestamp = nowIso;
+      rentalData.eligibilityName = userData.prenom + ' ' + userData.nom;
+      rentalData.eligibilityEmail = userData.email;
+      rentalData.eligibilityPhone = userData.phone;
+      rentalData.eligibilityPhoneCountry = userData.phoneCountry;
+      rentalData.submissionId = submissionId;
+      localStorage.setItem('exoboost_rental', JSON.stringify(rentalData));
+    }
+    localStorage.removeItem('exoboost_pending_submission_id');
+    // Direct payment: send the buyer straight to Shopify's native checkout for the
+    // rental variant already resolved by the configurator (modèle × durée × Option Sérénité).
+    // Native checkout handles cards / Apple Pay / Klarna — no payment code here.
+    // Caution (deposit) charged as a 2nd line: the 1 € "Caution de garantie" product,
+    // quantity = the € amount (e.g. 250 units × 1 € = 250 €). Refund that line after return.
+    // ponytail: one 1 € caution product, qty = € amount; empty ID → rental-only (falls back cleanly).
+    var CAUTION_VARIANT_ID = '47860157382819'; // Shopify variant of the 1 € "Caution de garantie" product
+    if (rentalData && rentalData.variantId) {
+      var attrs = '?attributes[Dates]=' + encodeURIComponent(dateStr || '') +
+                  '&attributes[Modele]=' + encodeURIComponent(rentalData.modelName || '') +
+                  '&attributes[Ref]=' + encodeURIComponent(submissionId);
+      var items = rentalData.variantId + ':1';
+      var caution = parseInt(rentalData.cautionAmount, 10);
+      if (CAUTION_VARIANT_ID && caution > 0) {
+        items += ',' + CAUTION_VARIANT_ID + ':' + caution;
+      }
+      window.location.href = '/cart/' + items + attrs;
+      return;
+    }
+    goTo('ok');
+  })
+  .catch(function(err){
+    clearTimeout(timeoutId);
+    console.warn('[eligibility] webhook failed:', err && err.message);
+    if (btn) { btn.disabled = false; btn.textContent = originalLabel || 'Valider et réserver'; }
+    showMsg('msg5','Une erreur est survenue lors de l\'envoi. Merci de réessayer ou de nous contacter directement.','error');
+  });
+}
+
+function proceedToContact() {
+  var rental = rentalData;
+  if (!rental) {
+    window.location.href = '/pages/contact';
+    return;
+  }
+
+  var MONTHS_FR = ['janvier','février','mars','avril','mai','juin','juillet','août','septembre','octobre','novembre','décembre'];
+  var start = new Date(rental.startDate);
+  var end = new Date(rental.endDate);
+  var dateStr = start.getDate() + ' au ' + end.getDate() + ' ' + MONTHS_FR[end.getMonth()] + ' ' + end.getFullYear();
+
+  var msg = 'Demande de réservation :\n';
+  msg += '• Modèle : ' + rental.modelName + '\n';
+  msg += '• Dates : ' + dateStr + ' (' + rental.durationLabel + ')\n';
+  msg += '• Batteries : ' + rental.batteries + '\n';
+  msg += '• Option Sérénité : ' + (rental.insurance ? 'Oui' : 'Non') + '\n';
+  msg += '• Total estimé : ' + rental.totalPrice + ' €\n';
+  msg += '• Caution : ' + rental.cautionAmount + ' €\n';
+  msg += '• Éligibilité : Vérifiée le ' + new Date(rental.eligibilityTimestamp).toLocaleDateString('fr-FR');
+
+  var params = new URLSearchParams();
+  params.set('name', rental.eligibilityName || '');
+  params.set('email', rental.eligibilityEmail || '');
+  params.set('phone', rental.eligibilityPhone || '');
+  params.set('product', rental.modelName);
+  params.set('message', msg);
+
+  window.location.href = '/pages/contact?' + params.toString();
+}
+</script>
+</body>
+</html>

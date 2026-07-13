@@ -1,0 +1,13 @@
+{
+  "sections": {
+    "location_configurator_pro": {
+      "type": "location-configurator-pro",
+      "settings": {
+        "heading": "Location Exosquelette Professionnel"
+      }
+    }
+  },
+  "order": [
+    "location_configurator_pro"
+  ]
+}

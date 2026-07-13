@@ -1,0 +1,172 @@
+{% doc %}
+  @prompt
+    Modify the existing Collection list section (template--20669264986275__164659082958ede578) to add the following enhancements:
+    
+    1. **Orange button**: Override the "Voir la collection" button style to display in orange (background orange, white text), without affecting other buttons on the page.
+    
+    2. **Mobile carousel behavior**:
+       - On mobile, each collection card should be centered and take full width (no peek/preview of the next card)
+       - Auto-scroll every 10 seconds to the next card automatically
+       - If the user manually swipes/scrolls, the auto-scroll pauses and does not resume
+       - Smooth scroll animation between cards
+    
+    Apply these changes as a targeted CSS + JS enhancement scoped to this section only.
+{% enddoc %}
+{% assign ai_gen_id = block.id | replace: '_', '' | downcase %}
+
+{% style %}
+  .ai-collection-enhancements-{{ ai_gen_id }} {
+    display: block;
+    width: 100%;
+  }
+
+  #shopify-section-template--20669264986275__164659082958ede578 .collection-list-item__link {
+    background-color: #ff6600;
+    color: #ffffff;
+  }
+
+  #shopify-section-template--20669264986275__164659082958ede578 .collection-list-item__link:hover {
+    background-color: #e55a00;
+    color: #ffffff;
+  }
+
+  @media screen and (max-width: 749px) {
+    #shopify-section-template--20669264986275__164659082958ede578 .collection-list {
+      display: flex;
+      overflow-x: auto;
+      scroll-snap-type: x mandatory;
+      scroll-behavior: smooth;
+      -webkit-overflow-scrolling: touch;
+      scrollbar-width: none;
+      -ms-overflow-style: none;
+    }
+
+    #shopify-section-template--20669264986275__164659082958ede578 .collection-list::-webkit-scrollbar {
+      display: none;
+    }
+
+    #shopify-section-template--20669264986275__164659082958ede578 .collection-list-item {
+      flex: 0 0 100%;
+      scroll-snap-align: center;
+      scroll-snap-stop: always;
+    }
+  }
+{% endstyle %}
+
+<div class="ai-collection-enhancements-{{ ai_gen_id }}" {{ block.shopify_attributes }}>
+  <script>
+    (function() {
+      class CollectionEnhancements{{ ai_gen_id }} extends HTMLElement {
+        constructor() {
+          super();
+          this.sectionId = 'shopify-section-template--20669264986275__164659082958ede578';
+          this.autoScrollInterval = null;
+          this.userInteracted = false;
+          this.autoScrollDelay = 10000;
+        }
+
+        connectedCallback() {
+          if (window.innerWidth <= 749) {
+            this.initMobileCarousel();
+          }
+
+          window.addEventListener('resize', () => {
+            if (window.innerWidth <= 749 && !this.autoScrollInterval && !this.userInteracted) {
+              this.initMobileCarousel();
+            } else if (window.innerWidth > 749 && this.autoScrollInterval) {
+              this.stopAutoScroll();
+            }
+          });
+        }
+
+        initMobileCarousel() {
+          const section = document.getElementById(this.sectionId);
+          if (!section) return;
+
+          const collectionList = section.querySelector('.collection-list');
+          if (!collectionList) return;
+
+          const items = collectionList.querySelectorAll('.collection-list-item');
+          if (items.length <= 1) return;
+
+          let currentIndex = 0;
+
+          const scrollToIndex = (index) => {
+            const item = items[index];
+            if (item) {
+              collectionList.scrollTo({
+                left: item.offsetLeft,
+                behavior: 'smooth'
+              });
+            }
+          };
+
+          const autoScroll = () => {
+            if (this.userInteracted) return;
+
+            currentIndex = (currentIndex + 1) % items.length;
+            scrollToIndex(currentIndex);
+          };
+
+          this.autoScrollInterval = setInterval(autoScroll, this.autoScrollDelay);
+
+          const handleUserInteraction = () => {
+            this.userInteracted = true;
+            this.stopAutoScroll();
+          };
+
+          collectionList.addEventListener('touchstart', handleUserInteraction, { passive: true });
+          collectionList.addEventListener('scroll', () => {
+            if (!this.userInteracted) {
+              const scrollLeft = collectionList.scrollLeft;
+              const itemWidth = items[0].offsetWidth;
+              const newIndex = Math.round(scrollLeft / itemWidth);
+              
+              if (newIndex !== currentIndex) {
+                this.userInteracted = true;
+                this.stopAutoScroll();
+              }
+            }
+          }, { passive: true });
+        }
+
+        stopAutoScroll() {
+          if (this.autoScrollInterval) {
+            clearInterval(this.autoScrollInterval);
+            this.autoScrollInterval = null;
+          }
+        }
+
+        disconnectedCallback() {
+          this.stopAutoScroll();
+        }
+      }
+
+      customElements.define('collection-enhancements-{{ ai_gen_id }}', CollectionEnhancements{{ ai_gen_id }});
+    })();
+  </script>
+</div>
+
+<collection-enhancements-{{ ai_gen_id }}></collection-enhancements-{{ ai_gen_id }}>
+
+{% schema %}
+{
+  "name": "Collection enhancements",
+  "tag": null,
+  "settings": [
+    {
+      "type": "header",
+      "content": "Enhancement settings"
+    },
+    {
+      "type": "paragraph",
+      "content": "This block adds orange button styling and mobile carousel behavior to the Collection list section. The enhancements are scoped to that section only."
+    }
+  ],
+  "presets": [
+    {
+      "name": "Collection enhancements"
+    }
+  ]
+}
+{% endschema %}

@@ -1,0 +1,726 @@
+<style>
+  /* ── ExoBoost — Livraison & Retour ── */
+  .exo-lr *, .exo-lr *::before, .exo-lr *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  .exo-lr {
+    --blue:       #307CF9;
+    --blue-dark:  #1a5fd4;
+    --blue-light: #eef4ff;
+    --blue-xlight:#f5f8ff;
+    --black:      #232323;
+    --white:      #ffffff;
+    --bg:         #f4f4f4;
+    --border:     #ebebeb;
+    --grey-100:   #f4f4f4;
+    --grey-400:   #8f95aa;
+    --grey-600:   #555b72;
+    --text:       #232323;
+    --green:      #16a34a;
+    --green-lt:   #f0fdf4;
+    --orange:     #EA0606;
+    --orange-lt:  #fff5f5;
+    --radius:     10px;
+    --radius-pill:50px;
+    --shadow:     0 1px 3px rgba(0,0,0,0.06);
+    --shadow-md:  0 4px 12px rgba(0,0,0,0.08);
+    font-family: 'Instrument Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    color: var(--text);
+    line-height: 1.6;
+    max-width: 100%;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* ── HERO ── */
+  .exo-lr .page-hero {
+    background: var(--blue);
+    color: var(--white);
+    padding: 60px 48px;
+    border-radius: var(--radius);
+    margin-bottom: 12px;
+    position: relative;
+    overflow: hidden;
+  }
+  .exo-lr .page-hero::before {
+    content: '';
+    position: absolute; inset: 0;
+    background: radial-gradient(ellipse at 80% 20%, rgba(255,255,255,0.1) 0%, transparent 60%);
+    pointer-events: none;
+  }
+  .exo-lr .hero-inner {
+    display: flex; align-items: center; justify-content: space-between; gap: 48px;
+    position: relative; z-index: 1;
+  }
+  .exo-lr .hero-content { max-width: 560px; }
+  .exo-lr .hero-content h1 {
+    font-size: 2.6rem; font-weight: 700; line-height: 1.1;
+    margin-bottom: 16px; color: var(--white); letter-spacing: -1.5px;
+  }
+  .exo-lr .hero-content h1 em { color: #ffd166; font-style: normal; }
+  .exo-lr .hero-content p {
+    font-size: 1rem; color: rgba(255,255,255,.75);
+    line-height: 1.7; max-width: 480px;
+  }
+  .exo-lr .hero-pills { display: flex; gap: 10px; margin-top: 28px; flex-wrap: wrap; }
+  .exo-lr .hero-pill {
+    display: inline-flex; align-items: center; gap: 7px;
+    background: rgba(255,255,255,.12); border: 1px solid rgba(255,255,255,.18);
+    border-radius: var(--radius-pill); padding: 7px 16px;
+    font-size: .8rem; font-weight: 600; color: var(--white);
+  }
+  .exo-lr .hero-stats { display: flex; gap: 14px; flex-shrink: 0; }
+  .exo-lr .hero-stat {
+    text-align: center; background: rgba(255,255,255,.1);
+    border-radius: var(--radius); padding: 22px 28px;
+    border: 1px solid rgba(255,255,255,.15);
+  }
+  .exo-lr .hero-stat .hs-num {
+    font-size: 2rem; font-weight: 700; line-height: 1; color: var(--white);
+    letter-spacing: -1px;
+  }
+  .exo-lr .hero-stat .hs-label {
+    font-size: .7rem; color: rgba(255,255,255,.6); margin-top: 6px;
+    letter-spacing: .05em; text-transform: uppercase; line-height: 1.4;
+  }
+
+  /* ── WRAPPER ── */
+  .exo-lr .page-wrap { max-width: 920px; margin: 0 auto; padding: 0 0 80px; }
+
+  /* ── SECTION TITLES ── */
+  .exo-lr .section-title {
+    display: flex; align-items: center; gap: 14px;
+    margin-bottom: 28px; margin-top: 56px;
+  }
+  .exo-lr .section-title .st-icon {
+    width: 42px; height: 42px; flex-shrink: 0;
+    background: var(--blue); color: var(--white);
+    border-radius: var(--radius); display: flex; align-items: center; justify-content: center;
+  }
+  .exo-lr .section-title .st-icon.orange { background: var(--orange); }
+  .exo-lr .section-title .st-icon.green  { background: var(--green); }
+  .exo-lr .section-title .st-text h2 {
+    font-size: 1.4rem; font-weight: 700; letter-spacing: -0.5px; line-height: 1.2;
+  }
+  .exo-lr .section-title .st-sub {
+    font-size: .82rem; font-weight: 400; color: var(--grey-400); margin-top: 2px;
+  }
+
+  /* ── NOTIFICATION BAND ── */
+  .exo-lr .notif-band {
+    background: var(--white); border: 1px solid var(--border);
+    border-left: 3px solid var(--blue);
+    border-radius: var(--radius); padding: 20px 24px;
+    margin-bottom: 32px; display: flex; gap: 14px; align-items: flex-start;
+    box-shadow: var(--shadow);
+  }
+  .exo-lr .notif-band .nb-icon {
+    width: 32px; height: 32px; flex-shrink: 0;
+    background: var(--blue-light); border-radius: 8px;
+    display: flex; align-items: center; justify-content: center;
+    color: var(--blue);
+  }
+  .exo-lr .notif-band h4 { font-size: .9rem; font-weight: 700; margin-bottom: 4px; }
+  .exo-lr .notif-band p  { font-size: .84rem; color: var(--grey-600); line-height: 1.65; }
+
+  /* ── STEPS (shared) ── */
+  .exo-lr .steps-grid {
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px;
+    margin-bottom: 28px; position: relative;
+  }
+  .exo-lr .steps-grid::before {
+    content: ''; position: absolute;
+    top: 34px; left: calc(16.67% + 16px); right: calc(16.67% + 16px);
+    border-top: 2px dashed var(--border);
+  }
+  .exo-lr .step-card {
+    background: var(--white); border-radius: var(--radius);
+    border: 1px solid var(--border); padding: 28px 20px;
+    box-shadow: var(--shadow); position: relative; z-index: 1;
+    text-align: center; transition: border-color .25s, box-shadow .25s;
+  }
+  .exo-lr .step-card:hover { border-color: var(--blue); box-shadow: var(--shadow-md); }
+  .exo-lr .step-card.green-hover:hover { border-color: var(--green); }
+  .exo-lr .step-num {
+    width: 40px; height: 40px; border-radius: 50%;
+    background: var(--blue); color: var(--white);
+    font-size: 1rem; font-weight: 700;
+    display: flex; align-items: center; justify-content: center;
+    margin: 0 auto 14px;
+  }
+  .exo-lr .step-num.green { background: var(--green); }
+  .exo-lr .step-icon {
+    width: 48px; height: 48px; margin: 0 auto 12px;
+    background: var(--blue-light); border-radius: var(--radius);
+    display: flex; align-items: center; justify-content: center;
+    color: var(--blue);
+  }
+  .exo-lr .step-icon.green { background: var(--green-lt); color: var(--green); }
+  .exo-lr .step-card h3 { font-size: .92rem; font-weight: 700; margin-bottom: 8px; }
+  .exo-lr .step-card p  { font-size: .82rem; color: var(--grey-600); line-height: 1.6; }
+  .exo-lr .step-tag {
+    display: inline-block; margin-top: 12px; font-size: .7rem; font-weight: 700;
+    padding: 3px 12px; border-radius: var(--radius-pill);
+    background: var(--green-lt); color: var(--green);
+  }
+
+  /* ── HIGHLIGHT CARD ── */
+  .exo-lr .highlight-card {
+    background: var(--blue-light); border: 1px solid rgba(48,124,249,.2);
+    border-radius: var(--radius); padding: 28px 32px;
+    margin-bottom: 16px; display: flex; gap: 24px; align-items: flex-start;
+  }
+  .exo-lr .highlight-card .hc-icon {
+    width: 48px; height: 48px; flex-shrink: 0;
+    background: var(--blue); border-radius: var(--radius);
+    display: flex; align-items: center; justify-content: center;
+    color: var(--white);
+  }
+  .exo-lr .highlight-card h3 {
+    font-size: 1.05rem; font-weight: 700; color: var(--blue-dark);
+    margin-bottom: 6px;
+  }
+  .exo-lr .highlight-card p {
+    font-size: .87rem; color: var(--grey-600); line-height: 1.7;
+  }
+  .exo-lr .check-list { margin-top: 14px; display: flex; flex-direction: column; gap: 6px; }
+  .exo-lr .check-item {
+    display: flex; align-items: center; gap: 8px;
+    font-size: .84rem; color: var(--text);
+  }
+  .exo-lr .check-item .ci-ok { color: var(--blue); font-weight: 700; }
+  .exo-lr .hc-badge {
+    display: inline-flex; align-items: center; gap: 6px; margin-top: 14px;
+    background: var(--blue); color: var(--white);
+    font-size: .72rem; font-weight: 700; padding: 5px 14px;
+    border-radius: var(--radius-pill); letter-spacing: .03em;
+  }
+
+  /* ── SIMPLE CARD ── */
+  .exo-lr .simple-card {
+    background: var(--white); border: 1px solid var(--border);
+    border-radius: var(--radius); padding: 22px 26px;
+    display: flex; align-items: center; gap: 18px;
+    box-shadow: var(--shadow); margin-bottom: 32px;
+  }
+  .exo-lr .simple-card .sc-icon {
+    width: 44px; height: 44px; flex-shrink: 0;
+    background: var(--grey-100); border-radius: var(--radius);
+    display: flex; align-items: center; justify-content: center;
+    color: var(--grey-600);
+  }
+  .exo-lr .simple-card h3 { font-size: .92rem; font-weight: 700; margin-bottom: 4px; }
+  .exo-lr .simple-card p  { font-size: .84rem; color: var(--grey-600); line-height: 1.6; }
+  .exo-lr .simple-card .sc-tag {
+    display: inline-block; margin-top: 8px; font-size: .68rem; font-weight: 700;
+    padding: 3px 12px; border-radius: var(--radius-pill);
+    background: var(--grey-100); color: var(--grey-600);
+  }
+
+  /* ── CAUTION BANNER ── */
+  .exo-lr .caution-banner {
+    display: flex; align-items: center; gap: 18px;
+    background: var(--green-lt); border: 1px solid #bbf7d0;
+    border-radius: var(--radius); padding: 20px 26px; margin-bottom: 32px;
+  }
+  .exo-lr .caution-banner .cb-icon {
+    width: 44px; height: 44px; flex-shrink: 0;
+    background: var(--green); border-radius: var(--radius);
+    display: flex; align-items: center; justify-content: center;
+    color: var(--white);
+  }
+  .exo-lr .caution-banner strong { font-size: .95rem; display: block; color: var(--green); }
+  .exo-lr .caution-banner span { font-size: .84rem; color: var(--grey-600); margin-top: 3px; display: block; line-height: 1.6; }
+
+  /* ── LABEL BOX ── */
+  .exo-lr .label-box {
+    background: var(--green-lt); border: 1px solid #bbf7d0;
+    border-radius: var(--radius); padding: 26px 30px;
+    display: flex; gap: 24px; align-items: flex-start; margin-bottom: 16px;
+  }
+  .exo-lr .label-visual {
+    flex-shrink: 0; width: 110px; height: 78px;
+    background: var(--white); border-radius: 8px;
+    border: 2px dashed var(--green); display: flex; flex-direction: column;
+    align-items: center; justify-content: center; gap: 4px;
+  }
+  .exo-lr .label-visual .lv-title {
+    font-size: .55rem; font-weight: 800; letter-spacing: .1em;
+    text-transform: uppercase; color: var(--green);
+  }
+  .exo-lr .label-visual .lv-bars { font-size: .8rem; color: var(--black); letter-spacing: .06em; }
+  .exo-lr .label-visual .lv-tag {
+    font-size: .5rem; background: var(--orange); color: var(--white);
+    padding: 1px 6px; border-radius: 3px; font-weight: 700;
+  }
+  .exo-lr .label-box h3 { font-size: .95rem; font-weight: 700; margin-bottom: 6px; color: var(--green); }
+  .exo-lr .label-box p  { font-size: .84rem; color: var(--grey-600); line-height: 1.7; }
+
+  /* ── LOST LABEL ── */
+  .exo-lr .lost-label {
+    background: var(--orange-lt); border: 1px solid #fca5a5;
+    border-radius: var(--radius); padding: 18px 22px; margin-bottom: 32px;
+    display: flex; align-items: center; gap: 14px;
+  }
+  .exo-lr .lost-label .ll-icon {
+    width: 36px; height: 36px; flex-shrink: 0;
+    background: #fee2e2; border-radius: 8px;
+    display: flex; align-items: center; justify-content: center;
+    color: var(--orange);
+  }
+  .exo-lr .lost-label p { font-size: .84rem; color: var(--grey-600); line-height: 1.6; }
+  .exo-lr .lost-label a { color: var(--blue); font-weight: 600; text-decoration: none; }
+  .exo-lr .lost-label a:hover { text-decoration: underline; }
+
+  /* ── PACKING CHECKLIST ── */
+  .exo-lr .packing-box {
+    background: var(--white); border: 1px solid var(--border);
+    border-radius: var(--radius); padding: 26px 28px; margin-bottom: 32px;
+    box-shadow: var(--shadow);
+  }
+  .exo-lr .packing-box h3 {
+    font-size: .92rem; font-weight: 700; margin-bottom: 18px;
+    display: flex; align-items: center; gap: 10px;
+  }
+  .exo-lr .packing-list { display: flex; flex-direction: column; gap: 8px; }
+  .exo-lr .pitem {
+    display: flex; align-items: flex-start; gap: 12px;
+    padding: 12px 16px; border-radius: 8px; background: var(--grey-100);
+  }
+  .exo-lr .pitem .pi-icon {
+    width: 24px; height: 24px; flex-shrink: 0; margin-top: 1px;
+    background: var(--blue-light); border-radius: 6px;
+    display: flex; align-items: center; justify-content: center;
+    color: var(--blue); font-size: .75rem;
+  }
+  .exo-lr .pitem .pi-text { font-size: .84rem; line-height: 1.5; }
+  .exo-lr .pitem .pi-text strong { display: block; margin-bottom: 2px; }
+  .exo-lr .pitem .pi-text span { color: var(--grey-600); font-size: .8rem; }
+  .exo-lr .pitem.warn {
+    background: var(--orange-lt); border: 1px solid #fca5a5;
+  }
+  .exo-lr .pitem.warn .pi-icon {
+    background: #fee2e2; color: var(--orange);
+  }
+
+  /* ── FAQ ── */
+  .exo-lr .faq-list { display: flex; flex-direction: column; gap: 8px; margin-bottom: 48px; }
+  .exo-lr .faq-item {
+    background: var(--white); border: 1px solid var(--border);
+    border-radius: var(--radius); overflow: hidden;
+    transition: border-color .2s;
+  }
+  .exo-lr .faq-item.open { border-color: var(--blue); }
+  .exo-lr .faq-q {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 16px 22px; cursor: pointer; font-weight: 600; font-size: .9rem;
+    user-select: none; gap: 16px; transition: background .15s;
+  }
+  .exo-lr .faq-q:hover { background: var(--blue-xlight); }
+  .exo-lr .faq-chevron {
+    color: var(--grey-400); flex-shrink: 0; transition: transform .25s;
+  }
+  .exo-lr .faq-item.open .faq-chevron { transform: rotate(180deg); color: var(--blue); }
+  .exo-lr .faq-a {
+    display: none; padding: 0 22px 18px; font-size: .84rem;
+    color: var(--grey-600); line-height: 1.7;
+  }
+  .exo-lr .faq-item.open .faq-a { display: block; }
+
+  /* ── CONTACT CTA ── */
+  .exo-lr .contact-cta {
+    background: var(--blue); border-radius: var(--radius);
+    padding: 48px; text-align: center; color: var(--white);
+    position: relative; overflow: hidden;
+  }
+  .exo-lr .contact-cta::before {
+    content: '';
+    position: absolute; inset: 0;
+    background: radial-gradient(ellipse at 30% 80%, rgba(255,255,255,0.08) 0%, transparent 60%);
+    pointer-events: none;
+  }
+  .exo-lr .contact-cta h2 {
+    font-size: 1.5rem; font-weight: 700; margin-bottom: 10px;
+    color: var(--white); letter-spacing: -0.5px; position: relative;
+  }
+  .exo-lr .contact-cta p {
+    font-size: .92rem; color: rgba(255,255,255,.75); margin-bottom: 28px;
+    position: relative;
+  }
+  .exo-lr .cta-row { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; position: relative; }
+  .exo-lr .cta-btn {
+    display: inline-flex; align-items: center; gap: 8px;
+    padding: 13px 28px; border-radius: var(--radius-pill);
+    font-size: .88rem; font-weight: 700; font-family: inherit;
+    cursor: pointer; transition: all .25s; text-decoration: none; border: none;
+  }
+  .exo-lr .cta-btn.primary { background: var(--white); color: var(--blue); }
+  .exo-lr .cta-btn.primary:hover { background: #e8f0fe; }
+  .exo-lr .cta-btn.secondary {
+    background: rgba(255,255,255,.12); color: var(--white);
+    border: 1.5px solid rgba(255,255,255,.25);
+  }
+  .exo-lr .cta-btn.secondary:hover { background: rgba(255,255,255,.22); }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 768px) {
+    .exo-lr .page-hero { padding: 32px 20px; border-radius: 8px; }
+    .exo-lr .hero-inner { flex-direction: column; gap: 24px; }
+    .exo-lr .hero-content h1 { font-size: 1.7rem; letter-spacing: -1px; }
+    .exo-lr .hero-content p { font-size: .88rem; }
+    .exo-lr .hero-pills { gap: 8px; }
+    .exo-lr .hero-pill { padding: 6px 12px; font-size: .72rem; }
+    .exo-lr .hero-stats { justify-content: center; gap: 10px; width: 100%; }
+    .exo-lr .hero-stat { padding: 16px 0; flex: 1; min-width: 0; }
+    .exo-lr .hero-stat .hs-num { font-size: 1.5rem; }
+    .exo-lr .hero-stat .hs-label { font-size: .62rem; }
+    .exo-lr .section-title { margin-top: 36px; margin-bottom: 20px; gap: 12px; }
+    .exo-lr .section-title .st-icon { width: 36px; height: 36px; }
+    .exo-lr .section-title .st-icon svg { width: 16px; height: 16px; }
+    .exo-lr .section-title .st-text h2 { font-size: 1.15rem; }
+    .exo-lr .notif-band { padding: 16px 18px; gap: 12px; }
+    .exo-lr .steps-grid { grid-template-columns: 1fr; gap: 12px; }
+    .exo-lr .steps-grid::before { display: none; }
+    .exo-lr .step-card { padding: 22px 18px; display: flex; flex-direction: column; align-items: center; }
+    .exo-lr .highlight-card { flex-direction: column; padding: 22px 20px; gap: 16px; }
+    .exo-lr .highlight-card .hc-icon { width: 40px; height: 40px; }
+    .exo-lr .simple-card { flex-direction: column; text-align: center; padding: 20px 18px; gap: 14px; }
+    .exo-lr .caution-banner { flex-direction: column; text-align: center; padding: 20px 18px; gap: 14px; }
+    .exo-lr .caution-banner .cb-icon { margin: 0 auto; }
+    .exo-lr .label-box { flex-direction: column; align-items: center; text-align: center; padding: 22px 18px; gap: 16px; }
+    .exo-lr .lost-label { flex-direction: column; text-align: center; padding: 18px; gap: 12px; }
+    .exo-lr .lost-label .ll-icon { margin: 0 auto; }
+    .exo-lr .packing-box { padding: 20px 18px; }
+    .exo-lr .pitem { padding: 10px 14px; }
+    .exo-lr .faq-q { padding: 14px 18px; font-size: .85rem; }
+    .exo-lr .faq-a { padding: 0 18px 16px; font-size: .82rem; }
+    .exo-lr .contact-cta { padding: 32px 20px; }
+    .exo-lr .contact-cta h2 { font-size: 1.2rem; }
+    .exo-lr .contact-cta p { font-size: .85rem; }
+    .exo-lr .cta-row { flex-direction: column; gap: 8px; }
+    .exo-lr .cta-btn { justify-content: center; width: 100%; padding: 12px 20px; }
+    .exo-lr .page-wrap { padding: 0 0 48px; }
+  }
+</style>
+
+<div class="exo-lr">
+
+  <!-- ═══════════ HERO ═══════════ -->
+  <div class="page-hero">
+    <div class="hero-inner">
+      <div class="hero-content">
+        <h1>Réception &amp; <em>Retour</em><br>sans stress.</h1>
+        <p>Vous choisissez vos dates. On s'occupe du reste. Votre exosquelette vous attend en point relais — et le retour, c'est une étiquette déjà dans le colis.</p>
+        <div class="hero-pills">
+          <div class="hero-pill">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+            Point relais recommandé
+          </div>
+          <div class="hero-pill">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 12 20 22 4 22 4 12"/><rect x="2" y="7" width="20" height="5"/><path d="M12 22V7"/></svg>
+            Retour gratuit — étiquette fournie
+          </div>
+          <div class="hero-pill">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 13 19.79 19.79 0 0 1 1.61 4.45 2 2 0 0 1 3.6 2.23h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L7.91 9.91a16 16 0 0 0 6.18 6.18z"/></svg>
+            ExoBoost vous contacte directement
+          </div>
+        </div>
+      </div>
+      <div class="hero-stats">
+        <div class="hero-stat">
+          <div class="hs-num">0&euro;</div>
+          <div class="hs-label">Frais de<br>retour</div>
+        </div>
+        <div class="hero-stat">
+          <div class="hs-num">3j</div>
+          <div class="hs-label">Remb.<br>caution</div>
+        </div>
+        <div class="hero-stat">
+          <div class="hs-num">+25k</div>
+          <div class="hs-label">Points<br>relais</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══════════ CONTENT ═══════════ -->
+  <div class="page-wrap">
+
+    <!-- ── SECTION 1 : RÉCEPTION ── -->
+    <div class="section-title">
+      <div class="st-icon">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><polyline points="3.27 6.96 12 12.01 20.73 6.96"/><line x1="12" y1="22.08" x2="12" y2="12"/></svg>
+      </div>
+      <div class="st-text">
+        <h2>Récupérer mon exosquelette</h2>
+        <div class="st-sub">ExoBoost vous prévient dès que votre colis est disponible</div>
+      </div>
+    </div>
+
+    <!-- Notification band -->
+    <div class="notif-band">
+      <div class="nb-icon">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+      </div>
+      <div>
+        <h4>On vous contacte nous-mêmes — pas le transporteur</h4>
+        <p>Vous recevrez un message d'ExoBoost (email + SMS) dès que votre colis est prêt à être récupéré. Pas de notification transporteur, pas d'intermédiaire — c'est nous qui vous tenons informé à chaque étape.</p>
+      </div>
+    </div>
+
+    <!-- Reception steps -->
+    <div class="steps-grid">
+      <div class="step-card">
+        <div class="step-num">1</div>
+        <div class="step-icon">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+        </div>
+        <h3>Vous réservez vos dates</h3>
+        <p>Choisissez votre modèle, votre date de début et votre date de fin. On gère tout le reste de notre côté.</p>
+      </div>
+      <div class="step-card">
+        <div class="step-num">2</div>
+        <div class="step-icon">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+        </div>
+        <h3>On vous envoie un message</h3>
+        <p>ExoBoost vous contacte par email et SMS pour vous indiquer où et quand récupérer votre exosquelette.</p>
+      </div>
+      <div class="step-card">
+        <div class="step-num">3</div>
+        <div class="step-icon">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+        </div>
+        <h3>Vous récupérez le colis</h3>
+        <p>En point relais près de chez vous, ou à domicile si vous avez choisi cette option. L'exo est chargé à 100%, prêt à l'emploi.</p>
+      </div>
+    </div>
+
+    <!-- Point relais highlight -->
+    <div class="highlight-card">
+      <div class="hc-icon">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+      </div>
+      <div style="flex:1;">
+        <h3>Point relais — l'option recommandée</h3>
+        <p>Pas d'absent, pas de colis raté, pas de deuxième tentative. Vous récupérez votre exosquelette quand ça vous arrange, 7j/7, dans plus de 25 000 points partout en France.</p>
+        <div class="check-list">
+          <div class="check-item"><span class="ci-ok">&#10003;</span> Disponible plusieurs jours — récupérez à votre rythme</div>
+          <div class="check-item"><span class="ci-ok">&#10003;</span> Ouvert tôt le matin, en soirée et le samedi dans la plupart des points</div>
+          <div class="check-item"><span class="ci-ok">&#10003;</span> Aucun risque de loupé — le colis vous attend</div>
+        </div>
+        <span class="hc-badge">
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+          Sélectionnable à l'étape de paiement
+        </span>
+      </div>
+    </div>
+
+    <!-- Domicile -->
+    <div class="simple-card">
+      <div class="sc-icon">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+      </div>
+      <div>
+        <h3>Livraison à domicile</h3>
+        <p>Disponible si vous préférez être livré directement chez vous. ExoBoost vous contacte la veille pour confirmer le créneau. Pensez à être présent — en cas d'absence, le colis repart en point relais.</p>
+        <span class="sc-tag">Option disponible au paiement</span>
+      </div>
+    </div>
+
+    <!-- ── SECTION 2 : RETOUR ── -->
+    <div class="section-title">
+      <div class="st-icon orange">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="1 4 1 10 7 10"/><path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"/></svg>
+      </div>
+      <div class="st-text">
+        <h2>Retourner mon exosquelette</h2>
+        <div class="st-sub">100% gratuit — 3 étapes, 5 minutes</div>
+      </div>
+    </div>
+
+    <!-- Caution banner -->
+    <div class="caution-banner">
+      <div class="cb-icon">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="1" y="4" width="22" height="16" rx="2" ry="2"/><line x1="1" y1="10" x2="23" y2="10"/></svg>
+      </div>
+      <div>
+        <strong>Caution remboursée sous 5 jours ouvrés</strong>
+        <span>Dès réception et vérification de l'appareil par nos équipes, votre caution est restituée automatiquement sur votre moyen de paiement. Aucune démarche nécessaire de votre côté.</span>
+      </div>
+    </div>
+
+    <!-- Return steps -->
+    <div class="steps-grid">
+      <div class="step-card green-hover">
+        <div class="step-num green">1</div>
+        <div class="step-icon green">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><polyline points="3.27 6.96 12 12.01 20.73 6.96"/><line x1="12" y1="22.08" x2="12" y2="12"/></svg>
+        </div>
+        <h3>Remettez l'exo dans le carton</h3>
+        <p>Replacez l'exosquelette dans son emballage d'origine, exactement comme vous l'avez reçu — avec le chargeur, la sacoche et tous les accessoires.</p>
+        <span class="step-tag">Tel qu'à la réception</span>
+      </div>
+      <div class="step-card green-hover">
+        <div class="step-num green">2</div>
+        <div class="step-icon green">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"/><line x1="7" y1="7" x2="7.01" y2="7"/></svg>
+        </div>
+        <h3>Collez l'étiquette RETOUR</h3>
+        <p>Fermez le carton avec du scotch. Collez l'étiquette retour (déjà dans votre colis) par-dessus l'ancienne adresse. C'est tout.</p>
+        <span class="step-tag">Déjà dans le colis</span>
+      </div>
+      <div class="step-card green-hover">
+        <div class="step-num green">3</div>
+        <div class="step-icon green">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+        </div>
+        <h3>Déposez en point relais</h3>
+        <p>Rendez-vous dans n'importe quel point relais. Gardez le récépissé — il prouve le dépôt et déclenche le remboursement de votre caution.</p>
+        <span class="step-tag">+25 000 points en France</span>
+      </div>
+    </div>
+
+    <!-- Étiquette info -->
+    <div class="label-box">
+      <div class="label-visual">
+        <div class="lv-title">ExoBoost Return</div>
+        <div class="lv-bars">||| || ||||</div>
+        <div class="lv-tag">RETOUR</div>
+      </div>
+      <div>
+        <h3>L'étiquette retour est déjà dans votre colis</h3>
+        <p>Elle est glissée sous le plateau en mousse à l'intérieur de la boîte. Pas d'impression, pas de démarche en ligne.</p>
+        <div class="check-list">
+          <div class="check-item"><span class="ci-ok" style="color:var(--green)">&#10003;</span> Pré-affranchie — aucun frais de port</div>
+          <div class="check-item"><span class="ci-ok" style="color:var(--green)">&#10003;</span> Valable 30 jours après la fin de votre location</div>
+          <div class="check-item"><span class="ci-ok" style="color:var(--green)">&#10003;</span> ExoBoost vous confirme la réception par email</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Étiquette perdue -->
+    <div class="lost-label">
+      <div class="ll-icon">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+      </div>
+      <p><strong>Étiquette perdue ou endommagée ?</strong> Écrivez-nous à <a href="mailto:contact@exoboost.fr">contact@exoboost.fr</a> ou via le chat — on vous en renvoie une en 30 minutes (lun–ven 9h–18h / sam 10h–16h).</p>
+    </div>
+
+    <!-- Checklist emballage -->
+    <div class="packing-box">
+      <h3>
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#307CF9" stroke-width="2.5"><polyline points="9 11 12 14 22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+        Checklist avant de fermer le carton
+      </h3>
+      <div class="packing-list">
+        <div class="pitem">
+          <div class="pi-icon">
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg>
+          </div>
+          <div class="pi-text"><strong>L'exosquelette est dans sa housse de transport</strong><span>Rangez-le dans la sacoche noire fournie avant de le placer dans le carton.</span></div>
+        </div>
+        <div class="pitem">
+          <div class="pi-icon">
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg>
+          </div>
+          <div class="pi-text"><strong>Chargeur et câble sont inclus</strong><span>Le chargeur et son câble doivent être dans la sacoche accessoires.</span></div>
+        </div>
+        <div class="pitem">
+          <div class="pi-icon">
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg>
+          </div>
+          <div class="pi-text"><strong>La batterie est débranchée</strong><span>Débranchez la batterie de l'exosquelette avant l'expédition — requis pour le transport.</span></div>
+        </div>
+        <div class="pitem">
+          <div class="pi-icon">
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg>
+          </div>
+          <div class="pi-text"><strong>Le carton est fermé avec du scotch</strong><span>Scotchez les bords supérieurs et inférieurs. Le carton d'origine est conçu pour être réutilisé.</span></div>
+        </div>
+        <div class="pitem warn">
+          <div class="pi-icon">
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+          </div>
+          <div class="pi-text"><strong>N'ajoutez rien d'autre dans le carton</strong><span>Le plateau en mousse est dimensionné uniquement pour l'exosquelette. Tout ajout risque d'endommager l'appareil pendant le transport.</span></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── FAQ ── -->
+    <div class="section-title">
+      <div class="st-icon green">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+      </div>
+      <div class="st-text">
+        <h2>Questions fréquentes</h2>
+        <div class="st-sub">Réception, retour, caution</div>
+      </div>
+    </div>
+
+    <div class="faq-list">
+      <div class="faq-item" id="exo-faq1">
+        <div class="faq-q" onclick="document.getElementById('exo-faq1').classList.toggle('open')">
+          Comment je sais quand mon exosquelette est disponible ?
+          <span class="faq-chevron"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg></span>
+        </div>
+        <div class="faq-a">ExoBoost vous envoie un email et un SMS dès que votre colis est prêt à être récupéré. Pas besoin de surveiller un numéro de suivi — on s'en charge et on vous contacte directement.</div>
+      </div>
+
+      <div class="faq-item" id="exo-faq2">
+        <div class="faq-q" onclick="document.getElementById('exo-faq2').classList.toggle('open')">
+          Combien de temps le point relais garde mon colis ?
+          <span class="faq-chevron"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg></span>
+        </div>
+        <div class="faq-a">Votre colis est conservé <strong>15 jours</strong> en point relais. Si vous ne le récupérez pas dans ce délai, il nous est retourné et votre réservation est annulée. On vous préviendra avant que ce délai arrive.</div>
+      </div>
+
+      <div class="faq-item" id="exo-faq3">
+        <div class="faq-q" onclick="document.getElementById('exo-faq3').classList.toggle('open')">
+          L'exosquelette est arrivé endommagé. Que faire ?
+          <span class="faq-chevron"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg></span>
+        </div>
+        <div class="faq-a">Ne l'utilisez pas. Prenez des photos du carton et de l'appareil dès réception, puis contactez-nous immédiatement. On organise un échange sans frais et on gère le retour du matériel. Votre caution est intégralement préservée.</div>
+      </div>
+
+      <div class="faq-item" id="exo-faq4">
+        <div class="faq-q" onclick="document.getElementById('exo-faq4').classList.toggle('open')">
+          Puis-je rendre l'exosquelette avant la fin de ma location ?
+          <span class="faq-chevron"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg></span>
+        </div>
+        <div class="faq-a">Oui. Retournez-le à tout moment avec l'étiquette fournie. Les jours non utilisés vous sont remboursés en avoir ou sur votre moyen de paiement, au prorata, dès réception du retour de notre côté.</div>
+      </div>
+
+      <div class="faq-item" id="exo-faq5">
+        <div class="faq-q" onclick="document.getElementById('exo-faq5').classList.toggle('open')">
+          Combien de temps ai-je pour déposer le colis après la fin de ma location ?
+          <span class="faq-chevron"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg></span>
+        </div>
+        <div class="faq-a">Vous avez <strong>48h après la date de fin</strong> pour déposer le colis en point relais. Au-delà, des frais de prolongation sont facturés à la journée au tarif normal du modèle loué.</div>
+      </div>
+
+      <div class="faq-item" id="exo-faq6">
+        <div class="faq-q" onclick="document.getElementById('exo-faq6').classList.toggle('open')">
+          Je n'ai plus le carton d'origine. Comment faire ?
+          <span class="faq-chevron"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg></span>
+        </div>
+        <div class="faq-a">Contactez-nous — on vous envoie gratuitement un kit d'emballage de remplacement (carton renforcé + calages mousse) livré sous 24h. N'utilisez pas un carton inadapté : les articulations de l'exosquelette doivent être immobilisées pendant le transport.</div>
+      </div>
+    </div>
+
+    <!-- ── CONTACT CTA ── -->
+    <div class="contact-cta">
+      <h2>Un doute sur votre livraison ou votre retour ?</h2>
+      <p>L'équipe ExoBoost répond du lundi au vendredi 9h–18h, samedi 10h–16h. Réponse garantie sous 2h.</p>
+      <div class="cta-row">
+        <a href="mailto:contact@exoboost.fr" class="cta-btn primary">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+          Nous écrire
+        </a>
+        <a href="tel:+33800555123" class="cta-btn secondary">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 13 19.79 19.79 0 0 1 1.61 4.45 2 2 0 0 1 3.6 2.23h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L7.91 9.91a16 16 0 0 0 6.18 6.18z"/></svg>
+          Appeler ExoBoost
+        </a>
+      </div>
+    </div>
+
+  </div>
+</div>

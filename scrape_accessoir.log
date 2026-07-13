@@ -1,0 +1,27 @@
+
+=== [2026-05-08T17:05:33.862Z] Scraping https://hypershell.tech/products/intelligent-battery?variant=46103183622380 ===
+[intelligent-battery] Page 1: 5 reviews
+[intelligent-battery] Page 2: +5 (total: 10)
+[intelligent-battery] Page 3: +5 (total: 15)
+[intelligent-battery] Page 4: +4 (total: 19)
+[intelligent-battery] Stop at page 5: no-next
+[intelligent-battery] DONE: 19 reviews, avg 4.74, written to reviews-battery.json
+
+=== [2026-05-08T17:06:40.377Z] Scraping https://hypershell.tech/products/aeroflex-kit?variant=46103182934252 ===
+[aeroflex-kit] Page 1: 5 reviews
+[aeroflex-kit] Page 2: +2 (total: 7)
+[aeroflex-kit] Stop at page 3: no-next
+[aeroflex-kit] DONE: 7 reviews, avg 5.00, written to reviews-aeroflex.json
+
+=== [2026-05-08T17:07:09.993Z] Scraping https://hypershell.tech/products/4-port-charging-hub?variant=46347271176428 ===
+[4-port-charging-hub] Page 1: 5 reviews
+[4-port-charging-hub] Page 2: +5 (total: 10)
+[4-port-charging-hub] Page 3: +5 (total: 15)
+[4-port-charging-hub] Page 4: +5 (total: 20)
+[4-port-charging-hub] Page 5: +5 (total: 25)
+[4-port-charging-hub] Page 6: +5 (total: 30)
+[4-port-charging-hub] Page 7: +4 (total: 34)
+[4-port-charging-hub] Stop at page 8: no-next
+[4-port-charging-hub] DONE: 34 reviews, avg 4.91, written to reviews-hub.json
+
+═══ ALL DONE in 212s ═══

@@ -1,0 +1,409 @@
+<style>
+  .pro-hero {
+    position: relative;
+    min-height: 550px;
+    background-size: cover;
+    background-position: center center;
+    background-repeat: no-repeat;
+    display: flex;
+    align-items: center;
+    overflow: hidden;
+  }
+
+  .pro-hero__overlay {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+  }
+
+  .pro-hero__container {
+    position: relative;
+    z-index: 2;
+    width: 100%;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 60px 40px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 40px;
+  }
+
+  .pro-hero__content {
+    max-width: 560px;
+  }
+
+  .pro-hero__title {
+    font-size: 56px;
+    font-weight: 700;
+    color: #ffffff;
+    margin: 0 0 16px 0;
+    line-height: 1.2;
+    letter-spacing: -0.02em;
+  }
+
+  .pro-hero__subtitle {
+    font-size: 22px;
+    font-weight: 400;
+    color: rgba(255, 255, 255, 0.8);
+    margin: 0 0 32px 0;
+    line-height: 1.6;
+  }
+
+  .pro-hero__features {
+    list-style: none;
+    padding: 0;
+    margin: 0 0 36px 0;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  .pro-hero__feature {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+  }
+
+  .pro-hero__feature-icon {
+    flex-shrink: 0;
+    width: 40px;
+    height: 40px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(4px);
+    -webkit-backdrop-filter: blur(4px);
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    border-radius: 10px;
+    font-size: 20px;
+  }
+
+  .pro-hero__feature-text {
+    font-size: 20px;
+    font-weight: 500;
+    color: #ffffff;
+    line-height: 1.4;
+  }
+
+  .pro-hero__btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 14px 32px;
+    background-color: #307CF9;
+    color: #ffffff;
+    font-size: 20px;
+    font-weight: 600;
+    text-decoration: none;
+    border-radius: 8px;
+    transition: background-color 0.25s ease, transform 0.2s ease;
+    border: none;
+    cursor: pointer;
+  }
+
+  .pro-hero__btn:hover {
+    background-color: #1b63d8;
+    transform: translateY(-1px);
+    color: #ffffff;
+    text-decoration: none;
+  }
+
+  .pro-hero__btn-arrow {
+    transition: transform 0.25s ease;
+  }
+
+  .pro-hero__btn:hover .pro-hero__btn-arrow {
+    transform: translateX(3px);
+  }
+
+  .pro-hero__product {
+    flex-shrink: 0;
+  }
+
+  .pro-hero__product-img {
+    max-width: 380px;
+    height: auto;
+    filter: drop-shadow(0 20px 40px rgba(0, 0, 0, 0.4));
+  }
+
+  @media screen and (max-width: 768px) {
+    .pro-hero {
+      min-height: 480px;
+    }
+
+    .pro-hero__container {
+      flex-direction: column;
+      padding: 48px 24px;
+      text-align: left;
+    }
+
+    .pro-hero__title {
+      font-size: 40px;
+    }
+
+    .pro-hero__subtitle {
+      font-size: 18px;
+    }
+
+    .pro-hero__feature-icon {
+      width: 36px;
+      height: 36px;
+      font-size: 17px;
+    }
+
+    .pro-hero__feature-text {
+      font-size: 17px;
+    }
+
+    .pro-hero__btn {
+      width: 100%;
+      justify-content: center;
+      padding: 16px 28px;
+    }
+
+    .pro-hero__product {
+      display: none;
+    }
+  }
+</style>
+
+<section
+  class="pro-hero"
+  id="section-{{ section.id }}"
+  style="background-image: url('{{ section.settings.bg_image }}'); background-position: {{ section.settings.bg_position }}; min-height: {{ section.settings.min_height }}px;"
+>
+  <div
+    class="pro-hero__overlay"
+    style="background: linear-gradient(105deg, rgba(0,0,0,{{ section.settings.overlay_opacity | divided_by: 100.0 | plus: 0.2 }}) 0%, rgba(0,0,0,{{ section.settings.overlay_opacity | divided_by: 100.0 }}) 50%, rgba(0,0,0,{{ section.settings.overlay_opacity | divided_by: 100.0 | minus: 0.35 | at_least: 0 }}) 100%);"
+  ></div>
+
+  <div class="pro-hero__container">
+    <div class="pro-hero__content">
+      <h2 class="pro-hero__title" style="color: {{ section.settings.text_color }};">
+        {{ section.settings.title }}
+      </h2>
+      <p class="pro-hero__subtitle" style="color: {{ section.settings.text_color }}; opacity: 0.8;">
+        {{ section.settings.subtitle }}
+      </p>
+
+      <ul class="pro-hero__features">
+        {% for block in section.blocks %}
+          {% if block.type == 'feature' %}
+            <li class="pro-hero__feature" {{ block.shopify_attributes }}>
+              {% if block.settings.icon != blank %}
+                <span class="pro-hero__feature-icon">{{ block.settings.icon }}</span>
+              {% endif %}
+              <span class="pro-hero__feature-text" style="color: {{ section.settings.text_color }};">
+                {{ block.settings.text }}
+              </span>
+            </li>
+          {% endif %}
+        {% endfor %}
+      </ul>
+
+      {% if section.settings.button_text != blank %}
+        <a
+          href="{{ section.settings.button_link }}"
+          class="pro-hero__btn"
+          style="background-color: {{ section.settings.accent_color }};"
+        >
+          {{ section.settings.button_text }}
+          <svg class="pro-hero__btn-arrow" width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M3 8H13M13 8L8.5 3.5M13 8L8.5 12.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </a>
+      {% endif %}
+    </div>
+
+    {% if section.settings.show_product_image and section.settings.product_image != blank %}
+      <div class="pro-hero__product">
+        <img
+          src="{{ section.settings.product_image }}"
+          alt="{{ section.settings.product_image_alt | default: 'Exosquelette' }}"
+          class="pro-hero__product-img"
+          loading="lazy"
+          width="500"
+          height="400"
+        >
+      </div>
+    {% endif %}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Pro Hero Banner",
+  "tag": "div",
+  "class": "pro-hero-wrapper",
+  "settings": [
+    {
+      "type": "header",
+      "content": "Image de fond"
+    },
+    {
+      "type": "url",
+      "id": "bg_image",
+      "label": "URL de l'image de fond"
+    },
+    {
+      "type": "select",
+      "id": "bg_position",
+      "label": "Position de l'image",
+      "options": [
+        { "value": "center center", "label": "Centre" },
+        { "value": "center top", "label": "Haut" },
+        { "value": "center bottom", "label": "Bas" },
+        { "value": "left center", "label": "Gauche" },
+        { "value": "right center", "label": "Droite" }
+      ],
+      "default": "center center"
+    },
+    {
+      "type": "range",
+      "id": "overlay_opacity",
+      "label": "Opacité de l'overlay (%)",
+      "min": 0,
+      "max": 100,
+      "step": 5,
+      "default": 55,
+      "unit": "%"
+    },
+    {
+      "type": "range",
+      "id": "min_height",
+      "label": "Hauteur minimale",
+      "min": 350,
+      "max": 800,
+      "step": 10,
+      "default": 550,
+      "unit": "px"
+    },
+    {
+      "type": "header",
+      "content": "Contenu texte"
+    },
+    {
+      "type": "text",
+      "id": "title",
+      "label": "Titre",
+      "default": "Vous êtes un professionnel ?"
+    },
+    {
+      "type": "textarea",
+      "id": "subtitle",
+      "label": "Sous-titre",
+      "default": "ExoBoost vous accompagne dans le choix et l'intégration d'exosquelettes adaptés à vos besoins et votre métier."
+    },
+    {
+      "type": "header",
+      "content": "Bouton"
+    },
+    {
+      "type": "text",
+      "id": "button_text",
+      "label": "Texte du bouton",
+      "default": "Demander un devis"
+    },
+    {
+      "type": "url",
+      "id": "button_link",
+      "label": "Lien du bouton"
+    },
+    {
+      "type": "header",
+      "content": "Image produit (optionnel)"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_product_image",
+      "label": "Afficher l'image produit",
+      "default": false
+    },
+    {
+      "type": "url",
+      "id": "product_image",
+      "label": "URL de l'image produit"
+    },
+    {
+      "type": "text",
+      "id": "product_image_alt",
+      "label": "Texte alternatif",
+      "default": "Exosquelette Hypershell"
+    },
+    {
+      "type": "header",
+      "content": "Couleurs"
+    },
+    {
+      "type": "color",
+      "id": "accent_color",
+      "label": "Couleur du bouton",
+      "default": "#307CF9"
+    },
+    {
+      "type": "color",
+      "id": "text_color",
+      "label": "Couleur du texte",
+      "default": "#ffffff"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "feature",
+      "name": "Point fort",
+      "settings": [
+        {
+          "type": "text",
+          "id": "icon",
+          "label": "Icône (emoji)",
+          "default": "✓"
+        },
+        {
+          "type": "text",
+          "id": "text",
+          "label": "Texte",
+          "default": "Description du point fort"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Pro Hero Banner",
+      "settings": {
+        "bg_image": "https://cdn.shopify.com/s/files/1/0743/8503/1331/files/image_exosquellete_8.jpg?v=1772363802",
+        "title": "Vous êtes un professionnel ?",
+        "subtitle": "ExoBoost vous accompagne dans le choix et l'intégration d'exosquelettes adaptés à vos besoins et votre métier.",
+        "button_text": "Demander un devis",
+        "accent_color": "#307CF9",
+        "text_color": "#ffffff"
+      },
+      "blocks": [
+        {
+          "type": "feature",
+          "settings": {
+            "icon": "🦿",
+            "text": "Location : testez avant d’acheter"
+          }
+        },
+        {
+          "type": "feature",
+          "settings": {
+            "icon": "🤝",
+            "text": "Accompagnement sélection & intégration"
+          }
+        },
+        {
+          "type": "feature",
+          "settings": {
+            "icon": "💬",
+            "text": "Conseil et assistance personnalisés"
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

@@ -1,0 +1,375 @@
+{
+  "requests": [
+    {
+      "method": "GET",
+      "url": "https://cdn.shopify.com/extensions/019daff9-e903-7e82-9881-494449efb8b1/judgeme-482/assets/loader.js",
+      "headers": {
+        "sec-ch-ua-platform": "\"Windows\"",
+        "referer": "https://hypershell.tech/",
+        "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36",
+        "sec-ch-ua": "\"HeadlessChrome\";v=\"147\", \"Not.A/Brand\";v=\"8\", \"Chromium\";v=\"147\"",
+        "sec-ch-ua-mobile": "?0"
+      }
+    },
+    {
+      "method": "GET",
+      "url": "https://cdn.shopify.com/extensions/019daff9-e903-7e82-9881-494449efb8b1/judgeme-482/assets/widget_v3_base.css",
+      "headers": {
+        "sec-ch-ua-platform": "\"Windows\"",
+        "referer": "https://hypershell.tech/",
+        "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36",
+        "sec-ch-ua": "\"HeadlessChrome\";v=\"147\", \"Not.A/Brand\";v=\"8\", \"Chromium\";v=\"147\"",
+        "sec-ch-ua-mobile": "?0"
+      }
+    },
+    {
+      "method": "GET",
+      "url": "https://cdn.shopify.com/extensions/019daff9-e903-7e82-9881-494449efb8b1/judgeme-482/assets/widget_v3_main.css",
+      "headers": {
+        "sec-ch-ua-platform": "\"Windows\"",
+        "referer": "https://hypershell.tech/",
+        "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36",
+        "sec-ch-ua": "\"HeadlessChrome\";v=\"147\", \"Not.A/Brand\";v=\"8\", \"Chromium\";v=\"147\"",
+        "sec-ch-ua-mobile": "?0"
+      }
+    },
+    {
+      "method": "GET",
+      "url": "https://cdn.shopify.com/extensions/019daff9-e903-7e82-9881-494449efb8b1/judgeme-482/assets/widget_base.js",
+      "headers": {
+        "sec-ch-ua-platform": "\"Windows\"",
+        "referer": "https://hypershell.tech/",
+        "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36",
+        "sec-ch-ua": "\"HeadlessChrome\";v=\"147\", \"Not.A/Brand\";v=\"8\", \"Chromium\";v=\"147\"",
+        "sec-ch-ua-mobile": "?0"
+      }
+    },
+    {
+      "method": "GET",
+      "url": "https://cdn.shopify.com/extensions/019daff9-e903-7e82-9881-494449efb8b1/judgeme-482/assets/widget_common.js",
+      "headers": {
+        "origin": "https://hypershell.tech",
+        "sec-ch-ua-platform": "\"Windows\"",
+        "referer": "https://hypershell.tech/",
+        "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36",
+        "sec-ch-ua": "\"HeadlessChrome\";v=\"147\", \"Not.A/Brand\";v=\"8\", \"Chromium\";v=\"147\"",
+        "sec-purpose": "prefetch",
+        "sec-ch-ua-mobile": "?0"
+      }
+    },
+    {
+      "method": "GET",
+      "url": "https://cdn.shopify.com/extensions/019daff9-e903-7e82-9881-494449efb8b1/judgeme-482/assets/widget_main.js",
+      "headers": {
+        "origin": "https://hypershell.tech",
+        "sec-ch-ua-platform": "\"Windows\"",
+        "referer": "https://hypershell.tech/",
+        "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36",
+        "sec-ch-ua": "\"HeadlessChrome\";v=\"147\", \"Not.A/Brand\";v=\"8\", \"Chromium\";v=\"147\"",
+        "sec-purpose": "prefetch",
+        "sec-ch-ua-mobile": "?0"
+      }
+    },
+    {
+      "method": "GET",
+      "url": "https://cdn.shopify.com/extensions/019daff9-e903-7e82-9881-494449efb8b1/judgeme-482/assets/widget_write_review_modal.js",
+      "headers": {
+        "origin": "https://hypershell.tech",
+        "sec-ch-ua-platform": "\"Windows\"",
+        "referer": "https://hypershell.tech/",
+        "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36",
+        "sec-ch-ua": "\"HeadlessChrome\";v=\"147\", \"Not.A/Brand\";v=\"8\", \"Chromium\";v=\"147\"",
+        "sec-purpose": "prefetch",
+        "sec-ch-ua-mobile": "?0"
+      }
+    },
+    {
+      "method": "GET",
+      "url": "https://cdn.shopify.com/extensions/019daff9-e903-7e82-9881-494449efb8b1/judgeme-482/assets/widget_media.js",
+      "headers": {
+        "origin": "https://hypershell.tech",
+        "sec-ch-ua-platform": "\"Windows\"",
+        "referer": "https://hypershell.tech/",
+        "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36",
+        "sec-ch-ua": "\"HeadlessChrome\";v=\"147\", \"Not.A/Brand\";v=\"8\", \"Chromium\";v=\"147\"",
+        "sec-purpose": "prefetch",
+        "sec-ch-ua-mobile": "?0"
+      }
+    },
+    {
+      "method": "GET",
+      "url": "https://cdn.shopify.com/extensions/019daff9-e903-7e82-9881-494449efb8b1/judgeme-482/assets/widget_form.js",
+      "headers": {
+        "origin": "https://hypershell.tech",
+        "sec-ch-ua-platform": "\"Windows\"",
+        "referer": "https://hypershell.tech/",
+        "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36",
+        "sec-ch-ua": "\"HeadlessChrome\";v=\"147\", \"Not.A/Brand\";v=\"8\", \"Chromium\";v=\"147\"",
+        "sec-purpose": "prefetch",
+        "sec-ch-ua-mobile": "?0"
+      }
+    },
+    {
+      "method": "GET",
+      "url": "https://cdn.shopify.com/extensions/019daff9-e903-7e82-9881-494449efb8b1/judgeme-482/assets/widget_v3_form.css",
+      "headers": {
+        "origin": "https://hypershell.tech",
+        "sec-ch-ua-platform": "\"Windows\"",
+        "referer": "https://hypershell.tech/",
+        "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36",
+        "sec-ch-ua": "\"HeadlessChrome\";v=\"147\", \"Not.A/Brand\";v=\"8\", \"Chromium\";v=\"147\"",
+        "sec-purpose": "prefetch",
+        "sec-ch-ua-mobile": "?0"
+      }
+    },
+    {
+      "method": "GET",
+      "url": "https://cdn.shopify.com/extensions/019daff9-e903-7e82-9881-494449efb8b1/judgeme-482/assets/widget_common.js",
+      "headers": {
+        "sec-ch-ua-platform": "\"Windows\"",
+        "referer": "https://hypershell.tech/",
+        "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36",
+        "sec-ch-ua": "\"HeadlessChrome\";v=\"147\", \"Not.A/Brand\";v=\"8\", \"Chromium\";v=\"147\"",
+        "sec-ch-ua-mobile": "?0"
+      }
+    },
+    {
+      "method": "GET",
+      "url": "https://cdn.shopify.com/extensions/019daff9-e903-7e82-9881-494449efb8b1/judgeme-482/assets/widget_main.js",
+      "headers": {
+        "sec-ch-ua-platform": "\"Windows\"",
+        "referer": "https://hypershell.tech/",
+        "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36",
+        "sec-ch-ua": "\"HeadlessChrome\";v=\"147\", \"Not.A/Brand\";v=\"8\", \"Chromium\";v=\"147\"",
+        "sec-ch-ua-mobile": "?0"
+      }
+    },
+    {
+      "method": "GET",
+      "url": "https://cdn.shopify.com/extensions/019daff9-e903-7e82-9881-494449efb8b1/judgeme-482/assets/widget_write_review_modal.js",
+      "headers": {
+        "sec-ch-ua-platform": "\"Windows\"",
+        "referer": "https://hypershell.tech/",
+        "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36",
+        "sec-ch-ua": "\"HeadlessChrome\";v=\"147\", \"Not.A/Brand\";v=\"8\", \"Chromium\";v=\"147\"",
+        "sec-ch-ua-mobile": "?0"
+      }
+    },
+    {
+      "method": "GET",
+      "url": "https://judgeme-public-images.imgix.net/judgeme/widget-assets/translate-icon.svg",
+      "headers": {
+        "sec-ch-ua-platform": "\"Windows\"",
+        "referer": "https://cdn.shopify.com/",
+        "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36",
+        "sec-ch-ua": "\"HeadlessChrome\";v=\"147\", \"Not.A/Brand\";v=\"8\", \"Chromium\";v=\"147\"",
+        "sec-ch-ua-mobile": "?0"
+      }
+    },
+    {
+      "method": "GET",
+      "url": "https://cdn.shopify.com/extensions/019daff9-e903-7e82-9881-494449efb8b1/judgeme-482/assets/widget_v3_media.css",
+      "headers": {
+        "sec-ch-ua-platform": "\"Windows\"",
+        "referer": "https://hypershell.tech/",
+        "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36",
+        "sec-ch-ua": "\"HeadlessChrome\";v=\"147\", \"Not.A/Brand\";v=\"8\", \"Chromium\";v=\"147\"",
+        "sec-ch-ua-mobile": "?0"
+      }
+    },
+    {
+      "method": "GET",
+      "url": "https://cdn.shopify.com/extensions/019daff9-e903-7e82-9881-494449efb8b1/judgeme-482/assets/widget_media.js",
+      "headers": {
+        "sec-ch-ua-platform": "\"Windows\"",
+        "referer": "https://hypershell.tech/",
+        "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36",
+        "sec-ch-ua": "\"HeadlessChrome\";v=\"147\", \"Not.A/Brand\";v=\"8\", \"Chromium\";v=\"147\"",
+        "sec-ch-ua-mobile": "?0"
+      }
+    },
+    {
+      "method": "POST",
+      "url": "https://tracking.aws.judge.me/widgets/track_bulk_events?_events_count=1",
+      "headers": {
+        "sec-ch-ua-platform": "\"Windows\"",
+        "referer": "https://hypershell.tech/",
+        "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36",
+        "accept": "*/*",
+        "sec-ch-ua": "\"HeadlessChrome\";v=\"147\", \"Not.A/Brand\";v=\"8\", \"Chromium\";v=\"147\"",
+        "content-type": "application/x-www-form-urlencoded; charset=UTF-8",
+        "sec-ch-ua-mobile": "?0"
+      }
+    },
+    {
+      "method": "GET",
+      "url": "https://cdn.shopify.com/extensions/019daff9-e903-7e82-9881-494449efb8b1/judgeme-482/assets/widget_form.js",
+      "headers": {
+        "sec-ch-ua-platform": "\"Windows\"",
+        "referer": "https://hypershell.tech/",
+        "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36",
+        "sec-ch-ua": "\"HeadlessChrome\";v=\"147\", \"Not.A/Brand\";v=\"8\", \"Chromium\";v=\"147\"",
+        "sec-ch-ua-mobile": "?0"
+      }
+    },
+    {
+      "method": "GET",
+      "url": "https://cdn.shopify.com/extensions/019daff9-e903-7e82-9881-494449efb8b1/judgeme-482/assets/widget_v3_form.css",
+      "headers": {
+        "sec-ch-ua-platform": "\"Windows\"",
+        "referer": "https://hypershell.tech/",
+        "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36",
+        "sec-ch-ua": "\"HeadlessChrome\";v=\"147\", \"Not.A/Brand\";v=\"8\", \"Chromium\";v=\"147\"",
+        "sec-ch-ua-mobile": "?0"
+      }
+    },
+    {
+      "method": "GET",
+      "url": "https://judgeme-public-images.imgix.net/judgeme/flags/CA.svg",
+      "headers": {
+        "sec-ch-ua-platform": "\"Windows\"",
+        "referer": "https://hypershell.tech/",
+        "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36",
+        "sec-ch-ua": "\"HeadlessChrome\";v=\"147\", \"Not.A/Brand\";v=\"8\", \"Chromium\";v=\"147\"",
+        "sec-ch-ua-mobile": "?0"
+      }
+    },
+    {
+      "method": "GET",
+      "url": "https://judgeme.imgix.net/hypershell-ca/1775570849__1775570827124-img_4630__original.jpeg?auto=format&w=160",
+      "headers": {
+        "sec-ch-ua-platform": "\"Windows\"",
+        "referer": "https://hypershell.tech/",
+        "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36",
+        "sec-ch-ua": "\"HeadlessChrome\";v=\"147\", \"Not.A/Brand\";v=\"8\", \"Chromium\";v=\"147\"",
+        "sec-ch-ua-mobile": "?0"
+      }
+    },
+    {
+      "method": "GET",
+      "url": "https://judgeme.imgix.net/hypershell-eu/1775910600__1775909519540-20260310_150149__original.jpg?auto=format&w=160",
+      "headers": {
+        "sec-ch-ua-platform": "\"Windows\"",
+        "referer": "https://hypershell.tech/",
+        "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36",
+        "sec-ch-ua": "\"HeadlessChrome\";v=\"147\", \"Not.A/Brand\";v=\"8\", \"Chromium\";v=\"147\"",
+        "sec-ch-ua-mobile": "?0"
+      }
+    },
+    {
+      "method": "GET",
+      "url": "https://judgeme.imgix.net/hypershell-global/1773905021__1773905013221-img_4157__original.jpeg?auto=format&w=160",
+      "headers": {
+        "sec-ch-ua-platform": "\"Windows\"",
+        "referer": "https://hypershell.tech/",
+        "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36",
+        "sec-ch-ua": "\"HeadlessChrome\";v=\"147\", \"Not.A/Brand\";v=\"8\", \"Chromium\";v=\"147\"",
+        "sec-ch-ua-mobile": "?0"
+      }
+    },
+    {
+      "method": "GET",
+      "url": "https://judgeme.imgix.net/hypershell-uk/1773775630__1773775627302-screenshot_20260313_075232__original.jpg?auto=format&w=160",
+      "headers": {
+        "sec-ch-ua-platform": "\"Windows\"",
+        "referer": "https://hypershell.tech/",
+        "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36",
+        "sec-ch-ua": "\"HeadlessChrome\";v=\"147\", \"Not.A/Brand\";v=\"8\", \"Chromium\";v=\"147\"",
+        "sec-ch-ua-mobile": "?0"
+      }
+    },
+    {
+      "method": "GET",
+      "url": "https://judgeme.imgix.net/hypershell-global/1773610161__1773610153699-img_0596__original.jpeg?auto=format&w=160",
+      "headers": {
+        "sec-ch-ua-platform": "\"Windows\"",
+        "referer": "https://hypershell.tech/",
+        "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36",
+        "sec-ch-ua": "\"HeadlessChrome\";v=\"147\", \"Not.A/Brand\";v=\"8\", \"Chromium\";v=\"147\"",
+        "sec-ch-ua-mobile": "?0"
+      }
+    },
+    {
+      "method": "GET",
+      "url": "https://judgeme.imgix.net/hypershell-eu/1771001294__88386__original.jpg?auto=format&w=160",
+      "headers": {
+        "sec-ch-ua-platform": "\"Windows\"",
+        "referer": "https://hypershell.tech/",
+        "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36",
+        "sec-ch-ua": "\"HeadlessChrome\";v=\"147\", \"Not.A/Brand\";v=\"8\", \"Chromium\";v=\"147\"",
+        "sec-ch-ua-mobile": "?0"
+      }
+    },
+    {
+      "method": "GET",
+      "url": "https://judgeme-public-images.imgix.net/judgeme/flags/KR.svg",
+      "headers": {
+        "sec-ch-ua-platform": "\"Windows\"",
+        "referer": "https://hypershell.tech/",
+        "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36",
+        "sec-ch-ua": "\"HeadlessChrome\";v=\"147\", \"Not.A/Brand\";v=\"8\", \"Chromium\";v=\"147\"",
+        "sec-ch-ua-mobile": "?0"
+      }
+    },
+    {
+      "method": "GET",
+      "url": "https://judgeme-public-images.imgix.net/judgeme/flags/GB.svg",
+      "headers": {
+        "sec-ch-ua-platform": "\"Windows\"",
+        "referer": "https://hypershell.tech/",
+        "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36",
+        "sec-ch-ua": "\"HeadlessChrome\";v=\"147\", \"Not.A/Brand\";v=\"8\", \"Chromium\";v=\"147\"",
+        "sec-ch-ua-mobile": "?0"
+      }
+    },
+    {
+      "method": "GET",
+      "url": "https://judgeme-public-images.imgix.net/judgeme/flags/US.svg",
+      "headers": {
+        "sec-ch-ua-platform": "\"Windows\"",
+        "referer": "https://hypershell.tech/",
+        "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36",
+        "sec-ch-ua": "\"HeadlessChrome\";v=\"147\", \"Not.A/Brand\";v=\"8\", \"Chromium\";v=\"147\"",
+        "sec-ch-ua-mobile": "?0"
+      }
+    },
+    {
+      "method": "POST",
+      "url": "https://tracking.aws.judge.me/widgets/track_bulk_events?_events_count=1",
+      "headers": {
+        "sec-ch-ua-platform": "\"Windows\"",
+        "referer": "https://hypershell.tech/",
+        "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36",
+        "accept": "*/*",
+        "sec-ch-ua": "\"HeadlessChrome\";v=\"147\", \"Not.A/Brand\";v=\"8\", \"Chromium\";v=\"147\"",
+        "content-type": "application/x-www-form-urlencoded; charset=UTF-8",
+        "sec-ch-ua-mobile": "?0"
+      }
+    }
+  ],
+  "responses": {
+    "https://cdn.shopify.com/extensions/019daff9-e903-7e82-9881-494449efb8b1/judgeme-482/assets/widget_v3_base.css": "@font-face{font-family:\"JudgemeIcons\";src:url(\"data:application/font-woff;charset=utf-8;base64,d09GRgABAAAAABKsAAsAAAAAEmAAAQAAAAAAAAAAAAAAAAAAAAAAAAAAAABPUy8yAAABCAAAAGAAAABgDxH9P2NtYXAAAAFoAAAAbAAAAGzAfMD8Z2FzcAAAAdQAAAAIAAAACAAAABBnbHlmAAAB3AAADcwAAA3MVW+izWhlYWQAAA+oAAAANgAAADYkw781aGhlYQAAD+AAAAAkAAAAJAhCBFxobXR4AAAQBAAAAGwAAABsYoAMR2xvY2EAABBwAAAAOAAAADgjaCXCbWF4cAAAEKgAAAAgAAAAIAAhAMluYW1lAAAQyAAAAcIAAAHCiEoZRXBvc3QAABKMAAAAIAAAACAAAwAAAAMD8AGQAAUAAAKZAswAAACPApkCzAAAAesAMwEJAAAAAAAAAAAAA",
+    "https://cdn.shopify.com/extensions/019daff9-e903-7e82-9881-494449efb8b1/judgeme-482/assets/widget_v3_main.css": ".jdgm-histogram{padding:0;font-size:80%}.jdgm-histogram .jdgm-star{font-size:13px;line-height:1;padding-right:3px !important}.jdgm-histogram__row{height:14px;cursor:pointer}.jdgm-histogram__row[data-frequency='0']{pointer-events:none}.jdgm-histogram__row:not([data-rating=\"1\"]){margin-bottom:10px}.jdgm-histogram__row[data-rating=\"1\"]{margin-bottom:0}.jdgm-histogram__row[data-rating='1'] .jdgm-histogram__bar-content{opacity:0.2}.jdgm-histogram__row[data-rating='2'] .jdgm-histogram__bar-content{opa",
+    "https://cdn.shopify.com/extensions/019daff9-e903-7e82-9881-494449efb8b1/judgeme-482/assets/widget_base.js": "!function(e,t){\"use strict\";\"object\"==typeof module&&\"object\"==typeof module.exports?module.exports=e.document?t(e,!0):function(e){if(!e.document)throw new Error(\"jQuery requires a window with a document\");return t(e)}:t(e)}(\"undefined\"!=typeof window?window:this,function(e,t){\"use strict\";function n(e,t,n){}function r(e){return null==e?e+\"\":\"object\"==typeof e||\"function\"==typeof e?fe[pe.call(e)]||\"object\":typeof e}function i(e){var t=!!e&&\"length\"in e&&e.length,n=r(e);return we(e)||ye(e)?!1:\"ar",
+    "https://cdn.shopify.com/extensions/019daff9-e903-7e82-9881-494449efb8b1/judgeme-482/assets/widget_main.js": "(function(){jdgm.$(function(e){var t;return e(\".jdgm-fake-sample-review-widget\").length>0&&(t=e(\".jdgm-fake-sample-review-widget\").html(),e(\".jdgm-review-widget\").each(function(n,r){var i,d;return d=e(r),i=d.find(\".jdgm-rev-widg\"),i.length<=0||parseInt(i.data(\"number-of-reviews\"))<=0?d.html(t):void 0})),e(\".jdgm-fake-sample-preview-badge\").length>0?(t=e(\".jdgm-fake-sample-preview-badge\").html(),e(\".jdgm-preview-badge:lt(3)\").each(function(n,r){var i,d;return d=e(r),i=d.find(\".jdgm-prev-badge\"),i",
+    "https://cdn.shopify.com/extensions/019daff9-e903-7e82-9881-494449efb8b1/judgeme-482/assets/widget_v3_form.css": ".jdgm-question-form-wrapper,.jdgm-form-wrapper{padding:24px 0;border-top:1px solid rgba(16,132,116,0.1);border-color:var(--jdgm-secondary-color)}.jdgm-form{margin:0 auto;padding:0 16px;max-width:600px}.jdgm-form .jdgm-form__fieldset>label,.jdgm-form .jdgm-form__fieldset .jdgm-form__inline-label{margin-bottom:8px}.jdgm-form .jdgm-form__fieldset>label{display:block}.jdgm-form .jdgm-form__fieldset label[for]{cursor:pointer}.jdgm-form .jdgm-form__fieldset .jdgm-form__inline-label{display:inline-bloc",
+    "https://cdn.shopify.com/extensions/019daff9-e903-7e82-9881-494449efb8b1/judgeme-482/assets/widget_common.js": "(function(){this.JST||(this.JST={}),this.JST[\"templates/shopify_v2/widget_actions_wrapper\"]=function(obj){var __p=[];with(obj||{})__p.push('<div class=\"jdgm-widget-actions-wrapper\">\\n  '),jdgmSettings.widget_add_search_bar&&addSearch&&__p.push('\\n    <input type=\"text\" name=\\'',jdgmSettings.widget_search_bar_placeholder,\"' class=\\\"jdgm-review-search\\\" placeholder='\",jdgmSettings.widget_search_bar_placeholder,\"' aria-label='\",jdgmSettings.widget_search_bar_placeholder,\"'>\\n  \"),__p.push(\"\\n</div>",
+    "https://cdn.shopify.com/extensions/019daff9-e903-7e82-9881-494449efb8b1/judgeme-482/assets/widget_media.js": "!function(e){var t=void 0;\"function\"==typeof t&&t.amd?t([\"jquery\"],e):e(window.jQuery||window.Zepto)}(function(e){e=jdgm.$||window.$;var t,a,r,n,i,o,s=\"Close\",l=\"BeforeClose\",d=\"AfterClose\",p=\"BeforeAppend\",c=\"MarkupParse\",m=\"Open\",u=\"Change\",g=\"jm-mfp\",_=\".\"+g,f=\"jm-mfp-ready\",v=\"jm-mfp-removing\",h=\"jm-mfp-prevent-close\",j=function(){},w=!!e,y=e(window),b=function(e,a){t.ev.on(g+e+_,a)},x=function(t,a,r,n){var i=document.createElement(\"div\");return i.className=\"jm-mfp-\"+t,r&&(i.innerHTML=r),n?a",
+    "https://cdn.shopify.com/extensions/019daff9-e903-7e82-9881-494449efb8b1/judgeme-482/assets/widget_form.js": "!function(e){var t=void 0;\"function\"==typeof t&&t.amd?t([\"jquery\"],e):e(jdgm.$||jQuery)}(function(e){e=jdgm.$,e.extend(e.fn,{validate:function(t){if(!this.length)return void(t&&t.debug&&window.console&&console.warn(\"Nothing selected, can't validate, returning nothing.\"));var i=e.data(this[0],\"validator\");return i?i:(this.attr(\"novalidate\",\"novalidate\"),i=new e.validator(t,this[0]),e.data(this[0],\"validator\",i),i.settings.onsubmit&&(this.validateDelegate(\":submit\",\"click\",function(t){i.settings.s",
+    "https://cdn.shopify.com/extensions/019daff9-e903-7e82-9881-494449efb8b1/judgeme-482/assets/widget_write_review_modal.js": "!function(e){\"use strict\";var t={init:function(i){return this.each(function(){this.self=e(this),t.destroy.call(this.self),this.opt=e.extend(!0,{},e.fn.raty.defaults,i),t._adjustCallback.call(this),t._adjustNumber.call(this),t._adjustHints.call(this),this.opt.score=t._adjustedScore.call(this,this.opt.score),\"img\"!==this.opt.starType&&t._adjustStarType.call(this),t._adjustPath.call(this),t._createStars.call(this),this.opt.cancel&&t._createCancel.call(this),this.opt.precision&&t._adjustPrecision.ca",
+    "https://cdn.shopify.com/extensions/019daff9-e903-7e82-9881-494449efb8b1/judgeme-482/assets/widget_v3_media.css": ".jm-mfp-is-open.jm-mfp-is-open{overflow:hidden}.jm-mfp-container .jm-mfp-close,.jm-mfp-container .jm-mfp-arrow{z-index:1046;display:block;padding:0;overflow:visible;cursor:pointer;outline:none;background:transparent;border:0;box-shadow:none;opacity:0.6;touch-action:manipulation}.jm-mfp-container img.jm-mfp-img{display:block;width:auto;max-width:100%;height:auto;margin:0 auto;padding:48px 0 32px 0;line-height:0;box-sizing:border-box;transition:transform 0.5s ease}.jm-mfp-image-holder .mfp-close{r"
+  },
+  "widgetInfo": {
+    "reviewWidget": {
+      "id": "8772353196268",
+      "outerHTML": "<div id=\"judgeme_product_reviews\" class=\"jdgm-widget jdgm-review-widget jdgm--done-setup-widget\" data-product-title=\"Hypershell X Series Exoskeleton\" data-id=\"8772353196268\" data-product-id=\"8772353196268\" data-widget=\"review\" data-shop-reviews=\"false\" data-shop-reviews-count=\"5\" data-empty-state=\"empty_widget\" data-entry-point=\"review_widget.js\" data-entry-key=\"review-widget/main.js\" data-block-id=\"AS21mZGdyb3FCblNFT__judge_me_reviews_review_widget_6ghCR7\" data-customer-logged-in=\"false\" style=\"max-width: 1200px; margin: 0 auto;\" data-widget-name=\"review_widget\" data-impressions-tracked=\"true\" data-views-tracked=\"true\">\n\n  \n    \n      <div class=\"jdgm-legacy-widget-content\" style=\"\">\n        <div class=\"jdgm-rev-widg\" data-updated-at=\"2026-04-21T02:58:32Z\" data-average-rating=\"4.73\" data-number-of-reviews=\"537\" data-number-of-questions=\"0\" data-image-url=\"https://cdn.shopify.com/s/files/1/0746/6326/4492/files/XGO1_06aa08bb-c9d0-4084-8e42-30c4e5933df4.png?v=1757212423\"> <style class=\"j"
+    },
+    "previewBadge": {
+      "id": "8772353196268",
+      "averageRating": "4.73",
+      "total": "537"
+    },
+    "shop": "hypershell-tech-global.myshopify.com",
+    "jdgmSettings": null
+  }
+}

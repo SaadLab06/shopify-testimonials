@@ -1,0 +1,101 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "type": "footer",
+  "name": "Footer group",
+  "sections": {
+    "footer": {
+      "type": "footer",
+      "blocks": {
+        "2eb273fe-19d7-46a1-bc3e-b9911c64363e": {
+          "type": "call_to_action",
+          "settings": {
+            "icon": "book-open-reader",
+            "custom_icon": "shopify://shop_images/france.png",
+            "heading": "Entreprise française",
+            "content": "<p>Une équipe humaine à votre écoute</p>"
+          }
+        },
+        "call_to_action_EQGFBP": {
+          "type": "call_to_action",
+          "settings": {
+            "icon": "comments",
+            "custom_icon": "shopify://shop_images/comments-solid-full.svg",
+            "heading": "Une question ?",
+            "content": "<p>Lun–Ven, 9h–18h<br/>Sam, 10h–16h</p>"
+          }
+        },
+        "call_to_action_m9ByGX": {
+          "type": "call_to_action",
+          "settings": {
+            "icon": "phone-volume",
+            "custom_icon": "shopify://shop_images/phone-volume-solid-full.svg",
+            "heading": "Téléphone ",
+            "content": "<p>+33 6 48 09 15 11 </p>"
+          }
+        },
+        "call_to_action_nT7zMN": {
+          "type": "call_to_action",
+          "settings": {
+            "icon": "envelope",
+            "custom_icon": "shopify://shop_images/envelope-solid-full.svg",
+            "heading": "Mail",
+            "content": "<p>contact@exoboost.fr</p>"
+          }
+        },
+        "75d0a989-5c29-4472-86a3-84282ff0e7b7": {
+          "type": "text",
+          "settings": {
+            "title": "ExoBoost",
+            "text": "<p>Exoboost est votre spécialiste en exosquelettes pour le travail, le sport et la mobilité. Nous vous accompagnons dans le choix du modèle adapté à vos besoins.</p>",
+            "show_social_icons": true,
+            "enable_follow_on_shop": false,
+            "show_locale_selector": true,
+            "show_currency_selector": false
+          }
+        },
+        "link_list_XPHrxG": {
+          "type": "link_list",
+          "settings": {
+            "title": "",
+            "menu": "main-menu"
+          }
+        }
+      },
+      "block_order": [
+        "2eb273fe-19d7-46a1-bc3e-b9911c64363e",
+        "call_to_action_EQGFBP",
+        "call_to_action_m9ByGX",
+        "call_to_action_nT7zMN",
+        "75d0a989-5c29-4472-86a3-84282ff0e7b7",
+        "link_list_XPHrxG"
+      ],
+      "settings": {
+        "bg_opacity": 30,
+        "show_copyright_note": false,
+        "show_payment_icons": true,
+        "color_footer_bg": "#000000",
+        "color_footer_headings": "#ffffff",
+        "color_footer_text": "#ebebeb",
+        "color_footer_links": "#cccccc",
+        "color_footer_links_hover": "#307cf9",
+        "call_to_action_block_bg": "#222222",
+        "call_to_action_block_icon_color": "#307cf9",
+        "call_to_action_block_heading_color": "#ffffff",
+        "call_to_action_block_text_color": "#cccccc",
+        "social_icons_color": "#ffffff",
+        "social_icons_bg": "rgba(0,0,0,0)"
+      }
+    }
+  },
+  "order": [
+    "footer"
+  ]
+}

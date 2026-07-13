@@ -1,0 +1,130 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "main": {
+      "type": "product-template",
+      "blocks": {
+        "11795adc-1afa-4833-a193-258f495901ef": {
+          "type": "sku_block",
+          "settings": {}
+        },
+        "75a9b1b6-630e-4615-99ce-f30bbec6ea5e": {
+          "type": "product_title",
+          "settings": {}
+        },
+        "59b9a8d1-5bd8-4ed8-92e9-5854a801f774": {
+          "type": "rating",
+          "settings": {}
+        },
+        "0471109f-c130-454e-a9ba-c56412cc11f3": {
+          "type": "product_vendor",
+          "settings": {}
+        },
+        "220d69e9-8c2a-43b9-9363-ffbe33aba185": {
+          "type": "product_price",
+          "settings": {}
+        },
+        "b3ed0838-9ce6-4da4-a82b-0e9de5caa879": {
+          "type": "product_options_block",
+          "settings": {
+            "show_product_swatches": true,
+            "use_variant_image_for_swatches": true
+          }
+        },
+        "0ddb7349-1bf6-4352-af41-583159a4e2fe": {
+          "type": "quantity_block",
+          "settings": {}
+        },
+        "inventory_qty_BtWD4k": {
+          "type": "inventory_qty",
+          "settings": {
+            "low_inventory_threshold": 0
+          }
+        },
+        "8e2ecb36-9fd8-4b5d-8561-c11f4d549609": {
+          "type": "product_buttons",
+          "settings": {
+            "enable_payment_button": true,
+            "show_gift_card_recipient": true
+          }
+        },
+        "a6857d85-dbb6-41d1-9501-c01cf5bbe11f": {
+          "type": "back_in_stock",
+          "settings": {}
+        },
+        "reassurance_001": {
+          "type": "reassurance_block",
+          "settings": {
+            "heading": "Nos engagements qualite"
+          }
+        },
+        "d25a0285-4fb4-422d-b95b-ab67446120ad": {
+          "type": "product_description",
+          "settings": {
+            "desc_display": "default"
+          }
+        }
+      },
+      "block_order": [
+        "11795adc-1afa-4833-a193-258f495901ef",
+        "75a9b1b6-630e-4615-99ce-f30bbec6ea5e",
+        "59b9a8d1-5bd8-4ed8-92e9-5854a801f774",
+        "0471109f-c130-454e-a9ba-c56412cc11f3",
+        "220d69e9-8c2a-43b9-9363-ffbe33aba185",
+        "b3ed0838-9ce6-4da4-a82b-0e9de5caa879",
+        "0ddb7349-1bf6-4352-af41-583159a4e2fe",
+        "inventory_qty_BtWD4k",
+        "8e2ecb36-9fd8-4b5d-8561-c11f4d549609",
+        "a6857d85-dbb6-41d1-9501-c01cf5bbe11f",
+        "reassurance_001",
+        "d25a0285-4fb4-422d-b95b-ab67446120ad"
+      ],
+      "custom_css": [
+        ".price__vendor {display: none;}"
+      ],
+      "settings": {
+        "show_breadcrumbs": false,
+        "show_pick_an_option": false,
+        "enabled_mobile_sticky_btns": true,
+        "media_size": "medium",
+        "enable_image_zoom": true,
+        "enable_video_looping": true,
+        "enable_sticky_gallery_on_desktop": false,
+        "thumbnails_type": "grid",
+        "thumbnails_size": 4
+      }
+    },
+    "rental-cta": {
+      "type": "rental-cta-banner",
+      "settings": {
+        "banner_badge": "Sans engagement",
+        "banner_title": "Envie de le tester avant de vous lancer ?",
+        "banner_subtitle": "Essayez l'Hypershell X Go en location.",
+        "banner_cta": "Louer un exosquelette Hypershell",
+        "banner_url": "shopify://pages/location-exosquelette-hypershell"
+      }
+    },
+    "product-recommendations": {
+      "type": "product-recommendations",
+      "settings": {
+        "show_product_recommendations": true,
+        "grid_mobile": "2",
+        "heading": "You may also like",
+        "show_vendor": false
+      }
+    }
+  },
+  "order": [
+    "main",
+    "rental-cta",
+    "product-recommendations"
+  ]
+}

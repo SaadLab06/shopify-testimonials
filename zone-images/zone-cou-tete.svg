@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 260" fill="none">
+  <!-- Body silhouette -->
+  <!-- Torso -->
+  <path d="M68 62h64c4 0 7 3 7 7v70c0 4-3 7-7 7H68c-4 0-7-3-7-7V69c0-4 3-7 7-7z" fill="#8BA3B8" opacity="0.3"/>
+  <!-- Left arm -->
+  <path d="M61 68c-8 2-14 6-18 10l-12 30c-2 5 0 8 4 8l8-2 14-32c2-5 4-10 4-14z" fill="#8BA3B8" opacity="0.3"/>
+  <!-- Right arm -->
+  <path d="M139 68c8 2 14 6 18 10l12 30c2 5 0 8-4 8l-8-2-14-32c-2-5-4-10-4-14z" fill="#8BA3B8" opacity="0.3"/>
+  <!-- Left leg -->
+  <path d="M72 146h22v68c0 4-2 7-5 7H77c-3 0-5-3-5-7v-68z" fill="#8BA3B8" opacity="0.3"/>
+  <!-- Right leg -->
+  <path d="M106 146h22v68c0 4-2 7-5 7h-12c-3 0-5-3-5-7v-68z" fill="#8BA3B8" opacity="0.3"/>
+
+  <!-- HIGHLIGHT: Head -->
+  <circle cx="100" cy="32" r="18" fill="#307CF9" opacity="0.85"/>
+  <!-- Face detail -->
+  <circle cx="92" cy="29" r="2" fill="#fff" opacity="0.4"/>
+  <circle cx="108" cy="29" r="2" fill="#fff" opacity="0.4"/>
+  <path d="M94 38c3 3 9 3 12 0" stroke="#fff" stroke-width="1.5" stroke-linecap="round" opacity="0.3"/>
+
+  <!-- HIGHLIGHT: Neck -->
+  <rect x="90" y="50" width="20" height="14" rx="6" fill="#307CF9" opacity="0.85"/>
+  <!-- Neck detail -->
+  <line x1="100" y1="52" x2="100" y2="62" stroke="#fff" stroke-width="1" opacity="0.3"/>
+
+  <!-- Glow ring around head -->
+  <circle cx="100" cy="32" r="24" fill="none" stroke="#307CF9" stroke-width="1.5" opacity="0.3" stroke-dasharray="3 4"/>
+</svg>

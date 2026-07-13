@@ -1,0 +1,41 @@
+{% comment %}
+  Testimonial video embed — accepts YouTube / Vimeo / direct file URL
+  Params:
+    url      — the video URL (watch URL, embed URL, Shopify Files URL ending in .mp4/.mov/.webm)
+    caption  — optional caption text
+{% endcomment %}
+
+{%- liquid
+  assign v = url | default: ''
+  assign embed_src = ''
+  assign is_file = false
+
+  if v contains 'youtube.com/watch'
+    assign video_id = v | split: 'v=' | last | split: '&' | first
+    assign embed_src = 'https://www.youtube.com/embed/' | append: video_id
+  elsif v contains 'youtu.be/'
+    assign video_id = v | split: 'youtu.be/' | last | split: '?' | first
+    assign embed_src = 'https://www.youtube.com/embed/' | append: video_id
+  elsif v contains 'vimeo.com/'
+    assign video_id = v | split: 'vimeo.com/' | last | split: '?' | first | split: '/' | first
+    assign embed_src = 'https://player.vimeo.com/video/' | append: video_id
+  elsif v contains '.mp4' or v contains '.mov' or v contains '.webm' or v contains '.m4v'
+    assign is_file = true
+    assign embed_src = v
+  elsif v contains 'embed' or v contains 'player.'
+    assign embed_src = v
+  endif
+-%}
+
+{%- if embed_src != blank -%}
+  <div class="tm-video-embed">
+    {%- if is_file -%}
+      <video src="{{ embed_src }}" controls playsinline preload="metadata" loading="lazy"></video>
+    {%- else -%}
+      <iframe src="{{ embed_src }}" frameborder="0" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen loading="lazy" title="{{ caption | default: 'Vidéo témoignage' | escape }}"></iframe>
+    {%- endif -%}
+  </div>
+  {%- if caption != blank -%}
+    <div class="tm-video-caption">{{ caption }}</div>
+  {%- endif -%}
+{%- endif -%}

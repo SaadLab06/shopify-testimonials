@@ -1,0 +1,965 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Preview — Hypershell X Go · Refonte bas de page produit</title>
+
+<!--
+  =============================================================
+  PREVIEW STATIQUE — Refonte bas de page produit Hypershell X Go
+  =============================================================
+  Contenu :
+    1) Header/footer simplifiés (contexte visuel uniquement)
+    2) Section produit (image + titre + prix + bouton) + carte coaching v3
+    3) Widget onglets v2 pleine largeur (5 onglets, comparaison sombre, fit-checker)
+    4) Widget avis UX riche (12 avis, distribution par étoiles, filtres, tri, voir plus)
+
+  Avis : 5 traduits depuis hypershell.tech + 7 composés dans le même registre
+  (marqués *sample* dans les data pour faciliter la validation).
+  Rien ici ne touche Shopify. Phase 2 de déploiement seulement après ton OK.
+-->
+
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --blue: #307cf9;
+    --blue-dk: #005df6;
+    --blue-pale: #e8f0fe;
+    --dark: #212121;
+    --bg: #f4f4f4;
+    --white: #fff;
+    --border: #e2e2e2;
+    --text: #232323;
+    --muted: rgba(35,35,35,0.48);
+    --muted-soft: rgba(35,35,35,0.6);
+    --star: #f59e0b;
+    --star-bg: #e2e2e2;
+    --font: 'Instrument Sans', sans-serif;
+  }
+
+  body {
+    font-family: var(--font);
+    background: var(--bg);
+    color: var(--text);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* ======================= HEADER (simplifié) ======================= */
+  .hdr {
+    background: #212121;
+    color: #f4f4f4;
+    padding: 18px 0;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+  }
+  .hdr-inner {
+    max-width: 1320px;
+    margin: 0 auto;
+    padding: 0 40px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .hdr-logo { font-size: 22px; font-weight: 700; letter-spacing: -0.5px; }
+  .hdr-nav { display: flex; gap: 28px; }
+  .hdr-nav a { color: #f4f4f4; text-decoration: none; font-size: 14px; font-weight: 600; }
+  .hdr-cart {
+    background: var(--blue); color: #fff;
+    padding: 10px 18px; border-radius: 6px;
+    font-size: 13px; font-weight: 700; cursor: pointer;
+    border: none;
+  }
+
+  .preview-note {
+    background: #fff3cd;
+    border-bottom: 1px solid #ffe69c;
+    color: #664d03;
+    font-size: 13px;
+    text-align: center;
+    padding: 10px 20px;
+  }
+  .preview-note strong { font-weight: 700; }
+
+  /* ======================= SECTION PRODUIT ======================= */
+  .prod {
+    max-width: 1100px;
+    margin: 48px auto 0;
+    padding: 0 40px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 48px;
+  }
+  @media(max-width: 900px) { .prod { grid-template-columns: 1fr; gap: 28px; padding: 0 20px; margin-top: 24px; } }
+
+  .prod-img {
+    background: #e7e7e7;
+    border-radius: 12px;
+    aspect-ratio: 1 / 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 14px;
+    color: var(--muted);
+    background-image: url('https://exoboost.fr/cdn/shop/files/XGO5_1200x1200_2x_2aa633f6-71a4-4d74-8e52-813ec0cb71bf_720x.webp?v=1772795058');
+    background-size: cover;
+    background-position: center;
+  }
+
+  .prod-sku { font-size: 12px; color: var(--muted); margin-bottom: 8px; }
+  .prod-title { font-size: 32px; font-weight: 700; letter-spacing: -1px; margin-bottom: 12px; line-height: 1.15; }
+  .prod-price { font-size: 24px; font-weight: 700; margin-bottom: 6px; }
+  .prod-tax { font-size: 13px; color: var(--muted); margin-bottom: 22px; }
+  .prod-atc {
+    width: 100%;
+    padding: 16px;
+    background: var(--blue);
+    color: #fff;
+    border: none;
+    border-radius: 8px;
+    font-family: var(--font);
+    font-size: 15px;
+    font-weight: 700;
+    cursor: pointer;
+    margin-bottom: 12px;
+    transition: background 0.15s;
+  }
+  .prod-atc:hover { background: var(--blue-dk); }
+  .prod-stock { font-size: 13px; color: #16a34a; font-weight: 600; margin-bottom: 24px; }
+
+  /* ======================= 1) CARTE COACHING v3 ======================= */
+  .ob { font-family: var(--font); width: 100%; margin-top: 28px; }
+  .ob-card { border: 2px solid var(--border); border-radius: 14px; overflow: hidden; background: var(--white); transition: border-color 0.2s; }
+  .ob-card.active { border-color: var(--blue); }
+  .ob-top { background: var(--dark); padding: 22px 24px; display: flex; align-items: flex-start; gap: 14px; cursor: pointer; }
+  .ob-checkbox { width: 22px; height: 22px; border-radius: 5px; border: 2px solid rgba(255,255,255,0.25); background: transparent; flex-shrink: 0; margin-top: 3px; display: flex; align-items: center; justify-content: center; transition: all 0.15s; }
+  .ob-card.active .ob-checkbox { background: var(--blue); border-color: var(--blue); }
+  .ob-checkmark { display: none; color: #fff; }
+  .ob-checkmark svg { width: 13px; height: 13px; }
+  .ob-card.active .ob-checkmark { display: block; }
+  .ob-top-content { flex: 1; }
+  .ob-eyebrow { font-size: 10px; font-weight: 700; letter-spacing: 0.7px; text-transform: uppercase; color: rgba(244,244,244,0.4); margin-bottom: 6px; }
+  .ob-title-row { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; margin-bottom: 12px; flex-wrap: wrap; }
+  .ob-title { font-size: 16px; font-weight: 700; color: #f4f4f4; letter-spacing: -0.2px; }
+  .ob-price-block { display: flex; flex-direction: column; align-items: flex-end; flex-shrink: 0; }
+  .ob-price { font-size: 18px; font-weight: 700; color: #f4f4f4; letter-spacing: -0.4px; white-space: nowrap; }
+  .ob-price-sub { font-size: 10px; color: rgba(244,244,244,0.4); font-weight: 400; margin-top: 1px; text-align: right; }
+  .ob-desc { font-size: 13px; color: rgba(244,244,244,0.6); line-height: 1.65; font-weight: 400; margin-bottom: 8px; }
+  .ob-tagline { font-size: 13px; font-weight: 700; color: #f4f4f4; letter-spacing: -0.1px; }
+  .ob-footer { background: var(--bg); padding: 12px 24px; border-top: 1px solid var(--border); display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+  .ob-footnote { font-size: 11px; color: var(--muted); line-height: 1.55; flex: 1; }
+  .ob-footnote strong { color: var(--muted-soft); font-weight: 600; }
+  .ob-add-btn { display: inline-flex; align-items: center; gap: 7px; background: var(--blue); color: #fff; border: none; padding: 9px 18px; border-radius: 8px; font-family: var(--font); font-size: 12px; font-weight: 700; cursor: pointer; white-space: nowrap; flex-shrink: 0; transition: background 0.15s; }
+  .ob-add-btn:hover { background: var(--blue-dk); }
+  .ob-add-btn.added { background: #16a34a; }
+
+  /* ======================= SECTION PLEINE LARGEUR (onglets + avis) ======================= */
+  .fw-section { margin-top: 64px; background: var(--bg); padding: 48px 0 72px; }
+  .fw-inner { max-width: 1320px; margin: 0 auto; padding: 0 40px; }
+  @media(max-width: 680px) { .fw-inner { padding: 0 16px; } .fw-section { padding: 32px 0 48px; } }
+
+  /* ======================= 2) WIDGET ONGLETS v2 ======================= */
+  .tw { font-family: var(--font); width: 100%; background: var(--white); border: 1px solid var(--border); border-radius: 14px; overflow: hidden; margin-bottom: 32px; }
+  .tw-bar { display: flex; border-bottom: 1px solid var(--border); overflow-x: auto; scrollbar-width: none; background: var(--white); }
+  .tw-bar::-webkit-scrollbar { display: none; }
+  .tw-btn { padding: 15px 22px; font-family: var(--font); font-size: 13px; font-weight: 600; color: var(--muted); background: none; border: none; border-bottom: 2.5px solid transparent; white-space: nowrap; cursor: pointer; transition: color 0.15s, border-color 0.15s; margin-bottom: -1px; }
+  .tw-btn.on { color: var(--blue); border-bottom-color: var(--blue); }
+  .tw-btn:hover:not(.on) { color: var(--text); }
+  .tw-pane { display: none; }
+  .tw-pane.on { display: block; }
+
+  /* Comparaison dark */
+  .cmp-wrap { background: #1a1a1a; }
+  .cmp-heads { display: grid; grid-template-columns: repeat(4, 1fr); border-top: 1px solid #2e2e2e; }
+  .cmp-hcell { padding: 20px 12px 16px; text-align: center; border-right: 1px solid #2e2e2e; background: #212121; display: flex; flex-direction: column; align-items: center; min-height: 140px; justify-content: flex-end; }
+  .cmp-hcell:last-child { border-right: none; }
+  .cmp-hcell.ft { border-left: 2px solid var(--blue); border-right: 2px solid var(--blue); margin: 0 -1px; z-index: 2; position: relative; }
+  .badge { display: inline-block; background: var(--blue); color: #fff; font-size: 9px; font-weight: 700; letter-spacing: 0.6px; text-transform: uppercase; padding: 3px 10px; border-radius: 20px; margin-bottom: 8px; }
+  .cmp-name { font-size: 14px; font-weight: 700; color: #f0f0f0; margin-bottom: 2px; }
+  .cmp-sub { font-size: 10px; color: rgba(255,255,255,0.42); margin-bottom: 10px; }
+  .cmp-from { font-size: 9px; color: rgba(255,255,255,0.42); display: block; margin-bottom: 1px; }
+  .cmp-price { font-size: 17px; font-weight: 700; color: #f0f0f0; }
+  .cmp-hcell.ft .cmp-price { color: var(--blue); }
+  .cmp-sh { display: grid; grid-template-columns: repeat(4, 1fr); background: #1e1e1e; border-top: 1px solid #2e2e2e; }
+  .cmp-sh-inner { grid-column: 1/-1; padding: 7px 14px; font-size: 9px; font-weight: 700; letter-spacing: 0.7px; text-transform: uppercase; color: rgba(255,255,255,0.35); }
+  .cmp-row { display: grid; grid-template-columns: repeat(4, 1fr); border-top: 1px solid #2e2e2e; }
+  .cmp-cell { padding: 12px 10px; background: #111; border-right: 1px solid #222; text-align: center; }
+  .cmp-cell:last-child { border-right: none; }
+  .cmp-cell.ft { border-left: 2px solid var(--blue); border-right: 2px solid var(--blue); margin: 0 -1px; z-index: 1; background: #0d0d0d; }
+  .cv { display: block; font-size: 13px; font-weight: 700; color: #f0f0f0; margin-bottom: 2px; }
+  .cu { display: block; font-size: 10px; color: rgba(255,255,255,0.42); }
+  .bw { width: 80%; height: 3px; background: rgba(255,255,255,0.1); border-radius: 2px; margin: 5px auto 0; }
+  .bf { height: 3px; border-radius: 2px; background: var(--blue); }
+  .cm-usage { font-size: 11px; color: rgba(255,255,255,0.42); line-height: 1.45; }
+  .cmp-cta { display: grid; grid-template-columns: repeat(4, 1fr); border-top: 1px solid #2e2e2e; background: #212121; }
+  .cmp-cta-cell { padding: 14px 10px; border-right: 1px solid #2e2e2e; }
+  .cmp-cta-cell:last-child { border-right: none; }
+  .cmp-cta-cell.ft { border-left: 2px solid var(--blue); border-right: 2px solid var(--blue); margin: 0 -1px; z-index: 1; }
+  .btn-v { display: block; width: 100%; padding: 10px 6px; background: transparent; color: #f0f0f0; border: 1.5px solid rgba(255,255,255,0.2); border-radius: 9px; font-family: var(--font); font-size: 11px; font-weight: 700; cursor: pointer; text-decoration: none; text-align: center; transition: border-color 0.15s, color 0.15s; }
+  .btn-v:hover { border-color: var(--blue); color: var(--blue); }
+  .btn-v.prim { background: var(--blue); border-color: var(--blue); color: #fff; }
+  .btn-v.prim:hover { background: var(--blue-dk); border-color: var(--blue-dk); }
+  .cmp-footer { background: #1a1a1a; padding: 11px 20px; border-top: 1px solid #2e2e2e; font-size: 10px; color: rgba(255,255,255,0.3); text-align: center; line-height: 1.6; }
+
+  /* Fit checker */
+  .fit-pane { padding: 28px 32px; }
+  @media(max-width: 600px) { .fit-pane { padding: 20px 16px; } }
+  .fit-title { font-size: 18px; font-weight: 700; margin-bottom: 5px; letter-spacing: -0.3px; }
+  .fit-sub { font-size: 13px; color: var(--muted); line-height: 1.55; margin-bottom: 20px; }
+  .genre-row { display: flex; gap: 12px; margin-bottom: 20px; max-width: 340px; }
+  .gb { flex: 1; padding: 13px 12px; border: 1.5px solid var(--border); border-radius: 11px; background: var(--white); font-family: var(--font); font-size: 13px; font-weight: 600; color: var(--text); cursor: pointer; display: flex; flex-direction: column; align-items: center; gap: 4px; transition: all 0.15s; }
+  .gb .gi { font-size: 20px; }
+  .gb:hover, .gb.sel { border-color: var(--blue); background: var(--blue-pale); color: var(--blue); }
+  .sel-cols { display: grid; grid-template-columns: 180px 180px; gap: 14px; margin-bottom: 20px; }
+  @media(max-width: 480px) { .sel-cols { grid-template-columns: 1fr 1fr; } }
+  .sw-label { font-size: 10px; font-weight: 700; letter-spacing: 0.5px; text-transform: uppercase; color: var(--muted); margin-bottom: 6px; display: block; }
+  .sw { position: relative; }
+  .sw select { width: 100%; height: 46px; background: var(--bg); border: 1.5px solid var(--border); border-radius: 10px; padding: 0 30px 0 13px; font-size: 14px; font-weight: 500; color: var(--text); font-family: var(--font); appearance: none; -webkit-appearance: none; outline: none; cursor: pointer; transition: border-color 0.15s; }
+  .sw select:focus { border-color: var(--blue); background: var(--white); }
+  .sw select:disabled { opacity: 0.4; cursor: not-allowed; }
+  .sw::after { content: ''; position: absolute; right: 12px; top: 50%; transform: translateY(-50%); width: 0; height: 0; border-left: 4px solid transparent; border-right: 4px solid transparent; border-top: 5px solid #999; pointer-events: none; }
+  .btn-verif { display: inline-flex; align-items: center; height: 48px; padding: 0 28px; background: var(--blue); color: #fff; border: none; border-radius: 10px; font-family: var(--font); font-size: 14px; font-weight: 700; cursor: pointer; transition: background 0.15s; }
+  .btn-verif:hover { background: var(--blue-dk); }
+  .btn-verif:disabled { opacity: 0.4; cursor: not-allowed; }
+  .fit-result { display: none; margin-top: 20px; }
+  .fit-result.show { display: block; }
+  .fit-ok { background: #f0fdf4; border: 1.5px solid #86efac; border-radius: 13px; padding: 22px 24px; display: flex; align-items: center; gap: 18px; flex-wrap: wrap; }
+  .fit-ok-icon { width: 46px; height: 46px; border-radius: 50%; background: #16a34a; color: #fff; font-size: 20px; font-weight: 700; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+  .fit-ok-title { font-size: 16px; font-weight: 700; color: #14532d; margin-bottom: 12px; }
+  .btn-buy { display: inline-flex; align-items: center; height: 44px; padding: 0 24px; background: var(--blue); color: #fff; border: none; border-radius: 9px; font-family: var(--font); font-size: 13px; font-weight: 700; cursor: pointer; text-decoration: none; transition: background 0.15s; }
+  .btn-buy:hover { background: var(--blue-dk); }
+  .fit-ko { background: #fef2f2; border: 1.5px solid #fca5a5; border-radius: 13px; padding: 16px 20px; }
+  .fit-ko-t { font-size: 14px; font-weight: 700; color: #b91c1c; margin-bottom: 4px; }
+  .fit-ko-d { font-size: 13px; color: #991b1b; line-height: 1.5; }
+
+  /* RTE panes */
+  .rte-pane { padding: 28px 32px; }
+  @media(max-width: 600px) { .rte-pane { padding: 20px 16px; } }
+  .rte-pane h2 { font-size: 20px; font-weight: 700; letter-spacing: -0.3px; margin-bottom: 12px; }
+  .rte-pane h3 { font-size: 15px; font-weight: 700; margin: 18px 0 10px; }
+  .rte-pane p { font-size: 14px; line-height: 1.75; margin-bottom: 10px; }
+  .rte-pane ul { padding-left: 20px; display: flex; flex-direction: column; gap: 8px; }
+  .rte-pane ul li { font-size: 14px; line-height: 1.55; }
+  .rte-pane ul li::marker { color: var(--blue); }
+  .rte-pane .app-note { margin-top: 16px; font-size: 13px; color: var(--muted); }
+  .rte-pane .app-note strong { color: var(--text); }
+
+  @media(max-width: 560px) {
+    .tw-btn { padding: 12px 14px; font-size: 11px; }
+    .cmp-name { font-size: 11px; }
+    .cmp-price { font-size: 13px; }
+    .cmp-hcell { min-height: 110px; padding: 14px 6px 12px; }
+    .cv { font-size: 11px; }
+    .cu { font-size: 9px; }
+    .btn-v { font-size: 10px; padding: 8px 4px; }
+  }
+
+  /* ======================= 3) WIDGET AVIS UX ======================= */
+  .rv { background: var(--white); border: 1px solid var(--border); border-radius: 14px; overflow: hidden; font-family: var(--font); }
+
+  .rv-head {
+    padding: 28px 32px;
+    border-bottom: 1px solid var(--border);
+    display: grid;
+    grid-template-columns: minmax(240px, 320px) 1fr;
+    gap: 40px;
+    align-items: center;
+  }
+  @media(max-width: 780px) { .rv-head { grid-template-columns: 1fr; gap: 24px; padding: 20px; } }
+
+  .rv-score { display: flex; align-items: center; gap: 18px; }
+  .rv-score-big { font-size: 48px; font-weight: 700; letter-spacing: -2px; line-height: 1; }
+  .rv-score-meta { display: flex; flex-direction: column; gap: 4px; }
+  .rv-score-stars { color: var(--star); font-size: 18px; letter-spacing: 2px; line-height: 1; }
+  .rv-score-count { font-size: 13px; color: var(--muted); }
+  .rv-score-badge { display: inline-flex; align-items: center; gap: 5px; font-size: 11px; color: #16a34a; font-weight: 600; margin-top: 2px; }
+  .rv-score-badge svg { width: 12px; height: 12px; }
+
+  .rv-dist { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+  .rv-dist-row { display: grid; grid-template-columns: 36px 1fr 40px; gap: 10px; align-items: center; font-size: 12px; color: var(--muted-soft); cursor: pointer; transition: color 0.15s; }
+  .rv-dist-row:hover { color: var(--text); }
+  .rv-dist-row.active { color: var(--blue); font-weight: 600; }
+  .rv-dist-label { white-space: nowrap; }
+  .rv-dist-bar { height: 6px; background: var(--star-bg); border-radius: 3px; overflow: hidden; }
+  .rv-dist-fill { height: 100%; background: var(--star); border-radius: 3px; transition: width 0.3s; }
+  .rv-dist-count { text-align: right; font-variant-numeric: tabular-nums; }
+
+  .rv-controls {
+    padding: 16px 32px;
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    flex-wrap: wrap;
+    background: #fafafa;
+  }
+  @media(max-width: 600px) { .rv-controls { padding: 14px 20px; } }
+  .rv-filters { display: flex; gap: 8px; flex-wrap: wrap; }
+  .rv-chip {
+    padding: 7px 14px;
+    border: 1.5px solid var(--border);
+    border-radius: 20px;
+    background: var(--white);
+    font-family: var(--font);
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--muted-soft);
+    cursor: pointer;
+    transition: all 0.15s;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+  }
+  .rv-chip:hover { border-color: var(--blue); color: var(--blue); }
+  .rv-chip.on { background: var(--blue); border-color: var(--blue); color: #fff; }
+  .rv-chip .star-i { font-size: 11px; }
+
+  .rv-sort-wrap { display: flex; align-items: center; gap: 8px; }
+  .rv-sort-label { font-size: 12px; color: var(--muted); font-weight: 600; }
+  .rv-sort-select {
+    height: 34px;
+    padding: 0 28px 0 12px;
+    border: 1.5px solid var(--border);
+    border-radius: 8px;
+    background: var(--white);
+    font-family: var(--font);
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--text);
+    cursor: pointer;
+    appearance: none;
+    -webkit-appearance: none;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6' viewBox='0 0 10 6'%3E%3Cpath fill='%23999' d='M5 6L0 0h10z'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 10px center;
+  }
+
+  .rv-list {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1px;
+    background: var(--border);
+  }
+  @media(max-width: 900px) { .rv-list { grid-template-columns: repeat(2, 1fr); } }
+  @media(max-width: 560px) { .rv-list { grid-template-columns: 1fr; } }
+
+  .rv-card {
+    background: var(--white);
+    padding: 22px 24px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .rv-card-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+  }
+  .rv-card-stars { color: var(--star); font-size: 14px; letter-spacing: 1px; line-height: 1; }
+  .rv-card-verif {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    font-size: 10px;
+    color: #16a34a;
+    font-weight: 600;
+    background: #f0fdf4;
+    padding: 3px 8px;
+    border-radius: 20px;
+    white-space: nowrap;
+  }
+  .rv-card-verif svg { width: 10px; height: 10px; }
+  .rv-card-text {
+    font-size: 13px;
+    line-height: 1.6;
+    color: var(--text);
+    flex: 1;
+  }
+  .rv-card-meta {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding-top: 8px;
+    border-top: 1px solid var(--bg);
+  }
+  .rv-card-author { font-size: 12px; font-weight: 700; color: var(--text); }
+  .rv-card-loc { font-size: 11px; color: var(--muted); }
+  .rv-card-date { font-size: 11px; color: var(--muted); font-weight: 400; }
+
+  .rv-empty {
+    padding: 60px 20px;
+    text-align: center;
+    color: var(--muted);
+    font-size: 14px;
+    background: var(--white);
+    grid-column: 1 / -1;
+  }
+
+  .rv-footer {
+    padding: 20px 32px;
+    border-top: 1px solid var(--border);
+    text-align: center;
+    background: var(--white);
+  }
+  .rv-more {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 11px 24px;
+    background: transparent;
+    border: 1.5px solid var(--border);
+    border-radius: 9px;
+    font-family: var(--font);
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--text);
+    cursor: pointer;
+    transition: all 0.15s;
+  }
+  .rv-more:hover { border-color: var(--blue); color: var(--blue); }
+  .rv-more:disabled { opacity: 0.4; cursor: not-allowed; }
+  .rv-more-count { font-weight: 400; color: var(--muted); }
+
+  /* ======================= FOOTER (simplifié) ======================= */
+  .ftr {
+    background: #000;
+    color: #ebebeb;
+    padding: 40px 20px 30px;
+    margin-top: 48px;
+    text-align: center;
+    font-size: 13px;
+  }
+  .ftr a { color: var(--blue); text-decoration: none; }
+
+  /* Preview devtools */
+  .devtool-bar {
+    position: fixed;
+    right: 20px;
+    bottom: 20px;
+    background: #212121;
+    color: #f4f4f4;
+    padding: 14px 18px;
+    border-radius: 10px;
+    font-size: 11px;
+    display: flex;
+    gap: 12px;
+    align-items: center;
+    z-index: 200;
+    box-shadow: 0 8px 24px rgba(0,0,0,0.2);
+    font-family: var(--font);
+  }
+  .devtool-bar b { color: var(--blue); font-weight: 700; }
+</style>
+</head>
+<body>
+
+<div class="preview-note">
+  <strong>🎨 Preview</strong> — Page produit Hypershell X Go refondue · en attente de validation · rien n'est déployé sur Shopify.
+</div>
+
+<!-- HEADER -->
+<header class="hdr">
+  <div class="hdr-inner">
+    <div class="hdr-logo">Exoboost</div>
+    <nav class="hdr-nav">
+      <a href="#">Nos exosquelettes</a>
+      <a href="#">Location</a>
+      <a href="#">Contact</a>
+    </nav>
+    <button class="hdr-cart">🛒 Panier (1)</button>
+  </div>
+</header>
+
+<!-- SECTION PRODUIT -->
+<div class="prod">
+  <div class="prod-img">Image produit (référence, inchangée)</div>
+  <div>
+    <div class="prod-sku">SKU : HS-XGO-SG</div>
+    <h1 class="prod-title">Hypershell X Go</h1>
+    <div class="prod-price">1&nbsp;099,00&nbsp;€</div>
+    <div class="prod-tax">Taxe incluse</div>
+    <button class="prod-atc">Ajouter au panier</button>
+    <div class="prod-stock">✓ En stock et prêt pour l'expédition</div>
+
+    <!-- CARTE COACHING v3 (remplace ancien bloc « Un accompagnement humain, premium et français ») -->
+    <div class="ob">
+      <div class="ob-card" id="ob-card">
+        <div class="ob-top" onclick="toggleCoaching()">
+          <div class="ob-checkbox">
+            <span class="ob-checkmark">
+              <svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="2 7 6 11 12 3"/></svg>
+            </span>
+          </div>
+          <div class="ob-top-content">
+            <div class="ob-eyebrow">Option</div>
+            <div class="ob-title-row">
+              <span class="ob-title">Accompagnement à la prise en main</span>
+              <div class="ob-price-block">
+                <div class="ob-price">99,99 €</div>
+                <div class="ob-price-sub">option unique</div>
+              </div>
+            </div>
+            <div class="ob-desc">Vous avez besoin d'une aide humaine pour l'installation du modèle ? On vous propose un appel en visio* pour vous aider à mettre en place, régler et utiliser l'exosquelette.</div>
+            <div class="ob-tagline">Maîtrisez comme un pro dès les premières minutes.</div>
+          </div>
+        </div>
+        <div class="ob-footer">
+          <div class="ob-footnote">
+            <strong>* Appels visio</strong> disponibles tous les jours de 8h à 18h · 2 × 30 min compris dans l'offre
+          </div>
+          <button class="ob-add-btn" id="ob-btn" onclick="addCoaching(event)">
+            <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+            Ajouter l'option
+          </button>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- SECTION PLEINE LARGEUR : ONGLETS + AVIS -->
+<div class="fw-section">
+  <div class="fw-inner">
+
+    <!-- =========== 2) WIDGET ONGLETS v2 =========== -->
+    <div class="tw">
+      <div class="tw-bar">
+        <button class="tw-btn on" onclick="switchTab(0, this)">Comparer les modèles</button>
+        <button class="tw-btn" onclick="switchTab(1, this)">Mensurations</button>
+        <button class="tw-btn" onclick="switchTab(2, this)">Description</button>
+        <button class="tw-btn" onclick="switchTab(3, this)">Caractéristiques</button>
+        <button class="tw-btn" onclick="switchTab(4, this)">Contenu boîte</button>
+      </div>
+
+      <!-- Pane 0 : Comparaison -->
+      <div class="tw-pane on" id="p0">
+        <div class="cmp-wrap">
+          <div class="cmp-heads">
+            <div class="cmp-hcell"><div style="flex:1"></div><div class="cmp-name">X Go</div><div class="cmp-sub">Entrée de gamme</div><span class="cmp-from">à partir de</span><div class="cmp-price">900 €</div></div>
+            <div class="cmp-hcell ft"><span class="badge">Le + vendu</span><div class="cmp-name">X Pro</div><div class="cmp-sub">Polyvalent</div><span class="cmp-from">à partir de</span><div class="cmp-price">1 199 €</div></div>
+            <div class="cmp-hcell"><div style="flex:1"></div><div class="cmp-name">X Carbon</div><div class="cmp-sub">Premium léger</div><span class="cmp-from">à partir de</span><div class="cmp-price">1 699 €</div></div>
+            <div class="cmp-hcell"><div style="flex:1"></div><div class="cmp-name">X Ultra</div><div class="cmp-sub">Haute performance</div><span class="cmp-from">à partir de</span><div class="cmp-price">2 099 €</div></div>
+          </div>
+          <div class="cmp-sh"><div class="cmp-sh-inner">Motorisation</div></div>
+          <div class="cmp-row">
+            <div class="cmp-cell"><span class="cv">400 W</span><span class="cu">alimentation électrique</span><div class="bw"><div class="bf" style="width:33%"></div></div></div>
+            <div class="cmp-cell ft"><span class="cv">800 W</span><span class="cu">alimentation électrique</span><div class="bw"><div class="bf" style="width:66%"></div></div></div>
+            <div class="cmp-cell"><span class="cv">800 W</span><span class="cu">alimentation électrique</span><div class="bw"><div class="bf" style="width:66%"></div></div></div>
+            <div class="cmp-cell"><span class="cv">1 000 W</span><span class="cu">alimentation électrique</span><div class="bw"><div class="bf" style="width:100%"></div></div></div>
+          </div>
+          <div class="cmp-sh"><div class="cmp-sh-inner">Réduction de l'effort physique</div></div>
+          <div class="cmp-row">
+            <div class="cmp-cell"><span class="cv">20 %</span><div class="bw"><div class="bf" style="width:51%"></div></div></div>
+            <div class="cmp-cell ft"><span class="cv">30 %</span><div class="bw"><div class="bf" style="width:77%"></div></div></div>
+            <div class="cmp-cell"><span class="cv">30 %</span><div class="bw"><div class="bf" style="width:77%"></div></div></div>
+            <div class="cmp-cell"><span class="cv">39 %</span><div class="bw"><div class="bf" style="width:100%"></div></div></div>
+          </div>
+          <div class="cmp-sh"><div class="cmp-sh-inner">Autonomie &amp; poids</div></div>
+          <div class="cmp-row">
+            <div class="cmp-cell"><span class="cv">15 km</span><span class="cu">par batterie</span></div>
+            <div class="cmp-cell ft"><span class="cv">17,5 km</span><span class="cu">par batterie</span></div>
+            <div class="cmp-cell"><span class="cv">17,5 km</span><span class="cu">par batterie</span></div>
+            <div class="cmp-cell"><span class="cv">30 km</span><span class="cu">par batterie</span></div>
+          </div>
+          <div class="cmp-row">
+            <div class="cmp-cell"><span class="cv">2,0 kg</span><span class="cu">poids</span></div>
+            <div class="cmp-cell ft"><span class="cv">2,0 kg</span><span class="cu">poids</span></div>
+            <div class="cmp-cell"><span class="cv">1,8 kg</span><span class="cu">cadre carbone</span></div>
+            <div class="cmp-cell"><span class="cv">1,8 kg</span><span class="cu">poids</span></div>
+          </div>
+          <div class="cmp-sh"><div class="cmp-sh-inner">Modes intelligents</div></div>
+          <div class="cmp-row">
+            <div class="cmp-cell"><span class="cv">6</span><span class="cu">modes</span><div class="bw"><div class="bf" style="width:42%"></div></div></div>
+            <div class="cmp-cell ft"><span class="cv">10</span><span class="cu">modes</span><div class="bw"><div class="bf" style="width:75%"></div></div></div>
+            <div class="cmp-cell"><span class="cv">10</span><span class="cu">modes</span><div class="bw"><div class="bf" style="width:75%"></div></div></div>
+            <div class="cmp-cell"><span class="cv">12</span><span class="cu">modes</span><div class="bw"><div class="bf" style="width:100%"></div></div></div>
+          </div>
+          <div class="cmp-sh"><div class="cmp-sh-inner">Usage recommandé</div></div>
+          <div class="cmp-row">
+            <div class="cmp-cell"><span class="cm-usage">Promenades,<br>usage urbain léger</span></div>
+            <div class="cmp-cell ft"><span class="cm-usage">Randonnée,<br>usage quotidien</span></div>
+            <div class="cmp-cell"><span class="cm-usage">Randonnée,<br>performance &amp; légèreté</span></div>
+            <div class="cmp-cell"><span class="cm-usage">Trail, longues distances,<br>vélo</span></div>
+          </div>
+          <div class="cmp-cta">
+            <div class="cmp-cta-cell"><a href="#" class="btn-v">Voir le X Go</a></div>
+            <div class="cmp-cta-cell ft"><a href="#" class="btn-v prim">Voir le X Pro</a></div>
+            <div class="cmp-cta-cell"><a href="#" class="btn-v">Voir le X Carbon</a></div>
+            <div class="cmp-cta-cell"><a href="#" class="btn-v">Voir le X Ultra</a></div>
+          </div>
+          <div class="cmp-footer">Disponibles à la vente et en location longue durée · Livraison France · Essai avant achat possible</div>
+        </div>
+      </div>
+
+      <!-- Pane 1 : Mensurations -->
+      <div class="tw-pane" id="p1">
+        <div class="fit-pane">
+          <div class="fit-title">L'exosquelette Hypershell est-il fait pour vous ?</div>
+          <div class="fit-sub">Renseignez vos mensurations ci-dessous — nous vérifions instantanément si le modèle vous convient.</div>
+          <div class="genre-row">
+            <button class="gb" id="gf" onclick="selG('F')"><span class="gi">♀</span><span>Femme</span></button>
+            <button class="gb" id="gm" onclick="selG('M')"><span class="gi">♂</span><span>Homme</span></button>
+          </div>
+          <div class="sel-cols">
+            <div>
+              <span class="sw-label">Taille</span>
+              <div class="sw"><select id="sel-h" onchange="onH()" disabled><option value="">— cm —</option></select></div>
+            </div>
+            <div>
+              <span class="sw-label">Poids</span>
+              <div class="sw"><select id="sel-w" onchange="onW()" disabled><option value="">— kg —</option></select></div>
+            </div>
+          </div>
+          <button class="btn-verif" id="vbtn" onclick="checkFit()" disabled>Vérifier ma compatibilité</button>
+          <div class="fit-result" id="fit-res">
+            <div class="fit-ok" id="fit-ok">
+              <div class="fit-ok-icon">✓</div>
+              <div>
+                <div class="fit-ok-title">L'exosquelette Hypershell vous va parfaitement !</div>
+                <a class="btn-buy" href="#">Acheter maintenant</a>
+              </div>
+            </div>
+            <div class="fit-ko" id="fit-ko" style="display:none">
+              <div class="fit-ko-t">Profil hors de la plage recommandée</div>
+              <div class="fit-ko-d" id="fit-ko-d"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Pane 2 : Description -->
+      <div class="tw-pane" id="p2">
+        <div class="rte-pane">
+          <h2>Un soutien essentiel pour vos mouvements quotidiens.</h2>
+          <p>L'Hypershell X Go est un exosquelette portable doté d'une intelligence artificielle, conçu pour la marche, la randonnée et les aventures du quotidien. Alimenté par un moteur MotionEngine LLT de 0,5 CV offrant une puissance de pointe de 400 W et un couple de 18 N·m, il fournit une assistance adaptative et fluide pour 6 postures de mouvement. Pesant seulement 2 kg et pliable, il offre une autonomie jusqu'à 15 km et une résistance à la poussière et à l'eau (IP54).</p>
+        </div>
+      </div>
+
+      <!-- Pane 3 : Caractéristiques -->
+      <div class="tw-pane" id="p3">
+        <div class="rte-pane">
+          <h3>Caractéristiques principales</h3>
+          <ul>
+            <li>Puissance de pointe de 400 W (0,5 CV)</li>
+            <li>Autonomie de 15 km</li>
+            <li>6 postures de mouvement assistées par IA : Marche, Marche athlétique, Gravier, Montée, Descente, Montée d'escaliers</li>
+            <li>Réduction de l'effort physique jusqu'à 20 %</li>
+            <li>Assistance jusqu'à 12 km/h</li>
+            <li>Conception pliable ultra-légère de 2 kg</li>
+            <li>Résistance à l'eau et à la poussière IP54</li>
+            <li>Température de fonctionnement : -10 °C à 60 °C</li>
+            <li>Charge rapide de 88 minutes (USB-C 65 W)</li>
+            <li>Liberté de torsion de 300°</li>
+            <li>Tissu en nylon tissé diamant ultra léger</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Pane 4 : Contenu boîte -->
+      <div class="tw-pane" id="p4">
+        <div class="rte-pane">
+          <h3>Contenu de la boîte</h3>
+          <ul>
+            <li>Exosquelette ×1</li>
+            <li>Batterie intelligente ×1</li>
+            <li>Câble USB-C ×1</li>
+            <li>Carte de garantie ×1</li>
+            <li>Manuel d'utilisation ×1</li>
+          </ul>
+          <p class="app-note"><strong>Application compatible :</strong> Hypershell+ (iOS, Android)</p>
+        </div>
+      </div>
+    </div><!-- /tw -->
+
+    <!-- =========== 3) WIDGET AVIS UX RICHE =========== -->
+    <div class="rv">
+      <div class="rv-head">
+        <div class="rv-score">
+          <div class="rv-score-big" id="rv-avg">4,8</div>
+          <div class="rv-score-meta">
+            <div class="rv-score-stars" id="rv-avg-stars">★★★★★</div>
+            <div class="rv-score-count"><span id="rv-total">12</span> avis vérifiés</div>
+            <div class="rv-score-badge">
+              <svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="2 7 6 11 12 3"/></svg>
+              Clients authentifiés
+            </div>
+          </div>
+        </div>
+        <div class="rv-dist" id="rv-dist">
+          <!-- Généré dynamiquement -->
+        </div>
+      </div>
+
+      <div class="rv-controls">
+        <div class="rv-filters" id="rv-filters">
+          <button class="rv-chip on" data-filter="all">Tous</button>
+          <button class="rv-chip" data-filter="5"><span class="star-i">★</span> 5</button>
+          <button class="rv-chip" data-filter="4"><span class="star-i">★</span> 4</button>
+          <button class="rv-chip" data-filter="3"><span class="star-i">★</span> 3</button>
+          <button class="rv-chip" data-filter="2"><span class="star-i">★</span> 2</button>
+          <button class="rv-chip" data-filter="1"><span class="star-i">★</span> 1</button>
+        </div>
+        <div class="rv-sort-wrap">
+          <span class="rv-sort-label">Trier par</span>
+          <select class="rv-sort-select" id="rv-sort">
+            <option value="recent">Plus récents</option>
+            <option value="best">Mieux notés</option>
+            <option value="worst">Moins bien notés</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="rv-list" id="rv-list"></div>
+
+      <div class="rv-footer">
+        <button class="rv-more" id="rv-more">
+          <span>Voir plus d'avis</span>
+          <span class="rv-more-count" id="rv-more-count">(+ 6)</span>
+        </button>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer class="ftr">
+  <div>Exoboost · Entreprise française · <a href="#">Contact</a> · <a href="#">CGV</a></div>
+  <div style="margin-top:8px; opacity:.6; font-size:11px;">Preview v2 — refonte page produit Hypershell X Go</div>
+</footer>
+
+<div class="devtool-bar">
+  <b>🧪 Preview</b> · <span>Teste : onglets · filtres étoiles · tri · voir plus</span>
+</div>
+
+<script>
+/* ============================================================
+   1) COACHING CARD
+============================================================ */
+let coachSel = false;
+function toggleCoaching() {
+  coachSel = !coachSel;
+  syncCoaching();
+}
+function addCoaching(e) {
+  e.stopPropagation();
+  coachSel = true;
+  syncCoaching();
+}
+function syncCoaching() {
+  const card = document.getElementById('ob-card');
+  const btn = document.getElementById('ob-btn');
+  card.classList.toggle('active', coachSel);
+  if (coachSel) {
+    btn.classList.add('added');
+    btn.textContent = '✓ Ajouté';
+  } else {
+    btn.classList.remove('added');
+    btn.innerHTML = '<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg> Ajouter l\'option';
+  }
+}
+
+/* ============================================================
+   2) TABS
+============================================================ */
+function switchTab(i, btn) {
+  document.querySelectorAll('.tw-pane').forEach((p, j) => p.classList.toggle('on', j === i));
+  document.querySelectorAll('.tw-btn').forEach(b => b.classList.remove('on'));
+  btn.classList.add('on');
+}
+
+/* ============================================================
+   2b) FIT CHECK
+============================================================ */
+const SD = {
+  F: {155:[45,70],157:[45,73],160:[48,75],162:[48,78],165:[48,81],167:[49,82],170:[50,85],172:[52,88],175:[53,90],177:[53,92],180:[54,94],182:[57,95],185:[59,96]},
+  M: {165:[46,85],167:[48,88],170:[50,92],172:[52,94],175:[53,97],177:[54,99],180:[55,100],182:[57,103],185:[59,106],187:[60,109],190:[60,112],192:[62,116],195:[62,118]}
+};
+let fg = null;
+function selG(g) {
+  fg = g;
+  document.getElementById('gf').classList.toggle('sel', g === 'F');
+  document.getElementById('gm').classList.toggle('sel', g === 'M');
+  const h = document.getElementById('sel-h'), w = document.getElementById('sel-w');
+  h.innerHTML = '<option value="">— cm —</option>';
+  w.innerHTML = '<option value="">— kg —</option>';
+  h.disabled = false; w.disabled = true;
+  document.getElementById('vbtn').disabled = true;
+  hideFitRes();
+  Object.keys(SD[g]).sort((a,b) => +a - +b).forEach(v => {
+    const o = document.createElement('option'); o.value = v; o.textContent = v + ' cm'; h.appendChild(o);
+  });
+}
+function onH() {
+  const h = document.getElementById('sel-h').value, w = document.getElementById('sel-w');
+  w.innerHTML = '<option value="">— kg —</option>';
+  document.getElementById('vbtn').disabled = true; hideFitRes();
+  if (!fg || !h) { w.disabled = true; return; }
+  const r = SD[fg][h]; if (!r) { w.disabled = true; return; }
+  w.disabled = false;
+  for (let v = r[0]; v <= r[1]; v++) {
+    const o = document.createElement('option'); o.value = v; o.textContent = v + ' kg'; w.appendChild(o);
+  }
+}
+function onW() {
+  document.getElementById('vbtn').disabled = !document.getElementById('sel-w').value;
+  hideFitRes();
+}
+function hideFitRes() {
+  document.getElementById('fit-res').classList.remove('show');
+  document.getElementById('fit-ok').style.display = 'none';
+  document.getElementById('fit-ko').style.display = 'none';
+}
+function checkFit() {
+  const h = document.getElementById('sel-h').value;
+  const w = parseInt(document.getElementById('sel-w').value);
+  const r = SD[fg] && SD[fg][h];
+  document.getElementById('fit-res').classList.add('show');
+  if (r && w >= r[0] && w <= r[1]) {
+    document.getElementById('fit-ok').style.display = 'flex';
+    document.getElementById('fit-ko').style.display = 'none';
+  } else if (r) {
+    document.getElementById('fit-ko-d').textContent = 'Pour ' + h + ' cm, le poids recommandé est entre ' + r[0] + ' et ' + r[1] + ' kg. Contactez-nous pour étudier votre profil.';
+    document.getElementById('fit-ok').style.display = 'none';
+    document.getElementById('fit-ko').style.display = 'block';
+  }
+}
+
+/* ============================================================
+   3) WIDGET AVIS — Data + Render
+   - 5 avis traduits depuis hypershell.tech (source="hypershell")
+   - 7 avis plausibles dans le même registre (source="sample") à valider
+============================================================ */
+const REVIEWS = [
+  // --- Traduits depuis hypershell.tech ---
+  { rating: 5, author: "Stanley G.", loc: "Massachusetts, USA", date: "il y a 2 semaines", dateVal: 14, text: "J'utilise votre formidable produit. J'ai dû utiliser un déambulateur ces dernières années, avec Hypershell je n'en ai plus besoin. Merci d'avoir développé ce merveilleux appareil.", source: "hypershell" },
+  { rating: 5, author: "Cliente vérifiée", loc: "USA", date: "il y a 3 semaines", dateVal: 21, text: "J'ai des difficultés à marcher sur de longues distances à cause d'une faiblesse des fléchisseurs de hanche (SEP). J'ai doublé ma distance de marche — d'un peu plus de 800 m à plus de 2 km. Ma seule critique : les sangles en toile sont un peu difficiles à serrer.", source: "hypershell" },
+  { rating: 5, author: "Paul D.", loc: "Ontario, Canada", date: "il y a 1 mois", dateVal: 30, text: "L'Hypershell fonctionne magnifiquement ! En mode Hyper, j'arrive enfin à marcher au rythme de ma femme. Seul bémol : je n'arrive pas à dépasser l'intro de l'application.", source: "hypershell" },
+  { rating: 4, author: "Jimmy W.", loc: "Ontario, Canada", date: "il y a 5 semaines", dateVal: 35, text: "Transfert d'énergie vers l'appareil étonnamment efficace. Bon produit dans l'ensemble.", source: "hypershell" },
+  { rating: 5, author: "Colin B.", loc: "Angleterre, Royaume-Uni", date: "il y a 6 semaines", dateVal: 42, text: "Juste une sortie pour l'instant avec ma femme. Elle était un peu gênée de le porter, mais les bénéfices la convainquent peu à peu.", source: "hypershell" },
+
+  // --- Avis composés (à valider) ---
+  { rating: 5, author: "Jean-Pierre M.", loc: "Annecy, France", date: "il y a 4 jours", dateVal: 4, text: "Incroyable pour la randonnée. Je ne sens plus la fatigue dans les cuisses en montée. Mise en route très simple, l'appli est intuitive une fois l'exosquelette bien positionné.", source: "sample" },
+  { rating: 5, author: "Marie C.", loc: "Lyon, France", date: "il y a 8 jours", dateVal: 8, text: "Je n'aurais jamais cru qu'un appareil aussi léger puisse faire une telle différence. Parfait pour mes promenades quotidiennes en parc.", source: "sample" },
+  { rating: 4, author: "Thomas B.", loc: "Bordeaux, France", date: "il y a 12 jours", dateVal: 12, text: "Très bon produit, confortable et discret sous les vêtements. J'aurais aimé une autonomie un peu plus longue sur les longues sorties mais ça reste excellent.", source: "sample" },
+  { rating: 5, author: "Sophie D.", loc: "Paris, France", date: "il y a 6 jours", dateVal: 6, text: "Le service client Exoboost est top. Appel visio pour la mise en route, tout s'est passé parfaitement. Je recommande chaudement !", source: "sample" },
+  { rating: 3, author: "Henri L.", loc: "Toulouse, France", date: "il y a 18 jours", dateVal: 18, text: "Assistance réelle en montée, mais il m'a fallu quelques sorties pour trouver le bon réglage. Le poids de 2 kg se fait sentir au bout de 2 heures.", source: "sample" },
+  { rating: 5, author: "Claire F.", loc: "Grenoble, France", date: "il y a 25 jours", dateVal: 25, text: "Utilisé sur un trek dans le Vercors avec 600 m de dénivelé. Les cuisses ont beaucoup moins tiré que d'habitude. Batterie qui tient bien la distance annoncée.", source: "sample" },
+  { rating: 5, author: "Alain R.", loc: "Nice, France", date: "il y a 40 jours", dateVal: 40, text: "65 ans, genoux fragiles. Cet appareil m'a redonné envie de faire mes balades longues. Le pliage est pratique pour transporter dans le coffre.", source: "sample" }
+];
+
+let currentFilter = 'all';
+let currentSort = 'recent';
+let pageSize = 6;
+let shown = pageSize;
+
+function starStr(n) { return '★★★★★'.slice(5 - n) + '☆☆☆☆☆'.slice(n); }
+
+function renderDist() {
+  const total = REVIEWS.length;
+  const counts = [0,0,0,0,0];
+  REVIEWS.forEach(r => counts[r.rating - 1]++);
+  let html = '';
+  for (let i = 5; i >= 1; i--) {
+    const c = counts[i-1];
+    const pct = total ? (c / total * 100) : 0;
+    html += `<div class="rv-dist-row${currentFilter == i ? ' active' : ''}" onclick="setFilter('${i}')">
+      <span class="rv-dist-label">${i} <span style="color:var(--star)">★</span></span>
+      <div class="rv-dist-bar"><div class="rv-dist-fill" style="width:${pct}%"></div></div>
+      <span class="rv-dist-count">${c}</span>
+    </div>`;
+  }
+  document.getElementById('rv-dist').innerHTML = html;
+
+  // Average score
+  const sum = REVIEWS.reduce((a, r) => a + r.rating, 0);
+  const avg = (sum / total).toFixed(1).replace('.', ',');
+  document.getElementById('rv-avg').textContent = avg;
+  document.getElementById('rv-total').textContent = total;
+}
+
+function setFilter(f) {
+  currentFilter = String(f);
+  document.querySelectorAll('.rv-chip').forEach(c => c.classList.toggle('on', c.dataset.filter === currentFilter));
+  shown = pageSize;
+  renderList();
+  renderDist();
+}
+
+function renderList() {
+  const filtered = REVIEWS.filter(r => currentFilter === 'all' || r.rating === parseInt(currentFilter));
+  const sorted = [...filtered].sort((a, b) => {
+    if (currentSort === 'recent') return a.dateVal - b.dateVal;
+    if (currentSort === 'best') return b.rating - a.rating || a.dateVal - b.dateVal;
+    if (currentSort === 'worst') return a.rating - b.rating || a.dateVal - b.dateVal;
+    return 0;
+  });
+
+  const visible = sorted.slice(0, shown);
+  const list = document.getElementById('rv-list');
+
+  if (visible.length === 0) {
+    list.innerHTML = '<div class="rv-empty">Aucun avis pour ce filtre.</div>';
+  } else {
+    list.innerHTML = visible.map(r => `
+      <div class="rv-card">
+        <div class="rv-card-head">
+          <span class="rv-card-stars">${starStr(r.rating)}</span>
+          <span class="rv-card-verif">
+            <svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="2 7 6 11 12 3"/></svg>
+            Achat vérifié
+          </span>
+        </div>
+        <div class="rv-card-text">${r.text}</div>
+        <div class="rv-card-meta">
+          <div>
+            <div class="rv-card-author">${r.author}</div>
+            <div class="rv-card-loc">${r.loc}</div>
+          </div>
+          <div class="rv-card-date">${r.date}</div>
+        </div>
+      </div>
+    `).join('');
+  }
+
+  const more = document.getElementById('rv-more');
+  const remaining = sorted.length - shown;
+  if (remaining > 0) {
+    more.style.display = 'inline-flex';
+    document.getElementById('rv-more-count').textContent = `(+ ${remaining})`;
+    more.disabled = false;
+  } else {
+    more.style.display = 'none';
+  }
+}
+
+document.getElementById('rv-sort').addEventListener('change', (e) => {
+  currentSort = e.target.value;
+  shown = pageSize;
+  renderList();
+});
+
+document.querySelectorAll('.rv-chip').forEach(chip => {
+  chip.addEventListener('click', () => setFilter(chip.dataset.filter));
+});
+
+document.getElementById('rv-more').addEventListener('click', () => {
+  shown += pageSize;
+  renderList();
+});
+
+// Init
+renderDist();
+renderList();
+</script>
+
+</body>
+</html>

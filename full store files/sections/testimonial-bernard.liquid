@@ -1,0 +1,232 @@
+{% comment %}
+  ═══════════════════════════════════════════════════════════════
+  TESTIMONIAL — Bernard (hardcoded, bespoke)
+  URL: /pages/testimonial-bernard
+  Template: templates/page.testimonial-bernard.json
+  Structure matches user-provided mockup screenshots.
+  Section order: Hero → Hero trio → Le profil → Étape 1 → Étape 2 →
+                 En situation → Le moment décisif → Le moment le plus
+                 révélateur → Verdict → CTA → Disclaimer.
+  Assets required in Shopify Files (served via | file_url):
+    - bernard-1.webp, bernard-2.webp, bernard-3.webp, bernard-4.webp, bernard-5.webp
+    - bernard-settings.mp4, bernard-course.mp4
+  ═══════════════════════════════════════════════════════════════
+{% endcomment %}
+
+{{ 'testimonials.css' | asset_url | stylesheet_tag }}
+<style>
+  .tm-section-dark {
+    background-color: #ebebeb !important;
+    color: #1a1a1a !important;
+  }
+  .tm-section-dark .tm-section-tag,
+  .tm-section-dark .tm-section-title,
+  .tm-section-dark .tm-section-body,
+  .tm-section-dark .tm-bullet-list li,
+  .tm-section-dark .tm-note,
+  .tm-section-dark .tm-video-caption {
+    color: #1a1a1a !important;
+  }
+  /* Match site-wide gutters so text doesn't stick to screen edges. */
+  /* Tablet+: bump side padding from 48px to 72px (matches essai pages). */
+  @media (min-width: 1100px){
+    .tm-page .tm-hero,
+    .tm-page .tm-section,
+    .tm-page .tm-section-white,
+    .tm-page .tm-section-dark{
+      padding-left: 104px;
+      padding-right: 104px;
+    }
+    .tm-page .tm-hero > *,
+    .tm-page .tm-section > *,
+    .tm-page .tm-section-white > *,
+    .tm-page .tm-section-dark > *{
+      max-width: 1660px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+  }
+  /* Large desktop: extra breathing room. */
+  @media (min-width: 1500px){
+    .tm-page .tm-hero,
+    .tm-page .tm-section,
+    .tm-page .tm-section-white,
+    .tm-page .tm-section-dark{
+      padding-left: 140px;
+      padding-right: 140px;
+    }
+  }
+  /* Mobile: nudge from 20px to 24px so content isn't flush to the edge. */
+  @media (max-width: 900px){
+    .tm-page .tm-hero,
+    .tm-page .tm-section,
+    .tm-page .tm-section-white,
+    .tm-page .tm-section-dark{
+      padding-left: 24px;
+      padding-right: 24px;
+    }
+  }
+</style>
+
+<div class="tm-page">
+  <!-- HERO / INTRO -->
+  <section class="tm-hero">
+    <div class="tm-hero-label">Témoignage utilisateur</div>
+    <h1 class="tm-hero-title">À 65 ans, j'ai couru un quart d'heure <span class="tm-hl">presque sans y penser.</span></h1>
+    <div class="tm-hero-meta">
+      <div class="tm-hero-meta-text">
+        <p><strong>Bernard — 65 ans, retraité</strong></p>
+        <span>Test Hypershell GO · 3h d'utilisation · Marche, course, dénivelé</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- HERO IMAGE (single landscape hero) -->
+  <div class="tm-hero-banner tm-reveal">
+    <img src="{{ 'bernard-1.webp' | file_url }}" alt="Bernard avec l'Hypershell GO en extérieur" loading="eager">
+  </div>
+
+  <!-- LE PROFIL (white, 2-col: text left + portrait image right) -->
+  <section class="tm-section-white tm-reveal">
+    <div class="tm-two-col">
+      <div>
+        <div class="tm-section-tag">Le profil</div>
+        <h2 class="tm-section-title">Sceptique au départ.<br>Convaincu à l'arrivée.</h2>
+        <p class="tm-section-body">
+          Retraité de 65 ans, j'ai des douleurs articulaires légères au niveau des genoux, et j'ai eu l'occasion de tester l'Hypershell GO. Au début j'étais plutôt sceptique sur l'aide réelle que pouvait apporter cet exosquelette, je le voyais plus comme un gadget que comme une technologie vraiment aboutie.
+        </p>
+        <p class="tm-section-body" style="margin-top:16px">
+          Mais après 3h de test, je peux vous dire que je suis réellement convaincu. Voici mon avis sur ma première journée de location.
+        </p>
+      </div>
+      <div class="tm-media">
+        <img src="{{ 'bernard-2.webp' | file_url }}" alt="Bernard avec l'Hypershell GO" loading="lazy">
+      </div>
+    </div>
+  </section>
+
+  <!-- ÉTAPE 1 — Réglages (dark, single column: bullets + inline image + video) -->
+  <section class="tm-section-dark tm-reveal">
+    <div class="tm-section-tag">Étape 1</div>
+    <h2 class="tm-section-title">Toujours commencer par les bons réglages</h2>
+    <p class="tm-section-body">J'ai commencé à essayer l'exosquelette sans vraiment bien le régler, et je dois dire que l'expérience s'est révélée plutôt désagréable.</p>
+
+    <ul class="tm-bullet-list">
+      <li>L'exosquelette tirait excessivement sur les jambes ;</li>
+      <li>Il anticipait trop les mouvements, ce qui dénaturait fortement la marche ;</li>
+      <li>La réactivité était mal calibrée, entraînant parfois une assistance en retard par rapport au mouvement réel.</li>
+    </ul>
+
+    <p class="tm-section-body" style="margin-top:20px">Tout a changé quand j'ai appliqué les réglages moteurs indiqués par Exoboost. C'est là que j'ai réellement senti la différence.</p>
+
+    <div class="tm-video-embed" style="margin-top:24px">
+      <video src="{{ 'bernard-settings.mp4' | file_url }}" controls playsinline preload="metadata" poster="{{ 'bernard-1.webp' | file_url }}"></video>
+    </div>
+    <div class="tm-video-caption">Démonstration du processus de réglage</div>
+  </section>
+
+  <!-- ÉTAPE 2 — 10 minutes pour s'adapter (white, 2-col reversed: image left + text right) -->
+  <section class="tm-section-white tm-reveal">
+    <div class="tm-two-col tm-rev">
+      <div>
+        <div class="tm-section-tag">Étape 2</div>
+        <h2 class="tm-section-title">10 minutes pour s'adapter</h2>
+        <p class="tm-section-body">
+          Les 5 à 10 premières minutes peuvent sembler déroutantes, car la sensation n'est pas immédiatement naturelle. En revanche, une fois que le corps s'y habitue, on finit presque par oublier qu'on le porte.
+        </p>
+        <div class="tm-quote" style="margin-top:20px">
+          <div class="tm-quote-text">« Lorsque l'exosquelette est bien réglé, la démarche redevient très naturelle. »</div>
+          <div class="tm-quote-cite">— Bernard</div>
+        </div>
+        <p class="tm-section-body" style="margin-top:20px">
+          Lorsque l'exosquelette est bien réglé, les mouvements restent proches d'une marche classique. L'amplitude de mouvement n'est pas impactée, et après la prise en main, la démarche redevient très naturelle.
+        </p>
+      </div>
+      <div class="tm-media">
+        <img src="{{ 'bernard-3.webp' | file_url }}" alt="Bernard en marche avec l'exosquelette" loading="lazy">
+      </div>
+    </div>
+  </section>
+
+  <!-- EN SITUATION — Une réelle différence pour la marche (dark) -->
+  <section class="tm-section-dark tm-reveal">
+    <div class="tm-section-tag">En situation</div>
+    <h2 class="tm-section-title">Une réelle différence pour la marche</h2>
+    <p class="tm-section-body">L'aide au mouvement est vraiment perceptible. La réduction de la douleur également. Si je devais donner un chiffre, je dirais que ça réduit de 20 à 30 % les douleurs que j'ai ressenties aux genoux.</p>
+
+    <div class="tm-media tm-media-single" style="margin-top:28px">
+      <img src="{{ 'bernard-4.webp' | file_url }}" alt="Bernard en situation" loading="lazy">
+    </div>
+
+    <p class="tm-section-body" style="margin-top:24px">En montée, l'assistance s'adapte très bien au niveau de puissance nécessaire. On ressent très bien son soutien, il est efficace.</p>
+    <p class="tm-section-body" style="margin-top:16px">En descente, lorsqu'on active l'option « contrôle de descente » dans l'application, l'assistance s'adapte super bien. On descend sans gêne et c'est très naturel.</p>
+  </section>
+
+  <!-- LE MOMENT DÉCISIF — Course (white, single col with image floated right) -->
+  <section class="tm-section-white tm-reveal">
+    <div class="tm-section-tag">Le moment décisif</div>
+    <h2 class="tm-section-title">C'est en courant qu'on ressent le vrai potentiel</h2>
+
+    <p class="tm-section-body">Après plusieurs minutes de course, on est forcément convaincu de l'utilité de l'exosquelette. À 65 ans, avec des genoux qui font parfois des caprices, pouvoir courir un quart d'heure presque sans y penser, c'est une vraie surprise — ça m'a vraiment fait plaisir.</p>
+    <p class="tm-section-body" style="margin-top:16px">J'ai ressenti moins de douleurs aux genoux pendant l'effort et après l'effort, et une bien meilleure endurance.</p>
+    <p class="tm-note">Seul bémol : le mode « marche rapide » porte assez mal son nom — il correspond davantage à de la course athlétique.</p>
+
+    <div class="tm-video-embed" style="margin-top:24px;clear:both">
+      <video src="{{ 'bernard-course.mp4' | file_url }}" controls playsinline preload="metadata" poster="{{ 'bernard-1.webp' | file_url }}"></video>
+    </div>
+  </section>
+
+  <!-- LE MOMENT LE PLUS RÉVÉLATEUR — Retrait (ochre, 2-col: image left + text right) -->
+  <section class="tm-section-dark tm-reveal">
+    <div class="tm-two-col">
+      <div class="tm-media">
+        <img src="{{ 'bernard-5.webp' | file_url }}" alt="Bernard après retrait de l'exosquelette" loading="lazy">
+      </div>
+      <div>
+        <div class="tm-section-tag">Le moment le plus révélateur</div>
+        <h2 class="tm-section-title">Ce que j'ai ressenti en l'enlevant</h2>
+        <p class="tm-section-body">
+          Après 3 heures d'utilisation, dont environ une heure où j'ai couru plus ou moins vite, j'ai retiré l'exosquelette. Et c'est là que j'ai pris conscience de l'aide qu'il apporte : mes jambes semblaient n'avoir quasiment pas travaillé. J'avais le sentiment de pouvoir repartir pour des heures. C'est paradoxal que ce soit <strong>en enlevant</strong> l'appareil que j'ai vraiment réalisé à quel point il m'avait aidé.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- VERDICT — Mon avis final -->
+  <section class="tm-section-white tm-reveal">
+    <div class="tm-section-tag">Verdict</div>
+    <h2 class="tm-section-title">Mon avis final</h2>
+    <p class="tm-section-body">La location m'a réellement fait changer d'avis sur les exosquelettes. Je pensais que ce serait un gadget hors de prix et pas vraiment pertinent. Quand on voit l'aide que ça peut apporter pour un budget d'à peine 1 000 €, je pense que ça vaut vraiment le coup de l'essayer. Particulièrement pour les personnes qui souffrent de douleurs articulaires, ou celles qui n'osent plus reprendre une activité physique à cause de ces douleurs.</p>
+    <p class="tm-section-body" style="margin-top:16px">À partir du moment où l'appareil est bien réglé et qu'on s'y est fait, on se sent tellement léger, tellement à l'aise, qu'on n'a plus envie de s'arrêter.</p>
+
+    <div class="tm-quote" style="margin-top:28px">
+      <div class="tm-quote-text" style="font-size:22px">« Je ne regrette pas de l'avoir loué pour l'essayer — d'ailleurs, j'en ai acheté un directement après la location. »</div>
+      <div class="tm-quote-cite">— Bernard, 65 ans · Retraité · Client Exoboost</div>
+    </div>
+  </section>
+
+  <!-- Disclaimer -->
+  <div class="tm-disclaimer-above">* Les ressentis exprimés dans ce témoignage sont subjectifs et propres à l'utilisateur. Ils ne constituent pas des allégations médicales. Les résultats peuvent varier selon les profils et les réglages de l'appareil.</div>
+
+  <!-- CTA -->
+  <div class="tm-cta tm-reveal">
+    <div class="tm-cta-title">Envie d'essayer&nbsp;?</div>
+    <div class="tm-cta-actions">
+      <a href="{{ section.settings.cta_primary_link | default: '/pages/location-exosquelette-hypershell' }}" class="tm-cta-btn">Louer un exosquelette</a>
+      <a href="{{ section.settings.cta_secondary_link | default: '/products/hypershell-go-x' }}" class="tm-cta-btn-ghost">Voir le produit</a>
+    </div>
+  </div>
+</div>
+
+<script src="{{ 'testimonials.js' | asset_url }}" defer></script>
+
+{% schema %}
+{
+  "name": "Testimonial — Bernard",
+  "settings": [
+    { "type": "paragraph", "content": "This testimonial page is hardcoded. To edit text/photos, edit sections/testimonial-bernard.liquid directly." },
+    { "type": "url", "id": "cta_primary_link", "label": "CTA — rental link (primary button)" },
+    { "type": "url", "id": "cta_secondary_link", "label": "CTA — product link (secondary button)" }
+  ]
+}
+{% endschema %}

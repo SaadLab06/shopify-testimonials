@@ -1,0 +1,683 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Preview — Arrive Bientôt | ExoBoost Pro</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+    color: #111;
+    background: #fff;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  a { color: inherit; }
+
+  /* ============ MOCK HEADER (to simulate site chrome) ============ */
+  .mock-header {
+    height: 64px;
+    background: #0b0b0b;
+    color: #fff;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 32px;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+  }
+  .mock-header__logo { font-weight: 800; letter-spacing: 0.03em; font-size: 18px; }
+  .mock-header__nav { display: flex; gap: 24px; font-size: 14px; opacity: 0.85; }
+  .mock-header__nav span:hover { opacity: 1; cursor: pointer; }
+
+  /* ============ BREADCRUMB ============ */
+  .breadcrumb {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 20px 40px 0;
+    font-size: 13px;
+    color: #888;
+  }
+  .breadcrumb a:hover { color: #307CF9; }
+  .breadcrumb .sep { margin: 0 8px; color: #ccc; }
+
+  /* ============ HERO ============ */
+  .ab-hero {
+    position: relative;
+    min-height: 620px;
+    background:
+      linear-gradient(135deg, #0a1626 0%, #050b15 100%),
+      url('https://cdn.shopify.com/s/files/1/0743/8503/1331/files/image_exosquellete_8.jpg?v=1772363802');
+    background-size: cover;
+    background-position: center;
+    display: flex;
+    align-items: center;
+    overflow: hidden;
+    margin-top: 16px;
+  }
+
+  .ab-hero__overlay {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    background: linear-gradient(105deg, rgba(5,11,21,0.88) 0%, rgba(10,22,38,0.72) 50%, rgba(10,22,38,0.35) 100%);
+  }
+
+  .ab-hero__container {
+    position: relative;
+    z-index: 2;
+    width: 100%;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 72px 40px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 48px;
+  }
+
+  .ab-hero__content { max-width: 620px; }
+
+  .ab-hero__badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 6px 14px;
+    background: rgba(48, 124, 249, 0.18);
+    border: 1px solid rgba(48, 124, 249, 0.45);
+    border-radius: 999px;
+    color: #fff;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    margin-bottom: 24px;
+  }
+  .ab-hero__badge-dot {
+    width: 8px; height: 8px; border-radius: 50%;
+    background: #307CF9;
+    box-shadow: 0 0 0 4px rgba(48, 124, 249, 0.25);
+    animation: pulse 2s infinite;
+  }
+  @keyframes pulse {
+    0%, 100% { box-shadow: 0 0 0 4px rgba(48, 124, 249, 0.25); }
+    50% { box-shadow: 0 0 0 8px rgba(48, 124, 249, 0.1); }
+  }
+
+  .ab-hero__title {
+    font-size: clamp(32px, 4.2vw, 52px);
+    font-weight: 700;
+    color: #fff;
+    margin: 0 0 20px 0;
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+  }
+
+  .ab-hero__subtitle {
+    font-size: clamp(16px, 1.4vw, 19px);
+    color: #fff;
+    opacity: 0.82;
+    margin: 0 0 36px 0;
+    line-height: 1.6;
+    max-width: 560px;
+  }
+
+  .ab-hero__actions {
+    display: flex;
+    gap: 14px;
+    flex-wrap: wrap;
+  }
+
+  .ab-hero__btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 14px 30px;
+    font-size: 16px;
+    font-weight: 600;
+    text-decoration: none;
+    border-radius: 8px;
+    border: 1px solid transparent;
+    transition: all 0.25s ease;
+    cursor: pointer;
+  }
+  .ab-hero__btn--primary {
+    background: #307CF9;
+    color: #fff;
+  }
+  .ab-hero__btn--primary:hover {
+    background: #1b63d8;
+    transform: translateY(-1px);
+  }
+  .ab-hero__btn--secondary {
+    background: transparent;
+    color: #fff;
+    border-color: rgba(255,255,255,0.35);
+  }
+  .ab-hero__btn--secondary:hover { border-color: #fff; }
+
+  .ab-hero__btn-arrow { transition: transform 0.25s ease; }
+  .ab-hero__btn:hover .ab-hero__btn-arrow { transform: translateX(3px); }
+
+  .ab-hero__product {
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 460px;
+    height: 380px;
+    position: relative;
+  }
+  .ab-hero__product::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(circle at center, rgba(48,124,249,0.25) 0%, transparent 65%);
+    filter: blur(40px);
+  }
+  .ab-hero__product-placeholder {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    border-radius: 20px;
+    background: linear-gradient(135deg, rgba(255,255,255,0.08), rgba(255,255,255,0.02));
+    border: 1px dashed rgba(255,255,255,0.25);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    color: rgba(255,255,255,0.5);
+    font-size: 14px;
+    gap: 8px;
+    backdrop-filter: blur(10px);
+  }
+  .ab-hero__product-placeholder svg { width: 80px; height: 80px; opacity: 0.6; }
+
+  /* ============ FEATURE TRIO ============ */
+  .ab-features {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 88px 40px;
+  }
+  .ab-features__eyebrow {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: #307CF9;
+    margin-bottom: 14px;
+  }
+  .ab-features__eyebrow::before {
+    content: '';
+    width: 25px; height: 2px;
+    background: #307CF9;
+  }
+  .ab-features__heading {
+    font-size: clamp(28px, 3vw, 40px);
+    font-weight: 700;
+    line-height: 1.2;
+    letter-spacing: -0.01em;
+    margin-bottom: 48px;
+    max-width: 600px;
+  }
+  .ab-features__grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+  }
+  .ab-features__card {
+    padding: 32px 28px;
+    border: 1px solid #ececec;
+    border-radius: 14px;
+    background: #fff;
+    transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+  }
+  .ab-features__card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 16px 40px rgba(0,0,0,0.08);
+    border-color: #307CF9;
+  }
+  .ab-features__icon {
+    width: 48px; height: 48px;
+    border-radius: 12px;
+    background: linear-gradient(135deg, rgba(48,124,249,0.12), rgba(48,124,249,0.04));
+    color: #307CF9;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 20px;
+    font-size: 24px;
+  }
+  .ab-features__card-title {
+    font-size: 20px;
+    font-weight: 700;
+    margin-bottom: 10px;
+    letter-spacing: -0.01em;
+  }
+  .ab-features__card-text {
+    font-size: 15px;
+    line-height: 1.6;
+    color: #555;
+  }
+  .ab-features__card-stat {
+    margin-top: 16px;
+    font-size: 28px;
+    font-weight: 700;
+    color: #307CF9;
+    letter-spacing: -0.02em;
+  }
+
+  /* ============ GALLERY ============ */
+  .ab-gallery {
+    background: #f7f9fc;
+    padding: 80px 40px;
+  }
+  .ab-gallery__inner {
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+  .ab-gallery__header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    margin-bottom: 40px;
+    flex-wrap: wrap;
+    gap: 20px;
+  }
+  .ab-gallery__title {
+    font-size: clamp(24px, 2.6vw, 34px);
+    font-weight: 700;
+    letter-spacing: -0.01em;
+  }
+  .ab-gallery__desc {
+    font-size: 15px;
+    color: #666;
+    max-width: 400px;
+  }
+  .ab-gallery__grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 20px;
+  }
+  .ab-gallery__card {
+    background: #fff;
+    border-radius: 12px;
+    overflow: hidden;
+    aspect-ratio: 4/5;
+    position: relative;
+    cursor: pointer;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+  }
+  .ab-gallery__card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 16px 40px rgba(0,0,0,0.1);
+  }
+  .ab-gallery__card-img {
+    width: 100%;
+    height: 75%;
+    background: linear-gradient(135deg, #e4edfb, #f7f9fc);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #aac3ea;
+    font-size: 13px;
+  }
+  .ab-gallery__card-body {
+    padding: 14px 16px;
+  }
+  .ab-gallery__card-name {
+    font-size: 14px;
+    font-weight: 600;
+    margin-bottom: 4px;
+  }
+  .ab-gallery__card-tag {
+    display: inline-block;
+    font-size: 11px;
+    font-weight: 600;
+    color: #1b63d8;
+    background: rgba(48,124,249,0.1);
+    padding: 3px 8px;
+    border-radius: 4px;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+  }
+
+  /* ============ WAITLIST ============ */
+  .ab-waitlist {
+    padding: 96px 20px;
+    background: #fff;
+  }
+  .ab-waitlist__inner {
+    max-width: 560px;
+    margin: 0 auto;
+    text-align: center;
+  }
+  .ab-waitlist__eyebrow {
+    display: inline-block;
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: #307CF9;
+    margin-bottom: 16px;
+  }
+  .ab-waitlist__title {
+    font-size: clamp(28px, 3vw, 36px);
+    font-weight: 700;
+    margin-bottom: 14px;
+    letter-spacing: -0.01em;
+  }
+  .ab-waitlist__subtitle {
+    font-size: 17px;
+    color: #666;
+    margin-bottom: 36px;
+    line-height: 1.6;
+  }
+  .ab-waitlist__form {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    text-align: left;
+  }
+  .ab-waitlist__label {
+    font-size: 13px;
+    font-weight: 500;
+    color: #444;
+    margin-bottom: 6px;
+    display: block;
+  }
+  .ab-waitlist__input {
+    width: 100%;
+    padding: 14px 16px;
+    font-size: 16px;
+    border: 1px solid #d9dde3;
+    border-radius: 8px;
+    background: #fff;
+    transition: all 0.2s ease;
+  }
+  .ab-waitlist__input:focus {
+    outline: none;
+    border-color: #307CF9;
+    box-shadow: 0 0 0 3px rgba(48,124,249,0.15);
+  }
+  .ab-waitlist__checkbox {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 14px;
+    color: #444;
+    cursor: pointer;
+    margin-top: 4px;
+  }
+  .ab-waitlist__checkbox input { width: 16px; height: 16px; accent-color: #307CF9; }
+  .ab-waitlist__submit {
+    margin-top: 10px;
+    padding: 16px 28px;
+    font-size: 16px;
+    font-weight: 600;
+    color: #fff;
+    background: #307CF9;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all 0.25s ease;
+  }
+  .ab-waitlist__submit:hover { background: #1b63d8; transform: translateY(-1px); }
+  .ab-waitlist__footnote {
+    margin-top: 18px;
+    font-size: 13px;
+    color: #999;
+    text-align: center;
+  }
+
+  /* ============ FOOTNOTE BANNER (annotations) ============ */
+  .ab-banner {
+    background: #111;
+    color: #fff;
+    padding: 12px 20px;
+    text-align: center;
+    font-size: 13px;
+    letter-spacing: 0.02em;
+  }
+  .ab-banner strong { color: #70a7ff; }
+
+  /* ============ ANNOTATIONS (design review notes) ============ */
+  .design-notes {
+    max-width: 800px;
+    margin: 0 auto;
+    padding: 60px 20px 100px;
+    font-size: 15px;
+    line-height: 1.65;
+    color: #444;
+  }
+  .design-notes h2 {
+    font-size: 22px;
+    margin-bottom: 16px;
+    color: #111;
+  }
+  .design-notes ul { padding-left: 20px; margin-bottom: 24px; }
+  .design-notes li { margin-bottom: 8px; }
+  .design-notes code {
+    background: #f2f4f7;
+    padding: 2px 6px;
+    border-radius: 4px;
+    font-size: 13px;
+    color: #1b63d8;
+  }
+  .design-notes hr { border: none; border-top: 1px solid #eee; margin: 28px 0; }
+
+  /* ============ RESPONSIVE ============ */
+  @media (max-width: 900px) {
+    .mock-header__nav { display: none; }
+    .ab-hero__container { flex-direction: column; padding: 48px 24px; }
+    .ab-hero__product { display: none; }
+    .ab-features__grid { grid-template-columns: 1fr; gap: 16px; }
+    .ab-gallery__grid { grid-template-columns: repeat(2, 1fr); gap: 14px; }
+    .ab-hero__btn { flex: 1 1 auto; justify-content: center; }
+  }
+</style>
+</head>
+<body>
+
+<!-- Mock Shopify header so the mockup feels like a real page -->
+<div class="mock-header">
+  <div class="mock-header__logo">EXOBOOST</div>
+  <div class="mock-header__nav">
+    <span>Boutique</span>
+    <span>Professionnel</span>
+    <span>Location</span>
+    <span>Contact</span>
+  </div>
+  <div style="font-size:12px;opacity:0.6">[header — mocked for preview]</div>
+</div>
+
+<div class="ab-banner">
+  <strong>PREVIEW</strong> · This is a standalone HTML mockup — no Shopify calls, fonts fall back to system stack
+</div>
+
+<!-- Breadcrumb -->
+<nav class="breadcrumb">
+  <a href="#">Accueil</a>
+  <span class="sep">›</span>
+  <a href="#">Professionnel</a>
+  <span class="sep">›</span>
+  <span style="color:#111">Arrive bientôt</span>
+</nav>
+
+<!-- HERO -->
+<section class="ab-hero">
+  <div class="ab-hero__overlay"></div>
+  <div class="ab-hero__container">
+    <div class="ab-hero__content">
+      <span class="ab-hero__badge">
+        <span class="ab-hero__badge-dot"></span>
+        Disponible prochainement
+      </span>
+      <h1 class="ab-hero__title">L'exosquelette professionnel arrive bientôt.</h1>
+      <p class="ab-hero__subtitle">
+        Conçu pour les métiers exigeants — logistique, BTP, industrie. Finitions renforcées, autonomie étendue, service dédié.
+      </p>
+      <div class="ab-hero__actions">
+        <a href="#waitlist" class="ab-hero__btn ab-hero__btn--primary">
+          Prévenez-moi au lancement
+          <svg class="ab-hero__btn-arrow" width="16" height="16" viewBox="0 0 16 16" fill="none">
+            <path d="M3 8H13M13 8L8.5 3.5M13 8L8.5 12.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </a>
+        <a href="#" class="ab-hero__btn ab-hero__btn--secondary">Parler à un expert</a>
+      </div>
+    </div>
+
+    <div class="ab-hero__product">
+      <div class="ab-hero__product-placeholder">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3">
+          <path d="M12 2l8 4.5v9L12 20l-8-4.5v-9L12 2z"/>
+          <path d="M12 2v18M4 6.5l16 9M20 6.5l-16 9"/>
+        </svg>
+        <div>Image produit ExoBoost Pro</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FEATURES -->
+<section class="ab-features">
+  <div class="ab-features__eyebrow">Pourquoi l'attendre</div>
+  <h2 class="ab-features__heading">Une version professionnelle sans compromis.</h2>
+  <div class="ab-features__grid">
+    <div class="ab-features__card">
+      <div class="ab-features__icon">⚡</div>
+      <h3 class="ab-features__card-title">Endurance pro</h3>
+      <p class="ab-features__card-text">Batterie optimisée pour des journées de travail complètes sans recharge.</p>
+      <div class="ab-features__card-stat">14h</div>
+    </div>
+    <div class="ab-features__card">
+      <div class="ab-features__icon">🛡️</div>
+      <h3 class="ab-features__card-title">Robustesse terrain</h3>
+      <p class="ab-features__card-text">Certification IP54 — résistant à la poussière et aux projections d'eau.</p>
+      <div class="ab-features__card-stat">IP54</div>
+    </div>
+    <div class="ab-features__card">
+      <div class="ab-features__icon">🤝</div>
+      <h3 class="ab-features__card-title">Service entreprise</h3>
+      <p class="ab-features__card-text">SAV dédié, intervention sous 48h, formation intégrée pour vos équipes.</p>
+      <div class="ab-features__card-stat">48h</div>
+    </div>
+  </div>
+</section>
+
+<!-- GALLERY -->
+<section class="ab-gallery">
+  <div class="ab-gallery__inner">
+    <div class="ab-gallery__header">
+      <div>
+        <div class="ab-features__eyebrow">Aperçu gamme</div>
+        <h2 class="ab-gallery__title">Découvrez la gamme professionnelle</h2>
+      </div>
+      <p class="ab-gallery__desc">Les modèles qui composeront bientôt l'offre pro ExoBoost.</p>
+    </div>
+    <div class="ab-gallery__grid">
+      <div class="ab-gallery__card">
+        <div class="ab-gallery__card-img">[ Image produit ]</div>
+        <div class="ab-gallery__card-body">
+          <div class="ab-gallery__card-name">ExoBoost Pro BISKO</div>
+          <span class="ab-gallery__card-tag">Arrive bientôt</span>
+        </div>
+      </div>
+      <div class="ab-gallery__card">
+        <div class="ab-gallery__card-img">[ Image produit ]</div>
+        <div class="ab-gallery__card-body">
+          <div class="ab-gallery__card-name">ExoBoost Pro ALTUO</div>
+          <span class="ab-gallery__card-tag">Arrive bientôt</span>
+        </div>
+      </div>
+      <div class="ab-gallery__card">
+        <div class="ab-gallery__card-img">[ Image produit ]</div>
+        <div class="ab-gallery__card-body">
+          <div class="ab-gallery__card-name">ExoBoost Pro Every</div>
+          <span class="ab-gallery__card-tag">Arrive bientôt</span>
+        </div>
+      </div>
+      <div class="ab-gallery__card">
+        <div class="ab-gallery__card-img">[ Image produit ]</div>
+        <div class="ab-gallery__card-body">
+          <div class="ab-gallery__card-name">ExoBoost Pro X</div>
+          <span class="ab-gallery__card-tag">Arrive bientôt</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- WAITLIST -->
+<section class="ab-waitlist" id="waitlist">
+  <div class="ab-waitlist__inner">
+    <span class="ab-waitlist__eyebrow">Liste d'attente</span>
+    <h2 class="ab-waitlist__title">Rejoignez la liste d'attente</h2>
+    <p class="ab-waitlist__subtitle">
+      Soyez parmi les premiers informés — accès prioritaire aux premières livraisons.
+    </p>
+    <form class="ab-waitlist__form" onsubmit="event.preventDefault(); alert('Mock form — no submission in preview.');">
+      <div>
+        <label class="ab-waitlist__label" for="email">Email *</label>
+        <input id="email" type="email" class="ab-waitlist__input" placeholder="vous@entreprise.com" required>
+      </div>
+      <div>
+        <label class="ab-waitlist__label" for="company">Entreprise (optionnel)</label>
+        <input id="company" type="text" class="ab-waitlist__input" placeholder="Nom de votre entreprise">
+      </div>
+      <label class="ab-waitlist__checkbox">
+        <input type="checkbox">
+        Je représente un professionnel / une entreprise
+      </label>
+      <button type="submit" class="ab-waitlist__submit">Me prévenir</button>
+    </form>
+    <p class="ab-waitlist__footnote">Pas de spam · Désinscription en 1 clic</p>
+  </div>
+</section>
+
+<!-- DESIGN REVIEW NOTES -->
+<section class="design-notes">
+  <h2>🎨 Design rationale</h2>
+  <ul>
+    <li><strong>Consistent with your existing theme.</strong> Reuses the same accent <code>#307CF9</code>, dark overlay hero pattern, and button style as <code>section-professional-hero.liquid</code> — zero visual conflict with the rest of the site.</li>
+    <li><strong>Typography scales fluidly</strong> via <code>clamp()</code> — no extra mobile media queries needed for text sizing.</li>
+    <li><strong>Waitlist is the only form of conversion</strong> — no price, no cart, no "Demander un devis". Single clear goal: capture email + company.</li>
+    <li><strong>Shopify-native form</strong> — submissions land in Customers with tag <code>pro-waitlist</code>, segmentable for future launch campaigns.</li>
+    <li><strong>Honeypot anti-bot</strong> + native <code>type="email"</code> validation. No extra JS dependencies.</li>
+  </ul>
+
+  <hr>
+
+  <h2>🧱 Section structure (page.arrive-bientot.json)</h2>
+  <ul>
+    <li><code>hero</code> → <code>sections/arrive-bientot-hero.liquid</code> · badge + title + 2 CTAs + optional product image</li>
+    <li><code>gallery</code> → reuses existing <code>sections/featured-products.liquid</code> with <code>collection_handle: "professionnel"</code></li>
+    <li><code>waitlist</code> → <code>sections/arrive-bientot-waitlist.liquid</code> · Shopify <code>{% form 'contact' %}</code></li>
+  </ul>
+  <p style="margin-top:12px">Each section is editable independently from the Shopify theme editor — you can swap hero image, rewrite copy, re-order blocks without touching code.</p>
+
+  <hr>
+
+  <h2>📱 Responsive preview</h2>
+  <p>Resize your browser to narrow &lt;900px — hero stacks vertically, product placeholder hides, gallery drops to 2 columns, features collapse to 1 column.</p>
+
+  <hr>
+
+  <h2>⚠️ Placeholder notes</h2>
+  <ul>
+    <li>Hero background + product image are placeholders — you'll upload real assets in the theme editor.</li>
+    <li>Feature card stats (14h / IP54 / 48h) are illustrative — I'll match whatever real specs you have.</li>
+    <li>Gallery shows 4 mock products — in production it auto-pulls from the <code>professionnel</code> collection.</li>
+  </ul>
+</section>
+
+</body>
+</html>

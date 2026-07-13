@@ -1,0 +1,149 @@
+{% comment %}
+  ═══════════════════════════════════════════════════════════════
+  RENTAL CTA BANNER — ExoBoost
+  Cross-sell banner on the sale product page linking to rental
+  ═══════════════════════════════════════════════════════════════
+{% endcomment %}
+
+<style>
+  .eb-extras *, .eb-extras *::before, .eb-extras *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  .eb-extras {
+    font-family: "Instrument Sans", sans-serif;
+    color: #232323;
+    width: 100%;
+  }
+  .eb-location-wrap {
+    max-width: 1320px;
+    margin: 60px auto 60px;
+    padding: 0 40px;
+  }
+  .eb-location-banner {
+    background: #fff;
+    border-radius: 12px;
+    border: 1.5px solid #ebebeb;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+    padding: 36px 44px;
+    box-shadow: 0 2px 12px rgba(0,0,0,0.04);
+  }
+  @media (max-width: 960px) {
+    .eb-location-wrap { padding: 0 20px; margin: 40px auto 40px; }
+    .eb-location-banner { padding: 28px 28px; }
+  }
+  @media (max-width: 680px) {
+    .eb-location-wrap { margin: 32px auto 32px; }
+    .eb-location-banner {
+      flex-direction: column;
+      align-items: flex-start;
+      padding: 24px 22px;
+      gap: 18px;
+    }
+    .eb-location-banner .eb-cta-btn { width: 100%; text-align: center; padding: 16px 20px; font-size: 18px; }
+    .eb-banner-title { font-size: 20px !important; }
+    .eb-banner-sub { font-size: 16px !important; }
+  }
+  .eb-badge {
+    display: inline-block;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 1.2px;
+    text-transform: uppercase;
+    color: #307cf9;
+    background: rgba(48,124,249,0.1);
+    border-radius: 20px;
+    padding: 4px 14px;
+    margin-bottom: 12px;
+  }
+  .eb-banner-title {
+    font-size: clamp(20px, 2.5vw, 28px);
+    font-weight: 700;
+    color: #232323;
+    letter-spacing: -0.5px;
+    margin-bottom: 6px;
+    line-height: 1.25;
+  }
+  .eb-banner-sub {
+    font-size: 18px;
+    color: #666;
+    font-weight: 400;
+    line-height: 1.4;
+  }
+  .eb-cta-btn {
+    display: inline-block;
+    background: #307cf9;
+    color: #fff;
+    font-size: 18px;
+    font-weight: 700;
+    font-family: "Instrument Sans", sans-serif;
+    padding: 16px 32px;
+    border-radius: 8px;
+    text-decoration: none;
+    white-space: nowrap;
+    letter-spacing: -0.2px;
+    flex-shrink: 0;
+    transition: background .2s, box-shadow .2s;
+  }
+  .eb-cta-btn:hover { background: #1a5fd4; color: #fff; text-decoration: none; box-shadow: 0 4px 12px rgba(48,124,249,0.25); }
+</style>
+
+<div class="eb-extras">
+  <div class="eb-location-wrap">
+    <div class="eb-location-banner">
+      <div>
+        {% if section.settings.banner_badge != blank %}
+          <div class="eb-badge">{{ section.settings.banner_badge }}</div>
+        {% endif %}
+        <div class="eb-banner-title">{{ section.settings.banner_title }}</div>
+        {% if section.settings.banner_subtitle != blank %}
+          <div class="eb-banner-sub">{{ section.settings.banner_subtitle }}</div>
+        {% endif %}
+      </div>
+      <a class="eb-cta-btn" href="{{ section.settings.banner_url }}">{{ section.settings.banner_cta }}</a>
+    </div>
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "Rental CTA Banner",
+  "settings": [
+    {
+      "type": "text",
+      "id": "banner_badge",
+      "label": "Badge",
+      "default": "Sans engagement"
+    },
+    {
+      "type": "text",
+      "id": "banner_title",
+      "label": "Titre",
+      "default": "Envie de le tester avant de vous lancer ?"
+    },
+    {
+      "type": "text",
+      "id": "banner_subtitle",
+      "label": "Sous-titre",
+      "default": "Essayez l'Hypershell X Go en location."
+    },
+    {
+      "type": "text",
+      "id": "banner_cta",
+      "label": "Texte du bouton",
+      "default": "Louer un exosquelette Hypershell"
+    },
+    {
+      "type": "url",
+      "id": "banner_url",
+      "label": "Lien du bouton"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Rental CTA Banner",
+      "category": "Custom"
+    }
+  ]
+}
+{% endschema %}

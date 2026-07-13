@@ -1,0 +1,566 @@
+{% comment %} sections/video-testimonials.liquid {% endcomment %}
+<section
+  class="vtv"
+  data-vtv-section
+  aria-labelledby="vtv-heading-{{ section.id }}"
+>
+  <div class="vtv__inner">
+    <div class="vtv__left">
+      {%- if section.settings.eyebrow != blank -%}
+        <p class="vtv__eyebrow"><span aria-hidden="true">—</span> {{ section.settings.eyebrow }}</p>
+      {%- endif -%}
+
+      {%- if section.settings.heading != blank -%}
+        <h2 id="vtv-heading-{{ section.id }}" class="vtv__heading">{{ section.settings.heading }}</h2>
+      {%- endif -%}
+
+      {%- if section.settings.cta_text != blank and section.settings.cta_video_url != blank -%}
+        <button
+          type="button"
+          class="vtv__cta vtv__cta--video"
+          data-vtv-play
+          data-video-url="{{ section.settings.cta_video_url | escape }}"
+          aria-label="Lire le témoignage vidéo : {{ section.settings.cta_text | escape }}"
+        >
+          <span class="vtv__cta-content">
+            <span class="vtv__cta-text">{{ section.settings.cta_text }}</span>
+            {%- if section.settings.cta_subtitle != blank -%}
+              <span class="vtv__cta-sub">{{ section.settings.cta_subtitle }}</span>
+            {%- endif -%}
+          </span>
+          <span class="vtv__cta-play" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="14" height="14" focusable="false"><path d="M8 5v14l11-7z" fill="#fff"/></svg>
+          </span>
+        </button>
+      {%- elsif section.settings.cta_text != blank and section.settings.cta_url != blank -%}
+        <a class="vtv__cta" href="{{ section.settings.cta_url }}">
+          <span class="vtv__cta-text">{{ section.settings.cta_text }}</span>
+          {%- if section.settings.cta_subtitle != blank -%}
+            <span class="vtv__cta-sub">{{ section.settings.cta_subtitle }}</span>
+          {%- endif -%}
+        </a>
+      {%- endif -%}
+
+      {%- if section.blocks.size > 0 -%}
+        <ul class="vtv__list" role="list">
+          {%- for block in section.blocks -%}
+            <li class="vtv__row" {{ block.shopify_attributes }}>
+              <button
+                type="button"
+                class="vtv__play"
+                data-vtv-play
+                data-video-url="{{ block.settings.video_url | escape }}"
+                aria-label="Lire le témoignage vidéo de {{ block.settings.name | default: "l'utilisateur" | escape }}"
+              >
+                {%- if block.settings.poster_image != blank -%}
+                  <img
+                    class="vtv__poster"
+                    src="{{ block.settings.poster_image | image_url: width: 600 }}"
+                    srcset="
+                      {{ block.settings.poster_image | image_url: width: 300 }} 300w,
+                      {{ block.settings.poster_image | image_url: width: 600 }} 600w,
+                      {{ block.settings.poster_image | image_url: width: 900 }} 900w
+                    "
+                    sizes="(max-width: 768px) 140px, 200px"
+                    alt="{{ block.settings.poster_image.alt | default: block.settings.name | escape }}"
+                    loading="lazy"
+                    width="{{ block.settings.poster_image.width }}"
+                    height="{{ block.settings.poster_image.height }}"
+                  >
+                {%- else -%}
+                  <span class="vtv__poster vtv__poster--placeholder" aria-hidden="true"></span>
+                {%- endif -%}
+                <span class="vtv__play-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" width="20" height="20" focusable="false"><path d="M8 5v14l11-7z" fill="#0F1A35"/></svg>
+                </span>
+              </button>
+              <div class="vtv__row-content">
+                {%- if block.settings.name != blank -%}
+                  <p class="vtv__name">{{ block.settings.name }}</p>
+                {%- endif -%}
+                {%- if block.settings.role_age != blank -%}
+                  <p class="vtv__role">{{ block.settings.role_age }}</p>
+                {%- endif -%}
+                {%- if block.settings.quote != blank -%}
+                  <p class="vtv__quote">&ldquo;{{ block.settings.quote }}&rdquo;</p>
+                {%- endif -%}
+              </div>
+            </li>
+          {%- endfor -%}
+        </ul>
+      {%- endif -%}
+    </div>
+
+    {%- if section.settings.hero_image != blank -%}
+      <aside class="vtv__hero" aria-label="{{ section.settings.hero_alt | default: "Image d'illustration" | escape }}">
+        <img
+          src="{{ section.settings.hero_image | image_url: width: 1200 }}"
+          srcset="
+            {{ section.settings.hero_image | image_url: width: 600 }} 600w,
+            {{ section.settings.hero_image | image_url: width: 1200 }} 1200w,
+            {{ section.settings.hero_image | image_url: width: 1800 }} 1800w
+          "
+          sizes="(max-width: 768px) 100vw, 50vw"
+          alt="{{ section.settings.hero_image.alt | default: section.settings.hero_alt | default: "Utilisateur portant l'exosquelette" | escape }}"
+          loading="lazy"
+          width="{{ section.settings.hero_image.width }}"
+          height="{{ section.settings.hero_image.height }}"
+        >
+      </aside>
+    {%- endif -%}
+  </div>
+
+  <div
+    class="vtv-modal"
+    data-vtv-modal
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="vtv-heading-{{ section.id }}"
+    aria-hidden="true"
+  >
+    <div class="vtv-modal__backdrop" data-vtv-close tabindex="-1"></div>
+    <div class="vtv-modal__panel" role="document">
+      <button type="button" class="vtv-modal__close" data-vtv-close aria-label="Fermer la vidéo">
+        <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false"><path d="M18 6 6 18M6 6l12 12" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/></svg>
+      </button>
+      <div class="vtv-modal__media" data-vtv-media></div>
+    </div>
+  </div>
+</section>
+
+{% stylesheet %}
+.vtv { background: #f3f4f6; padding: 96px 0; color: #0F1A35; }
+.vtv *, .vtv *::before, .vtv *::after { box-sizing: border-box; }
+.vtv__inner {
+  max-width: 1440px;
+  margin: 0 auto;
+  padding: 0 32px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 64px;
+  align-items: stretch;
+}
+.vtv__left { display: flex; flex-direction: column; }
+.vtv__eyebrow {
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #0F1A35;
+  margin: 0 0 20px;
+}
+.vtv__eyebrow span { color: #307CF9; margin-right: 6px; }
+.vtv__heading {
+  font-size: clamp(36px, 4.6vw, 57px);
+  font-weight: 800;
+  line-height: 1.05;
+  letter-spacing: -0.01em;
+  margin: 0 0 28px;
+  color: #0F1A35;
+}
+.vtv__cta {
+  display: inline-flex;
+  flex-direction: column;
+  align-self: flex-start;
+  background: #307CF9;
+  color: #fff;
+  text-decoration: none;
+  border-radius: 999px;
+  padding: 14px 26px;
+  margin-bottom: 36px;
+  transition: background 0.2s ease;
+}
+.vtv__cta:hover { background: #2569e0; }
+.vtv__cta-text { font-weight: 700; font-size: 15px; line-height: 1.2; }
+.vtv__cta-sub { font-weight: 400; font-size: 13px; opacity: 0.9; margin-top: 2px; }
+.vtv__cta--video {
+  flex-direction: row;
+  align-items: center;
+  gap: 14px;
+  padding: 12px 16px 12px 24px;
+  border: 0;
+  font: inherit;
+  cursor: pointer;
+  text-align: left;
+}
+.vtv__cta--video .vtv__cta-content { display: flex; flex-direction: column; }
+.vtv__cta-play {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.22);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  transition: background 0.2s ease, transform 0.2s ease;
+}
+.vtv__cta--video:hover .vtv__cta-play { background: rgba(255, 255, 255, 0.32); transform: scale(1.05); }
+.vtv__cta--video:focus-visible { outline: 3px solid #0F1A35; outline-offset: 3px; }
+.vtv__list { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 14px; }
+.vtv__row {
+  background: #fff;
+  border-radius: 18px;
+  box-shadow: 0 6px 22px rgba(15, 26, 53, 0.06);
+  overflow: hidden;
+  display: grid;
+  grid-template-columns: 200px 1fr;
+  transition: box-shadow 0.25s ease, transform 0.25s ease;
+}
+.vtv__row:hover { box-shadow: 0 14px 34px rgba(15, 26, 53, 0.12); transform: translateY(-2px); }
+.vtv__play {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  padding: 0;
+  border: 0;
+  background: #0F1A35;
+  cursor: pointer;
+  overflow: hidden;
+  display: block;
+}
+.vtv__poster {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.4s ease;
+}
+.vtv__poster--placeholder { background: linear-gradient(135deg, #307CF9, #0F1A35); }
+.vtv__play:hover .vtv__poster { transform: scale(1.05); }
+.vtv__play-icon {
+  position: absolute;
+  inset: 0;
+  margin: auto;
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.94);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.28);
+}
+.vtv__play:focus-visible { outline: 3px solid #307CF9; outline-offset: 3px; }
+.vtv__row-content { padding: 16px 20px; display: flex; flex-direction: column; justify-content: center; }
+.vtv__name { margin: 0 0 2px; font-weight: 700; font-size: 16px; color: #0F1A35; }
+.vtv__role { margin: 0 0 8px; font-size: 13px; color: #555; }
+.vtv__quote {
+  margin: 0;
+  font-style: italic;
+  font-size: 14px;
+  line-height: 1.55;
+  color: #555;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.vtv__hero { position: relative; border-radius: 24px; overflow: hidden; min-height: 720px; }
+.vtv__hero img { width: 100%; height: 100%; object-fit: cover; display: block; position: absolute; inset: 0; }
+
+@media (max-width: 768px) {
+  .vtv { padding: 56px 0; }
+  .vtv__inner { grid-template-columns: 1fr; gap: 32px; padding: 0 20px; }
+  .vtv__hero { order: 2; min-height: 380px; }
+  .vtv__left { order: 1; }
+  .vtv__row { grid-template-columns: 140px 1fr; }
+}
+
+.vtv-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.vtv-modal[aria-hidden="true"] { display: none; }
+.vtv-modal__backdrop { position: absolute; inset: 0; background: rgba(8, 12, 28, 0.88); }
+.vtv-modal__panel {
+  position: relative;
+  width: min(960px, 92vw, calc((100vh - 96px) * 16 / 9));
+  aspect-ratio: 16 / 9;
+  background: #000;
+  border-radius: 14px;
+  overflow: hidden;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.5);
+}
+.vtv-modal__close {
+  position: absolute;
+  top: -44px;
+  right: 0;
+  width: 36px;
+  height: 36px;
+  background: transparent;
+  border: 0;
+  cursor: pointer;
+  padding: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.vtv-modal__close:focus-visible { outline: 2px solid #fff; outline-offset: 4px; border-radius: 4px; }
+.vtv-modal__media { width: 100%; height: 100%; }
+.vtv-modal__media iframe,
+.vtv-modal__media video {
+  width: 100%;
+  height: 100%;
+  border: 0;
+  display: block;
+  background: #000;
+}
+{% endstylesheet %}
+
+{% javascript %}
+(function () {
+  var sections = document.querySelectorAll('[data-vtv-section]');
+  if (!sections.length) return;
+
+  function parseVideoUrl(url) {
+    if (!url) return null;
+    var m;
+    m = url.match(/(?:youtube\.com\/(?:watch\?v=|embed\/|shorts\/)|youtu\.be\/)([\w-]{6,})/);
+    if (m) return { type: 'youtube', id: m[1] };
+    m = url.match(/(?:vimeo\.com\/(?:video\/)?)(\d+)/);
+    if (m) return { type: 'vimeo', id: m[1] };
+    return { type: 'file', src: url };
+  }
+
+  function buildEmbed(parsed) {
+    if (!parsed) return '';
+    if (parsed.type === 'youtube') {
+      return '<iframe src="https://www.youtube.com/embed/' + parsed.id +
+        '?autoplay=1&rel=0&modestbranding=1" title="Témoignage vidéo" ' +
+        'allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>';
+    }
+    if (parsed.type === 'vimeo') {
+      return '<iframe src="https://player.vimeo.com/video/' + parsed.id +
+        '?autoplay=1" title="Témoignage vidéo" ' +
+        'allow="autoplay; fullscreen; picture-in-picture" allowfullscreen></iframe>';
+    }
+    var safe = String(parsed.src).replace(/"/g, '&quot;');
+    return '<video controls autoplay playsinline src="' + safe + '"></video>';
+  }
+
+  sections.forEach(function (section) {
+    var modal = section.querySelector('[data-vtv-modal]');
+    if (modal && modal.parentNode !== document.body) {
+      document.body.appendChild(modal);
+    }
+    var media = modal ? modal.querySelector('[data-vtv-media]') : null;
+    var triggers = section.querySelectorAll('[data-vtv-play]');
+    var closers = modal ? modal.querySelectorAll('[data-vtv-close]') : [];
+    if (!modal || !media) return;
+
+    var lastTrigger = null;
+    var keyHandler = null;
+
+    function getFocusable() {
+      return Array.prototype.slice.call(
+        modal.querySelectorAll('button:not([disabled]), [href], iframe, video, [tabindex]:not([tabindex="-1"])')
+      );
+    }
+
+    function open(trigger) {
+      var url = trigger.getAttribute('data-video-url');
+      var parsed = parseVideoUrl(url);
+      if (!parsed) return;
+      lastTrigger = trigger;
+      media.innerHTML = buildEmbed(parsed);
+      modal.setAttribute('aria-hidden', 'false');
+      document.documentElement.style.overflow = 'hidden';
+
+      var closeBtn = modal.querySelector('.vtv-modal__close');
+      if (closeBtn) closeBtn.focus();
+
+      keyHandler = function (e) {
+        if (e.key === 'Escape') { close(); return; }
+        if (e.key === 'Tab') {
+          var focusables = getFocusable();
+          if (!focusables.length) { e.preventDefault(); return; }
+          var first = focusables[0];
+          var last = focusables[focusables.length - 1];
+          if (e.shiftKey && document.activeElement === first) {
+            e.preventDefault(); last.focus();
+          } else if (!e.shiftKey && document.activeElement === last) {
+            e.preventDefault(); first.focus();
+          }
+        }
+      };
+      document.addEventListener('keydown', keyHandler);
+    }
+
+    function close() {
+      modal.setAttribute('aria-hidden', 'true');
+      media.innerHTML = '';
+      document.documentElement.style.overflow = '';
+      if (keyHandler) {
+        document.removeEventListener('keydown', keyHandler);
+        keyHandler = null;
+      }
+      if (lastTrigger) { lastTrigger.focus(); lastTrigger = null; }
+    }
+
+    triggers.forEach(function (btn) {
+      btn.addEventListener('click', function () { open(btn); });
+    });
+    closers.forEach(function (el) {
+      el.addEventListener('click', function (e) { e.preventDefault(); close(); });
+    });
+  });
+})();
+{% endjavascript %}
+
+{% schema %}
+{
+  "name": "Témoignages vidéo",
+  "tag": "section",
+  "class": "section-video-testimonials",
+  "settings": [
+    {
+      "type": "header",
+      "content": "En-tête"
+    },
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "Sur-titre",
+      "default": "TÉMOIGNAGES"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Titre principal",
+      "default": "Ils nous ont fait confiance"
+    },
+    {
+      "type": "header",
+      "content": "Bouton (optionnel)"
+    },
+    {
+      "type": "text",
+      "id": "cta_text",
+      "label": "Texte du bouton",
+      "default": "Découvrez le témoignage de Bernard"
+    },
+    {
+      "type": "text",
+      "id": "cta_subtitle",
+      "label": "Sous-texte du bouton"
+    },
+    {
+      "type": "url",
+      "id": "cta_url",
+      "label": "Lien du bouton (page)",
+      "info": "Utilisé si « Lien vidéo du bouton » est vide."
+    },
+    {
+      "type": "url",
+      "id": "cta_video_url",
+      "label": "Lien vidéo du bouton",
+      "info": "Si défini, le bouton ouvre la vidéo dans une fenêtre au lieu d'un lien classique. Accepte YouTube, Vimeo ou .mp4."
+    },
+    {
+      "type": "header",
+      "content": "Image latérale"
+    },
+    {
+      "type": "image_picker",
+      "id": "hero_image",
+      "label": "Image héros (colonne droite)"
+    },
+    {
+      "type": "text",
+      "id": "hero_alt",
+      "label": "Texte alternatif (image)",
+      "default": "Utilisateur portant l'exosquelette"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "video_testimonial",
+      "name": "Témoignage vidéo",
+      "limit": 5,
+      "settings": [
+        {
+          "type": "text",
+          "id": "name",
+          "label": "Nom",
+          "default": "Bernard"
+        },
+        {
+          "type": "text",
+          "id": "role_age",
+          "label": "Rôle / âge",
+          "default": "Retraité, 65 ans"
+        },
+        {
+          "type": "url",
+          "id": "video_url",
+          "label": "Lien vidéo",
+          "info": "Collez l'URL d'une vidéo YouTube, Vimeo ou un fichier .mp4."
+        },
+        {
+          "type": "image_picker",
+          "id": "poster_image",
+          "label": "Image de couverture"
+        },
+        {
+          "type": "textarea",
+          "id": "quote",
+          "label": "Citation",
+          "default": "Très satisfait du produit."
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Témoignages vidéo",
+      "blocks": [
+        {
+          "type": "video_testimonial",
+          "settings": {
+            "name": "Bernard",
+            "role_age": "Retraité, 65 ans",
+            "quote": "Cet exosquelette m'a redonné de la liberté pour mes balades quotidiennes."
+          }
+        },
+        {
+          "type": "video_testimonial",
+          "settings": {
+            "name": "Marc",
+            "role_age": "Ouvrier, 42 ans",
+            "quote": "Plus léger et maniable que ce que j'ai testé ailleurs. Du bon matériel pour réduire la pénibilité."
+          }
+        },
+        {
+          "type": "video_testimonial",
+          "settings": {
+            "name": "Sophie",
+            "role_age": "Kinésithérapeute, 38 ans",
+            "quote": "Très agréable, confortable et léger. Ça soulage vraiment les douleurs aux genoux."
+          }
+        },
+        {
+          "type": "video_testimonial",
+          "settings": {
+            "name": "Eric",
+            "role_age": "Randonneur, 58 ans",
+            "quote": "On sent une aide vraiment agréable, surtout dans les montées."
+          }
+        },
+        {
+          "type": "video_testimonial",
+          "settings": {
+            "name": "Claire",
+            "role_age": "Jardinière, 61 ans",
+            "quote": "Au jardin, je peux travailler plus longtemps sans douleur. Une vraie différence."
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}
