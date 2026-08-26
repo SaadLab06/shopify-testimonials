@@ -160,9 +160,10 @@
 
   /* ── CALENDAR ── */
   .cal-wrap { background: var(--white); border: 2px solid var(--blue); border-radius: 12px; padding: 0; margin-bottom: 0; overflow: hidden; max-height: 0; opacity: 0; margin-top: 0; transition: max-height .35s cubic-bezier(.4,0,.2,1), opacity .25s ease, padding .3s ease, margin .3s ease; }
-  .cal-wrap.open { max-height: 480px; opacity: 1; padding: 20px; margin-bottom: 24px; margin-top: 10px; }
+  .cal-wrap.open { max-height: 560px; opacity: 1; padding: 20px; margin-bottom: 24px; margin-top: 10px; }
   .cal-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 16px; }
   .cal-header h4 { font-size: .9rem; font-weight: 700; color: var(--blue-dark); }
+  .cal-hours { margin: 0 0 14px; font-size: .82rem; font-weight: 600; color: #E8590C; }
   .cal-nav { display: flex; align-items: center; gap: 8px; }
   .cal-nav button { background: none; border: 1.5px solid var(--grey-200); border-radius: var(--radius-sm); width: 34px; height: 34px; cursor: pointer; font-size: .85rem; color: var(--grey-600); transition: all .15s, transform .1s; font-family: var(--font-stack-body, 'Instrument Sans', sans-serif); }
   .cal-nav button:hover { border-color: var(--blue); color: var(--blue); background: var(--blue-light); }
@@ -705,6 +706,7 @@
             <button onclick="locCalNext()">›</button>
           </div>
         </div>
+        <p class="cal-hours">Location de 18h le premier jour à 18h le dernier jour</p>
         <div class="cal-grid" id="loc-cal-grid"></div>
         <div class="cal-info" id="loc-cal-info">Cliquez sur une date pour choisir le début de votre location.</div>
         <div class="cal-actions">
@@ -1229,7 +1231,8 @@
       el.className = 'cal-day';
       el.textContent = d;
 
-      if (date < minDate || locIsBlocked(date)) {
+      /* Sunday (getDay 0) can be an end date, never a start date */
+      if (date < minDate || date.getDay() === 0 || locIsBlocked(date)) {
         el.classList.add('disabled');
       } else {
         if (calStartDate && date.getTime() === calStartDate.getTime()) el.classList.add('start');

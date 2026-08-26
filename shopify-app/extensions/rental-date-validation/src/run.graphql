@@ -1,0 +1,32 @@
+query CartValidationsGenerateRunInput {
+  shop {
+    localTime {
+      date
+    }
+  }
+  cart {
+    debut: attribute(key: "Debut") {
+      value
+    }
+    fin: attribute(key: "Fin") {
+      value
+    }
+    jours: attribute(key: "Jours") {
+      value
+    }
+    lines {
+      quantity
+      merchandise {
+        ... on ProductVariant {
+          id
+          product {
+            id
+            requiresRentalDates: metafield(namespace: "custom", key: "requires_rental_dates") {
+              value
+            }
+          }
+        }
+      }
+    }
+  }
+}

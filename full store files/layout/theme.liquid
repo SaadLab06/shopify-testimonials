@@ -297,6 +297,6 @@
     initSearch();
   })();
   </script>
-{% render 'whatsapp-widget' %}
+{% if settings.whatsapp_enabled %}{% render 'whatsapp-widget' %}{% endif %}
 </body>
 </html>

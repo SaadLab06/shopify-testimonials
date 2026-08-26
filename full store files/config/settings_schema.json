@@ -951,5 +951,64 @@
         "default": true
       }
     ]
+  },
+  {
+    "name": "WhatsApp",
+    "settings": [
+      {
+        "type": "checkbox",
+        "id": "whatsapp_enabled",
+        "label": "Afficher le bouton WhatsApp",
+        "default": true
+      }
+    ]
+  },
+  {
+    "name": "Location — Dates",
+    "settings": [
+      {
+        "type": "paragraph",
+        "content": "Ces réglages sont partagés par le configurateur de location ET la page de vérification d'éligibilité. Ils empêchent la réservation de dates impossibles ou déjà réservées."
+      },
+      {
+        "type": "range",
+        "id": "rental_max_horizon_days",
+        "label": "Réservation possible jusqu'à (jours à l'avance)",
+        "min": 30,
+        "max": 365,
+        "step": 15,
+        "unit": "j",
+        "default": 180,
+        "info": "Au-delà de ce délai, les dates sont grisées dans le calendrier et refusées à la validation."
+      },
+      {
+        "type": "header",
+        "content": "Dates indisponibles (réservées)"
+      },
+      {
+        "type": "paragraph",
+        "content": "Format: YYYY-MM-DD:YYYY-MM-DD séparés par virgules. Ex: 2026-05-01:2026-05-07, 2026-06-10:2026-06-14 — À SAISIR ICI (et non plus dans la section) pour être pris en compte sur les deux pages."
+      },
+      {
+        "type": "textarea",
+        "id": "blocked_go",
+        "label": "X Go — créneaux réservés"
+      },
+      {
+        "type": "textarea",
+        "id": "blocked_pro",
+        "label": "X Pro — créneaux réservés"
+      },
+      {
+        "type": "textarea",
+        "id": "blocked_carbon",
+        "label": "X Carbon — créneaux réservés"
+      },
+      {
+        "type": "textarea",
+        "id": "blocked_ultra",
+        "label": "X Ultra — créneaux réservés"
+      }
+    ]
   }
 ]
